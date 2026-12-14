@@ -1,9 +1,10 @@
 import React from 'react';
 import {motion, useReducedMotion} from 'motion/react';
-import {ArrowRight, ArrowDown} from 'lucide-react';
+import {ArrowRight, ArrowDown, Tag, ArrowUpRight} from 'lucide-react';
 import {DeviceShowcase} from './DeviceShowcase';
 import {AtharvSignature} from './AtharvSignature';
 import {MagneticWrapper} from './ui/MotionPrimitives';
+import {GITHUB_RELEASE_URL} from '../data/rompilotData';
 
 export const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -124,6 +125,20 @@ export const Hero: React.FC = () => {
                 >
                   <span>Discover how it works</span>
                   <ArrowDown className="w-4 h-4 text-[#9298A3]" />
+                </motion.a>
+              </MagneticWrapper>
+
+              <MagneticWrapper>
+                <motion.a
+                  whileTap={prefersReducedMotion ? undefined : {scale: 0.98}}
+                  href={GITHUB_RELEASE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors duration-150 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
+                >
+                  <Tag className="w-4 h-4 text-[#B8F36A]" />
+                  <span>Nightly Release</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#9298A3]" />
                 </motion.a>
               </MagneticWrapper>
             </motion.div>

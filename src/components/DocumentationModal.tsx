@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
-import {X, ArrowUpRight, Wifi, Usb, ShieldCheck} from 'lucide-react';
-import {GITHUB_REPO_URL} from '../data/rompilotData';
+import {X, ArrowUpRight, Wifi, Usb, ShieldCheck, Tag} from 'lucide-react';
+import {GITHUB_REPO_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
 
 interface DocumentationModalProps {
   isOpen: boolean;
@@ -105,15 +105,26 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
           >
             Close
           </button>
-          <a
-            href={GITHUB_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#08090B] bg-[#B8F36A] hover:bg-[#c8f789] rounded-lg"
-          >
-            <span>View Repository on GitHub</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={GITHUB_RELEASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#08090B] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg"
+            >
+              <Tag className="w-3.5 h-3.5 text-[#B8F36A]" />
+              <span>Nightly Release</span>
+            </a>
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#08090B] bg-[#B8F36A] hover:bg-[#c8f789] rounded-lg"
+            >
+              <span>View Repository on GitHub</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

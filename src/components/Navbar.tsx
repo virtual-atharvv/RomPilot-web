@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
-import {Menu, X, ArrowUpRight} from 'lucide-react';
+import {Menu, X, ArrowUpRight, Tag} from 'lucide-react';
 import {RomPilotLogo} from './ui/MotionPrimitives';
-import {GITHUB_REPO_URL} from '../data/rompilotData';
+import {GITHUB_REPO_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
 
 interface NavbarProps {
   onOpenDocs: () => void;
@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
         </a>
 
         {/* Zone 2: Single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -74,7 +74,16 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
         </nav>
 
         {/* Zone 3: Action buttons */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          <a
+            href={GITHUB_RELEASE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
+          >
+            <Tag className="w-3.5 h-3.5 text-[#B8F36A]" />
+            <span>Releases</span>
+          </a>
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
@@ -98,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#252A32] bg-[#101216] text-[#F4F5F7] hover:bg-[#15181D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
+          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#252A32] bg-[#101216] text-[#F4F5F7] hover:bg-[#15181D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -112,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
             animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
             exit={prefersReducedMotion ? undefined : {opacity: 0, y: -8}}
             transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-            className="md:hidden border-t border-[#252A32] bg-[#08090B]/95 backdrop-blur-lg px-4 py-5 space-y-4"
+            className="lg:hidden border-t border-[#252A32] bg-[#08090B]/95 backdrop-blur-lg px-4 py-5 space-y-4"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
               {NAV_LINKS.map((link) => (
@@ -137,21 +146,31 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
               </button>
             </nav>
 
-            <div className="pt-3 border-t border-[#252A32] grid grid-cols-2 gap-3">
+            <div className="pt-3 border-t border-[#252A32] grid grid-cols-3 gap-2.5">
+              <a
+                href={GITHUB_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleNavClick}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] rounded-lg"
+              >
+                <Tag className="w-3.5 h-3.5 text-[#B8F36A]" />
+                <span>Releases</span>
+              </a>
               <a
                 href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleNavClick}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] rounded-lg"
+                className="inline-flex items-center justify-center gap-1 px-3 py-3 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] rounded-lg"
               >
                 <span>GitHub</span>
-                <ArrowUpRight className="w-4 h-4 text-[#9298A3]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#9298A3]" />
               </a>
               <a
                 href="#compatibility"
                 onClick={handleNavClick}
-                className="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-[#08090B] bg-[#B8F36A] rounded-lg"
+                className="inline-flex items-center justify-center px-3 py-3 text-xs font-semibold text-[#08090B] bg-[#B8F36A] rounded-lg"
               >
                 Get Started
               </a>

@@ -1,4 +1,6 @@
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
+export const GITHUB_RELEASE_URL =
+  'https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly';
 export const TELEGRAM_URL = 'https://t.me/virtual_athrvv';
 export const TELEGRAM_HANDLE = '@virtual_athrvv';
 export const INSTAGRAM_URL = 'https://instagram.com/virtual_athrvv';

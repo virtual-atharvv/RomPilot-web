@@ -3,6 +3,7 @@ import {RomPilotLogo} from './ui/MotionPrimitives';
 import {AtharvSignature} from './AtharvSignature';
 import {
   GITHUB_REPO_URL,
+  GITHUB_RELEASE_URL,
   TELEGRAM_URL,
   TELEGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -71,6 +72,14 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
                   className="hover:text-[#F4F5F7] transition-colors"
                 >
                   GitHub
+                </a>
+                <a
+                  href={GITHUB_RELEASE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#B8F36A] transition-colors"
+                >
+                  Nightly Release
                 </a>
                 <button
                   type="button"

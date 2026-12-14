@@ -1,6 +1,6 @@
 import React from 'react';
-import {ArrowRight, ArrowUpRight} from 'lucide-react';
-import {GITHUB_REPO_URL} from '../data/rompilotData';
+import {ArrowRight, ArrowUpRight, Tag} from 'lucide-react';
+import {GITHUB_REPO_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
 import {Reveal} from './ui/MotionPrimitives';
 
 export const FinalCTA: React.FC = () => {
@@ -29,6 +29,16 @@ export const FinalCTA: React.FC = () => {
             >
               <span>Explore the project</span>
               <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href={GITHUB_RELEASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
+            >
+              <Tag className="w-4 h-4 text-[#B8F36A]" />
+              <span>Nightly Release</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#9298A3]" />
             </a>
             <a
               href="#roadmap"
