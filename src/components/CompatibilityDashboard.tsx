@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import {
   COMPATIBILITY_CASES,
+  BRAND_UNLOCKABILITY_SURVEY,
   CompatibilityScenario,
   EvidenceCategory,
 } from '../data/rompilotData';
@@ -145,7 +146,7 @@ export const CompatibilityDashboard: React.FC = () => {
                 DEMO DATA — NOT A LIVE DEVICE
               </span>
               <span className="font-mono text-xs text-[#9298A3]">
-                Illustrative preview · Planned milestone v0.2 Oracle
+                Illustrative preview · v0.2 Oracle golden fixtures &amp; UI ready
               </span>
             </div>
 
@@ -303,6 +304,59 @@ export const CompatibilityDashboard: React.FC = () => {
                 </div>
               </motion.div>
             </AnimatePresence>
+          </div>
+        </Reveal>
+
+        {/* Brand Unlockability Survey (Nov 2026) from README.md */}
+        <Reveal delay={0.08} className="mt-10">
+          <div className="rounded-2xl border border-[#252A32] bg-[#101216] overflow-hidden">
+            <div className="px-6 py-5 border-b border-[#252A32] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-xs text-[#B8F36A]">Will My Phone Work?</p>
+                <h3 className="font-display text-lg sm:text-xl font-semibold text-[#F4F5F7] mt-1">
+                  Bootloader Unlockability Reality (Nov 2026)
+                </h3>
+              </div>
+              <p className="font-mono text-[11px] text-[#9298A3] max-w-md sm:text-right">
+                Market reality only — not RomPilot supported devices (production recipes ship after
+                v0.2+ physical validation). Every official unlock erases user data.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[#252A32] bg-[#08090B]/60 font-mono text-[11px] text-[#9298A3]">
+                    <th className="px-6 py-3.5 font-medium">Brand / OEM Family</th>
+                    <th className="px-6 py-3.5 font-medium">Official Unlock</th>
+                    <th className="px-6 py-3.5 font-medium">Watch Out For</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#252A32]/70">
+                  {BRAND_UNLOCKABILITY_SURVEY.map((row) => (
+                    <tr key={row.brand} className="hover:bg-[#15181D]/60 transition-colors">
+                      <td className="px-6 py-3.5 font-medium text-[#F4F5F7] whitespace-nowrap">
+                        {row.brand}
+                      </td>
+                      <td className="px-6 py-3.5 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-md border font-mono text-[11px] font-semibold ${
+                            row.tone === 'yes'
+                              ? 'text-[#B8F36A] border-[#B8F36A]/40 bg-[#B8F36A]/[0.08]'
+                              : row.tone === 'partial'
+                                ? 'text-amber-300 border-amber-400/40 bg-amber-400/[0.08]'
+                                : 'text-rose-300 border-rose-400/40 bg-rose-400/[0.08]'
+                          }`}
+                        >
+                          {row.officialUnlock}
+                        </span>
+                      </td>
+                      <td className="px-6 py-3.5 text-[#9298A3]">{row.watchOutFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </Reveal>
       </div>

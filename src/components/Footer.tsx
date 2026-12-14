@@ -34,11 +34,11 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
               </span>
             </a>
             <p className="text-xs sm:text-sm text-[#9298A3] max-w-md leading-relaxed">
-              An open-source Android device intelligence and custom ROM platform focused on
-              read-only discovery, evidence-backed verdicts, and safety-first architecture.
+              An open-source (GNU GPL-3.0) Android device intelligence and custom ROM platform built
+              with Tauri 2 and Rust for Windows, Linux, and macOS.
             </p>
             <p className="font-mono text-[11px] text-[#B8F36A]">
-              OPEN SOURCE · PLANNING / IN DEVELOPMENT
+              PRE-ALPHA · v0.4 REHEARSAL (SIMULATOR) · GNU GPL-3.0
             </p>
           </div>
 
@@ -129,10 +129,11 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
 
         <div className="pt-8 border-t border-[#252A32] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#9298A3]">
           <p>
-            RomPilot is an independent open-source project and is not affiliated with Google,
-            Android, or individual ROM developers.
+            Licensed under GNU GPL-3.0. Not affiliated with Google or any phone maker. Android is a
+            trademark of Google LLC. Modifying a phone&apos;s software may void its warranty and is
+            done at your own risk.
           </p>
-          <p className="shrink-0">© 2026 RomPilot · Designed &amp; envisioned by ATHARV.</p>
+          <p className="shrink-0">© 2026 RomPilot · Designed &amp; built by ATHARV.</p>
         </div>
       </div>
     </footer>

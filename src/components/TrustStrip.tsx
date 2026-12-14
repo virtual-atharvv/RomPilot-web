@@ -12,10 +12,10 @@ export const TrustStrip: React.FC = () => {
         <Reveal className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="shrink-0">
             <p className="text-sm font-medium text-[#F4F5F7]">
-              Designed for the Android ecosystem.
+              Built with Rust, Tauri 2, and fail-closed verification.
             </p>
             <p className="text-xs text-[#9298A3] mt-1">
-              Planned cross-platform architecture · Not all integrations are available yet
+              Pre-alpha workspace (v0.0–v0.4 simulator ready) · USB flashing ships in v0.5–v0.6
             </p>
           </div>
 

@@ -35,7 +35,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#252A32]">
           <div>
             <p className="font-mono text-xs text-[#B8F36A]">
-              Project Brief · PLANNING / NOT STARTED
+              Project Brief · PRE-ALPHA (v0.4 REHEARSAL) · GNU GPL-3.0
             </p>
             <h2
               id="docs-modal-title"
@@ -56,30 +56,33 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
 
         <div className="space-y-5 text-sm text-[#9298A3] leading-relaxed">
           <p>
-            RomPilot is an open-source desktop application planned in <strong className="text-[#F4F5F7]">Rust</strong> and{' '}
-            <strong className="text-[#F4F5F7]">Tauri</strong> targeting Windows, Linux, and macOS.
-            No downloadable installer or live device flashing binary is available yet.
+            RomPilot is an open-source (<strong className="text-[#F4F5F7]">GNU GPL-3.0</strong>)
+            desktop application built with <strong className="text-[#F4F5F7]">Rust</strong> (8 core
+            crates) and <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> for Windows,
+            Linux, and macOS. Milestones <strong className="text-[#F4F5F7]">v0.0–v0.4</strong> are
+            implemented in software and simulator testing; physical multi-phone validation and USB
+            flashing (<strong className="text-[#F4F5F7]">v0.5–v0.6</strong>) remain ahead.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Wifi className="w-4 h-4 text-[#B8F36A]" />
-                <span>Wireless ADB Discovery</span>
+                <span>v0.1 Scout · Wi-Fi Read-Only</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Planned for v0.1 Scout. Performs strictly read-only inspection of model, codename,
-                variant, bootloader state, and firmware versions.
+                Enforces zero write commands via ProcessTransport::scout_readonly, supports
+                WIFI:T:ADB QR pairing, and scrubs serials, IMEIs, accounts, and MACs on export.
               </p>
             </div>
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Usb className="w-4 h-4 text-[#B8F36A]" />
-                <span>USB-Enforced Flashing</span>
+                <span>v0.5 Lifeline &amp; v0.6 First Flight</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Planned for v0.4–v0.6 after stock recovery is proven. Requires direct USB cable,
-                manual OEM unlocking, and explicit physical confirmation.
+                Wired USB transport, stock restoration before custom flashing, manual OEM unlocking,
+                and atomic disk ExecutionJournal recovery on physical reference hardware.
               </p>
             </div>
           </div>
@@ -87,12 +90,20 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
           <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
               <ShieldCheck className="w-4 h-4 text-[#B8F36A]" />
-              <span>Non-Negotiable Safety Boundaries</span>
+              <span>Workspace &amp; Safety Boundaries (S1–S12)</span>
             </div>
             <ul className="space-y-1.5 text-xs text-[#9298A3]">
-              <li>• Never suggests bypassing FRP, carrier locks, or screen locks.</li>
-              <li>• Refuses ambiguous hardware identifiers or unverified ROM sources.</li>
-              <li>• Requires SHA-256 verification and stock restore image staging before writes.</li>
+              <li>
+                • Crates: transport, probe, registry (Ed25519), verdict, vault (SHA-256), planner,
+                executor, sim.
+              </li>
+              <li>
+                • Vault media/file backups explicitly state that app data is not fully backed up.
+              </li>
+              <li>
+                • Never bypasses FRP, carrier locks, or screen locks; never relocks bootloaders
+                automatically.
+              </li>
             </ul>
           </div>
         </div>

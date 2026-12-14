@@ -59,18 +59,18 @@ const SCENES: SceneSpec[] = [
     sceneLabel: 'Scene C · Safety Architecture',
     title: 'Verification, preflight, consent, and recovery.',
     subtitle:
-      'Before any destructive milestone (v0.4–v0.6) can execute, the same handset passes cryptographic verification, USB transport enforcement, and stock recovery staging.',
+      'Enforcing invariants S1–S12: v0.4 Rehearsal proves 20/20 simulated fault recovery ahead of v0.5 Lifeline stock restore and v0.6 First Flight over USB.',
     rotateY: -4,
     rotateX: 8,
     leftNodes: [
-      {kicker: 'Integrity', label: 'SHA-256 + Signature', value: 'Artifact Verified'},
-      {kicker: 'Preflight', label: 'Battery & Storage', value: 'Charge >= 60% · 8 GB Free'},
-      {kicker: 'Transport', label: 'Wired USB Required', value: 'Wi-Fi Flashing Blocked'},
+      {kicker: 'Integrity (S3)', label: 'Ed25519 + SHA-256', value: 'Artifact Verified'},
+      {kicker: 'Preflight (S5)', label: 'Battery & Storage', value: 'Charge >= 60% · Host Disk Free'},
+      {kicker: 'Transport (D-001)', label: 'Wired USB Required', value: 'Wi-Fi Flashing Blocked'},
     ],
     rightNodes: [
-      {kicker: 'Consent', label: 'Physical Confirmation', value: 'Manual User Action', status: 'Required'},
-      {kicker: 'Journal', label: 'Disk Execution Log', value: 'Crash-Safe State', status: 'Planned'},
-      {kicker: 'Lifeline', label: 'Stock Restore Image', value: 'Staged Before Write', status: 'Mandatory'},
+      {kicker: 'Consent (S12)', label: 'Physical Confirmation', value: 'Plain-Language Erasure Gate', status: 'Required'},
+      {kicker: 'Journal (S9)', label: 'Atomic ExecutionJournal', value: '20/20 Fault Matrix Passed', status: 'Verified'},
+      {kicker: 'Lifeline (S4)', label: 'Stock Restore Image', value: 'On Disk Before Writes', status: 'Mandatory'},
     ],
   },
 ];

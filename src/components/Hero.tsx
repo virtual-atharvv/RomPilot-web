@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1]}}
               className="font-mono text-xs tracking-wider text-[#B8F36A]"
             >
-              OPEN SOURCE · IN DEVELOPMENT
+              OPEN SOURCE · PRE-ALPHA (v0.4 REHEARSAL)
             </motion.p>
 
             {/* Staggered Masked Hero Headline with light sweep */}
@@ -95,8 +95,9 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.5, delay: 0.36, ease: [0.16, 1, 0.3, 1]}}
               className="text-base sm:text-lg text-[#9298A3] leading-relaxed max-w-xl"
             >
-              Discover your device, explore compatible custom ROMs, and make informed decisions with
-              an evidence-backed Android ROM intelligence platform.
+              Know what your phone can safely run, before you flash it. Scan over Wi-Fi without
+              modifying your device, verify evidence-backed verdicts, and move toward resumable USB
+              installation.
             </motion.p>
 
             {/* Primary & Secondary Magnetic CTAs */}
@@ -150,15 +151,15 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.5, delay: 0.52}}
               className="pt-4 border-t border-[#252A32] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9298A3]"
             >
-              <span>Device intelligence</span>
+              <span>Wi-Fi read-only Scout</span>
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>Evidence-backed compatibility</span>
+              <span>Signed Ed25519 Oracle</span>
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>Safety-first architecture</span>
+              <span>S1–S12 fail-closed safety</span>
             </motion.div>
 
             {/* Personal Creator Signature — ATHARV */}

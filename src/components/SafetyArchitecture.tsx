@@ -7,7 +7,14 @@ import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 export const SafetyArchitecture: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const [selectedGate, setSelectedGate] = useState<string>('All');
-  const gates = ['All', 'Identity Gate', 'Integrity Gate', 'Preflight Gate', 'Recovery Gate'];
+  const gates = [
+    'All',
+    'Identity Gate',
+    'Integrity Gate',
+    'Preflight Gate',
+    'Recovery Gate',
+    'Policy Guard',
+  ];
 
   const visiblePrinciples =
     selectedGate === 'All'
@@ -21,9 +28,9 @@ export const SafetyArchitecture: React.FC = () => {
           {/* Left Sticky Summary & Core Axiom */}
           <Reveal className="lg:col-span-5 lg:sticky lg:top-24 space-y-7">
             <SectionHeader
-              kicker="Safety Architecture"
-              title="Safety isn't a feature. It's the foundation."
-              subtitle="RomPilot is designed to stop when certainty disappears."
+              kicker="Safety Architecture · S1–S12 Invariants"
+              title="Safety isn't a feature. It's never negotiable."
+              subtitle="Twelve strict invariants enforced in code and simulator tests—stopping immediately whenever certainty disappears."
             />
 
             {/* Highlighted Philosophy Statement */}
@@ -91,7 +98,7 @@ export const SafetyArchitecture: React.FC = () => {
                 );
               })}
               <span className="ml-auto font-mono text-[11px] text-[#9298A3] tabular-nums">
-                {visiblePrinciples.length} principles
+                {visiblePrinciples.length} invariants
               </span>
             </Reveal>
 

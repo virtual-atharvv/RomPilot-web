@@ -5,10 +5,20 @@ import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const Roadmap: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const [selectedVersion, setSelectedVersion] = useState<string>(ROADMAP_MILESTONES[0].version);
+  const [selectedVersion, setSelectedVersion] = useState<string>('v0.4');
 
   const selectedMilestone =
     ROADMAP_MILESTONES.find((m) => m.version === selectedVersion) ?? ROADMAP_MILESTONES[0];
+
+  const getStatusStyle = (status: 'Done' | 'Software + Simulator Ready' | 'Planned') => {
+    if (status === 'Done') {
+      return 'text-[#B8F36A] border-[#B8F36A]/40 bg-[#B8F36A]/[0.08]';
+    }
+    if (status === 'Software + Simulator Ready') {
+      return 'text-amber-300 border-amber-400/40 bg-amber-400/[0.08]';
+    }
+    return 'text-[#9298A3] border-[#252A32] bg-[#101216]';
+  };
 
   return (
     <section id="roadmap" className="py-20 sm:py-28 border-t border-[#252A32] bg-[#101216]/35">
@@ -17,14 +27,14 @@ export const Roadmap: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <SectionHeader
               kicker="Development Roadmap"
-              title="Building carefully. Shipping responsibly."
-              subtitle="Every milestone is sequenced so discovery, verification, and stock recovery precede any destructive flashing operations."
+              title="Building carefully. Shipping in order."
+              subtitle="A milestone is complete only when its exit gate passes with recorded evidence—discovery, verdicts, and stock restore come before custom flashing."
             />
 
             <div className="shrink-0 rounded-xl border border-[#252A32] bg-[#08090B] px-4 py-3 space-y-1">
-              <div className="font-mono text-[11px] text-[#9298A3]">Current Status</div>
+              <div className="font-mono text-[11px] text-[#9298A3]">Current Phase</div>
               <div className="font-mono text-xs font-semibold text-[#B8F36A]">
-                PLANNING / NOT STARTED
+                PRE-ALPHA · v0.4 REHEARSAL (SIMULATOR)
               </div>
             </div>
           </div>
@@ -95,8 +105,10 @@ export const Roadmap: React.FC = () => {
                       <span className="font-display text-base font-semibold text-[#F4F5F7]">
                         {milestone.version} — {milestone.codename}
                       </span>
-                      <span className="font-mono text-[11px] text-[#9298A3]">
-                        Planned · {milestone.phase}
+                      <span
+                        className={`font-mono text-[11px] px-2 py-0.5 rounded border ${getStatusStyle(milestone.status)}`}
+                      >
+                        {milestone.status}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-[#9298A3] leading-relaxed">
@@ -128,15 +140,17 @@ export const Roadmap: React.FC = () => {
                       {selectedMilestone.codename}
                     </h3>
                   </div>
-                  <span className="font-mono text-[11px] text-[#9298A3]">Not Started</span>
+                  <span
+                    className={`font-mono text-[11px] px-2.5 py-1 rounded-md border ${getStatusStyle(selectedMilestone.status)}`}
+                  >
+                    {selectedMilestone.status}
+                  </span>
                 </div>
 
                 <p className="text-sm text-[#9298A3] leading-relaxed">{selectedMilestone.summary}</p>
 
                 <div className="space-y-3">
-                  <p className="text-xs font-medium text-[#F4F5F7]">
-                    Planned Scope &amp; Deliverables
-                  </p>
+                  <p className="text-xs font-medium text-[#F4F5F7]">Scope &amp; Evidence</p>
                   <ul className="space-y-2.5">
                     {selectedMilestone.deliverables.map((item) => (
                       <li
@@ -149,9 +163,9 @@ export const Roadmap: React.FC = () => {
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-[#252A32] flex items-center justify-between text-xs text-[#9298A3]">
-                  <span>Milestone status</span>
-                  <span className="font-mono text-[#F4F5F7]">PLANNING / NOT STARTED</span>
+                <div className="pt-4 border-t border-[#252A32] space-y-1.5 text-xs">
+                  <div className="font-mono text-[11px] text-[#9298A3]">Exit Gate</div>
+                  <p className="text-[#F4F5F7]/90 leading-relaxed">{selectedMilestone.exitGate}</p>
                 </div>
               </motion.div>
             </AnimatePresence>

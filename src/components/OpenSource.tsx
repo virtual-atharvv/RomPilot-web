@@ -10,9 +10,9 @@ export const OpenSource: React.FC = () => {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <SectionHeader
-              kicker="Open Source"
-              title="Open source by philosophy. Community-driven by design."
-              subtitle="RomPilot is being built with transparency, verifiable engineering, and community participation at its core."
+              kicker="Open Source · GNU GPL-3.0"
+              title="A mistake here can brick a phone. Careful work wins."
+              subtitle="RomPilot is licensed under GNU GPL-3.0. Automated tests run offline in crates/sim—never on real phones—and safety-critical PRs require S1–S12 evidence."
             />
             <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
               <a
@@ -38,14 +38,12 @@ export const OpenSource: React.FC = () => {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {CONTRIBUTION_AREAS.map((area, idx) => (
             <Reveal
               key={area.title}
               delay={idx * 0.04}
-              className={`rounded-xl border border-[#252A32] bg-[#101216] hover:bg-[#15181D] transition-colors p-5 flex flex-col justify-between gap-4 ${
-                idx === 0 ? 'sm:col-span-2' : ''
-              }`}
+              className="rounded-xl border border-[#252A32] bg-[#101216] hover:bg-[#15181D] transition-colors p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
                 <p className="font-mono text-[11px] text-[#B8F36A]">{area.scope}</p>
@@ -54,8 +52,19 @@ export const OpenSource: React.FC = () => {
                   {area.description}
                 </p>
               </div>
-              <div className="pt-3 border-t border-[#252A32]/70 font-mono text-[11px] text-[#9298A3]">
-                Open contribution track
+              <div className="pt-3 border-t border-[#252A32]/70 flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span className="text-[#9298A3]">Hardware requirement</span>
+                <span
+                  className={
+                    area.sparePhone === 'Needs a spare phone'
+                      ? 'text-amber-300'
+                      : area.sparePhone === 'Any phone for read-only scan'
+                        ? 'text-[#F4F5F7]'
+                        : 'text-[#B8F36A]'
+                  }
+                >
+                  {area.sparePhone}
+                </span>
               </div>
             </Reveal>
           ))}

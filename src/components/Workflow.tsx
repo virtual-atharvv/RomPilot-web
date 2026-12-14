@@ -24,11 +24,11 @@ export const Workflow: React.FC = () => {
             <div className="shrink-0 rounded-xl border border-[#252A32] bg-[#101216] px-4 py-3 text-xs space-y-1.5">
               <div className="flex items-center gap-2 text-[#F4F5F7]">
                 <Wifi className="w-3.5 h-3.5 text-[#B8F36A]" />
-                <span>Stages 01–02: Wireless ADB (Read-only discovery)</span>
+                <span>Stages 01–04: Wireless Scout, Signed Oracle, SHA-256 Vault &amp; Plan</span>
               </div>
               <div className="flex items-center gap-2 text-[#9298A3]">
                 <Usb className="w-3.5 h-3.5 text-[#9298A3]" />
-                <span>Stage 05: Wired USB Required (Planned milestone)</span>
+                <span>Stage 05: Wired USB Required (v0.5 Lifeline &amp; v0.6 First Flight)</span>
               </div>
             </div>
           </div>
@@ -39,7 +39,7 @@ export const Workflow: React.FC = () => {
           <div className="grid grid-cols-5 gap-3">
             {WORKFLOW_STEPS.map((step, idx) => {
               const isSelected = idx === activeIndex;
-              const isFutureFlash = idx >= 3;
+              const isFutureFlash = idx === 4;
               return (
                 <motion.button
                   key={step.number}

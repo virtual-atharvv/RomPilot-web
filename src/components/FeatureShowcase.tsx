@@ -21,8 +21,8 @@ export const FeatureShowcase: React.FC = () => {
     },
     {
       name: 'Backup',
-      status: 'Verify Stock Restore Artifact & User Data Notice',
-      note: 'Confirms return-to-stock package before any destructive change.',
+      status: 'Stock Restore Staged + Media Backup (App Data Excluded)',
+      note: 'Verifies stock restore SHA-256 before writes; Vault covers media/files and explicitly states app data is not fully backed up.',
     },
     {
       name: 'USB Connection',
@@ -56,9 +56,9 @@ export const FeatureShowcase: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            kicker="The Solution · Conceptual Architecture"
+            kicker="Architecture · 8 Rust Crates + Tauri 2"
             title="Meet your Android's intelligence layer."
-            subtitle="Three coordinated layers turn opaque hardware properties and scattered downloads into transparent, verifiable decisions."
+            subtitle="Modular crates isolate process execution, Ed25519 signature verification, SHA-256 artifact staging, and atomic journal recovery."
           />
         </Reveal>
 
@@ -94,7 +94,7 @@ export const FeatureShowcase: React.FC = () => {
                   bootloader policy, and partition topology.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
-                  Conceptual preview · Read-only wireless or USB ADB inspection
+                  v0.1 Scout (Software + Sim Ready) · Zero write commands enforced by test
                 </p>
               </div>
 
@@ -234,7 +234,7 @@ export const FeatureShowcase: React.FC = () => {
                   installation methods, and explicit verification status.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
-                  Planned milestone v0.2 Oracle · Zero unvetted mirror scraping
+                  v0.2 Oracle (Golden Verified) · Pure-Rust Ed25519 + SHA-512 bundle check
                 </p>
               </div>
             </div>
@@ -248,15 +248,15 @@ export const FeatureShowcase: React.FC = () => {
             <div id="pillar-install" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <p className="font-mono text-xs text-[#B8F36A]">
-                  03 · Installation Intelligence (Future Milestone)
+                  03 · Execution &amp; Recovery (v0.3–v0.6)
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
-                  Every step planned. Every critical action verified.
+                  Build the undo before the do.
                 </h3>
                 <p className="text-sm sm:text-base text-[#9298A3] leading-relaxed">
-                  Planned for later milestones (v0.4–v0.6) after restore-to-stock recovery is
-                  proven. Installation enforces wired USB transport, preflight checks, explicit
-                  physical user consent, and crash-safe execution journals.
+                  v0.3 Vault and v0.4 Rehearsal are verified across a 20-case fault-injection
+                  matrix in simulation. Next come v0.5 Lifeline (stock restore on reference
+                  hardware) and v0.6 First Flight over wired USB.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
                   Select any stage in the pipeline to inspect its safety gate.
