@@ -248,15 +248,16 @@ export const FeatureShowcase: React.FC = () => {
             <div id="pillar-install" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <p className="font-mono text-xs text-[#B8F36A]">
-                  03 · Execution &amp; Recovery (v0.3–v0.6)
+                  03 · Execution &amp; Fleet Recovery (v0.3–v0.7)
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
                   Build the undo before the do.
                 </h3>
                 <p className="text-sm sm:text-base text-[#9298A3] leading-relaxed">
-                  v0.3 Vault and v0.4 Rehearsal are verified across a 20-case fault-injection
-                  matrix in simulation. Next come v0.5 Lifeline (stock restore on reference
-                  hardware) and v0.6 First Flight over wired USB.
+                  v0.3 Vault, v0.4 Rehearsal, v0.5 Lifeline (5/5 stock restore), v0.6 First Flight
+                  (20/20 install + auto-rollback), and v0.7 Fleet (Pixel, Motorola, OnePlusGlobal)
+                  are verified in simulation. Physical hardware attestation and v0.8 Armor are
+                  ahead.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
                   Select any stage in the pipeline to inspect its safety gate.

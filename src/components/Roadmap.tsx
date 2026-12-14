@@ -5,7 +5,7 @@ import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const Roadmap: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const [selectedVersion, setSelectedVersion] = useState<string>('v0.4');
+  const [selectedVersion, setSelectedVersion] = useState<string>('v0.7');
 
   const selectedMilestone =
     ROADMAP_MILESTONES.find((m) => m.version === selectedVersion) ?? ROADMAP_MILESTONES[0];
@@ -34,7 +34,7 @@ export const Roadmap: React.FC = () => {
             <div className="shrink-0 rounded-xl border border-[#252A32] bg-[#08090B] px-4 py-3 space-y-1">
               <div className="font-mono text-[11px] text-[#9298A3]">Current Phase</div>
               <div className="font-mono text-xs font-semibold text-[#B8F36A]">
-                PRE-ALPHA · v0.4 REHEARSAL (SIMULATOR)
+                PRE-ALPHA · v0.7 FLEET (SIMULATOR)
               </div>
             </div>
           </div>
@@ -49,7 +49,7 @@ export const Roadmap: React.FC = () => {
             &ldquo;Build the way back before building the way forward.&rdquo;
           </p>
           <span className="font-mono text-xs text-[#9298A3]">
-            v0.5 Lifeline precedes v0.6 First Flight
+            v0.5 Lifeline precedes v0.6 First Flight &amp; v0.7 Fleet
           </span>
         </Reveal>
 

@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1]}}
               className="font-mono text-xs tracking-wider text-[#B8F36A]"
             >
-              OPEN SOURCE · PRE-ALPHA (v0.4 REHEARSAL)
+              OPEN SOURCE · PRE-ALPHA (v0.7 FLEET)
             </motion.p>
 
             {/* Staggered Masked Hero Headline with light sweep */}
@@ -159,7 +159,7 @@ export const Hero: React.FC = () => {
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>S1–S12 fail-closed safety</span>
+              <span>v0.7 Fleet simulator &amp; S1–S12</span>
             </motion.div>
 
             {/* Personal Creator Signature — ATHARV */}

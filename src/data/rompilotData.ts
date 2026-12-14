@@ -16,9 +16,9 @@ export const TRUST_ECOSYSTEM: TrustItem[] = [
   {name: 'Rust (8 Crates)', category: 'Core Engine'},
   {name: 'Tauri 2 + React/TS', category: 'Desktop Shell'},
   {name: 'Wi-Fi ADB', category: 'Read-Only Scout'},
-  {name: 'USB Fastboot', category: 'v0.5+ Lifeline & Flash'},
+  {name: 'USB Fastboot', category: 'Lifeline & First Flight'},
+  {name: 'Pixel · Moto · OnePlus', category: 'v0.7 Fleet Families'},
   {name: 'Ed25519 + SHA-256', category: 'Signed Registry & Vault'},
-  {name: 'crates/sim', category: 'Fault-Injection Harness'},
   {name: 'GNU GPL-3.0', category: 'Open-Source Licence'},
 ];
 
@@ -83,7 +83,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     transport: 'Offline Ed25519 Registry',
     milestoneScope: 'v0.2 Oracle (Golden Verified)',
     description:
-      'Evaluate the scanned DeviceProfile against signed recipes and output one of five evidence-backed verdicts—refusing if anything is uncertain.',
+      'Evaluate the scanned DeviceProfile against signed recipes—enforcing family, carrier, and SKU rules—and output one of five evidence-backed verdicts.',
   },
   {
     number: '03',
@@ -103,11 +103,11 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     number: '05',
-    title: 'Unlock & Flash',
+    title: 'Unlock, Flash & Recover',
     transport: 'USB Cable Required · S12 Consent',
-    milestoneScope: 'v0.5–v0.6 Planned',
+    milestoneScope: 'v0.5–v0.7 (Sim Ready · Hardware Ahead)',
     description:
-      'Switch to wired USB for manual vendor-required unlock taps, explicit erasure consent, journaled flashing, boot verification, or stock recovery.',
+      'Execute vendor-specific unlock methods (Pixel/OnePlus fastboot flashing unlock, Motorola oem unlock key), journaled sideload installs, and automatic Lifeline stock rollback.',
   },
 ];
 
@@ -211,15 +211,15 @@ export const COMPATIBILITY_CASES: CompatibilityScenario[] = [
     tabLabel: 'NeedsPrerequisite',
     verdict: 'NEEDS PREREQUISITE',
     verdictTone: 'warning',
-    headline: 'Possible after a prerequisite action, such as a firmware update or vendor approval.',
+    headline: 'Possible after a prerequisite action, such as a firmware update or vendor unlock key.',
     explanation:
-      'RomPilot withholds installation readiness when vendor firmware lags behind the recipe minimum or an official manufacturer unlock waiting period / request has not been completed.',
+      'RomPilot withholds installation readiness when vendor firmware lags behind the recipe minimum or when a manufacturer unlock code (such as Motorola oem get_unlock_data) or approval step has not been completed.',
     deviceProfile: {
       manufacturer: 'Example OEM',
       model: 'Reference Device B (Illustrative)',
       codename: 'codename_beta',
       androidVersion: 'Android 15 (Outdated Firmware)',
-      bootloaderState: 'Locked · Waiting Period / Approval Pending',
+      bootloaderState: 'Locked · Waiting Period / Key Pending',
       firmwareBaseline: 'FW-BASE-15.0.4 (Below Minimum)',
       partitionScheme: 'Dynamic A/B',
     },
@@ -252,7 +252,7 @@ export const COMPATIBILITY_CASES: CompatibilityScenario[] = [
         status: 'warn',
         summary: 'Official OEM unlock prerequisite incomplete',
         detail:
-          'Requires vendor unlock toggle/approval and user backup prior to any data-erasing unlock step.',
+          'Requires vendor unlock toggle/key/approval and user backup prior to any data-erasing unlock step.',
       },
       {
         id: 'docs',
@@ -270,7 +270,7 @@ export const COMPATIBILITY_CASES: CompatibilityScenario[] = [
     verdictTone: 'danger',
     headline: 'The device maker or carrier does not allow unlocking on this hardware or SKU.',
     explanation:
-      'Certain regional, carrier-locked, or policy-restricted variants (such as Samsung One UI 8+, Huawei, vivo, ASUS, or carrier-locked Pixels) block bootloader unlocking. RomPilot stops cleanly with the reason and never offers exploits.',
+      'Certain regional, carrier-locked, or CID-restricted variants (such as Samsung One UI 8+, Huawei, vivo, ASUS, carrier Pixels, or T-Mobile/China OnePlus variants) block bootloader unlocking. RomPilot stops cleanly with the reason and never offers exploits.',
     deviceProfile: {
       manufacturer: 'Example OEM',
       model: 'Reference Device C (Carrier / Restricted SKU)',
@@ -285,8 +285,8 @@ export const COMPATIBILITY_CASES: CompatibilityScenario[] = [
         id: 'match',
         label: 'S2 · Codename & SKU match',
         status: 'pass',
-        summary: 'Restricted carrier or regional SKU identified accurately',
-        detail: 'SKU differs from the unlockable retail variant despite sharing a similar retail name.',
+        summary: 'Restricted carrier, CID, or regional SKU identified accurately',
+        detail: 'VariantConstraints detect blocked carrier/region variants even when sharing the same retail name.',
       },
       {
         id: 'source',
@@ -500,7 +500,7 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   {
     number: 'S2',
     title: 'Codename and model/SKU must match in Android and fastboot',
-    detail: 'Both Android getprop and fastboot getvar identifiers must agree with the signed recipe before execution.',
+    detail: 'Both Android getprop and fastboot getvar identifiers—plus variant/carrier/CID checks—must agree with the signed recipe.',
     gate: 'Identity Gate',
   },
   {
@@ -512,7 +512,7 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   {
     number: 'S4',
     title: 'Verified stock restore image on disk before destructive steps',
-    detail: 'Planner refuses to proceed unless a verified stock return-to-factory artifact exists on disk first.',
+    detail: 'Planner and Lifeline refuse to proceed unless a verified stock return-to-factory artifact exists on disk first.',
     gate: 'Recovery Gate',
   },
   {
@@ -536,13 +536,13 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   {
     number: 'S8',
     title: 'Never touch bootloader or modem unless a reviewed recipe requires it',
-    detail: 'Critical low-level partitions remain off-limits unless explicitly declared and peer-reviewed in a recipe.',
+    detail: 'Critical low-level partitions are guarded by CriticalPartitionBlocked unless explicitly declared in a reviewed recipe.',
     gate: 'Policy Guard',
   },
   {
     number: 'S9',
     title: 'Journal every destructive step before and after; resume or recover',
-    detail: 'Atomic on-disk ExecutionJournal tracks every operation so power or cable faults resume or fall back to stock.',
+    detail: 'Atomic on-disk ExecutionJournal tracks every operation so power or cable faults resume or trigger Lifeline stock recovery.',
     gate: 'Recovery Gate',
   },
   {
@@ -582,21 +582,21 @@ export const ROM_ECOSYSTEM_PROJECTS: EcosystemProject[] = [
   },
   {
     name: 'crDroid',
-    classification: 'Planned Expansion (v0.7+)',
+    classification: 'Planned Registry Target (v0.7+)',
     focus: 'LineageOS base · Configurable performance & UI',
     description:
-      'Planned for post-v0.6 multi-family registry expansion once hardware-attested LineageOS installation is proven.',
+      'Representable across Pixel, Motorola, and global OnePlus recipe families once per-family hardware attestations complete.',
   },
   {
     name: 'Evolution X',
-    classification: 'Planned Expansion (v0.7+)',
+    classification: 'Planned Registry Target (v0.7+)',
     focus: 'Pixel-inspired UX · Maintainer builds',
     description:
-      'Representable in the signed recipe schema with explicit stock restore links, minimum firmware baselines, and SHA-256 verification.',
+      'Supported through signed recipe schemas enforcing stock restore URLs, minimum firmware baselines, and SHA-256 verification.',
   },
   {
     name: 'PixelOS',
-    classification: 'Planned Expansion (v0.7+)',
+    classification: 'Planned Registry Target (v0.7+)',
     focus: 'Minimalist AOSP · Focused stability',
     description:
       'Clean AOSP distribution aligned with RomPilot’s preference for verifiable releases, current SPL baselines, and zero mirror scraping.',
@@ -655,7 +655,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     summary: 'Pure-Rust Ed25519 + SHA-512 signed registry verification, 5-state verdict engine, and "Why" screen.',
     deliverables: [
       'Offline Ed25519 verification before parsing recipe payloads (crates/registry)',
-      '6/6 golden verdict tests covering Supported, UnlockBlocked, S2 SKU & fastboot refusals',
+      'Golden verdict tests covering Supported, UnlockBlocked, S2 SKU & fastboot refusals',
       'Desktop "Why" verdict screen ready (production signed recipes pending)',
     ],
     exitGate: 'Golden tests for every verdict kind; wrong-codename and SKU fixtures refused',
@@ -682,7 +682,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     deliverables: [
       'build_verified_plan enforcing S3/S4/S5/S11/S12 guards before any step runs',
       'Atomic disk ExecutionJournal with resume_plan and stock-recovery fallback',
-      'Exhaustive 20/20 step × fault simulator matrix + desktop Rehearsal UI on pvt',
+      'Exhaustive 20/20 step × fault simulator matrix + desktop Rehearsal UI',
     ],
     exitGate: 'Interrupting EVERY step in the simulator cleanly resumes or lands in recovery (20/20)',
   },
@@ -690,47 +690,47 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     version: 'v0.5',
     codename: 'Lifeline',
     phase: 'Recovery First',
-    status: 'Planned',
-    summary: 'Wired USB transport and restore-to-stock validation on one non-carrier reference Pixel (e.g. bluejay).',
+    status: 'Software + Simulator Ready',
+    summary: 'Wired USB transport, fastboot probe, resumable stock restore, 5/5 sim suite, and recovery guide.',
     deliverables: [
-      'Wired USB fastboot transport in crates/transport',
-      '5 consecutive verified stock restorations on reference physical hardware',
-      'Recovery guide independently tested before any custom ROM flashing ships',
+      'Typed USB ADB/fastboot CommandSpecs + S8 critical partition blocks (crates/transport)',
+      'execute_lifeline_restore journaled restore engine + 5/5 consecutive sim + USB-drop resume',
+      'docs/guides/v0.5-lifeline-recovery.md + Lifeline UI (0/5 physical restores pending hardware)',
     ],
-    exitGate: '5 consecutive stock restores succeed; recovery guide tested by a second person',
+    exitGate: '5 consecutive physical restores succeed on reference Pixel; recovery guide second-person tested',
   },
   {
     version: 'v0.6',
     codename: 'First Flight',
     phase: 'Guided Flashing',
-    status: 'Planned',
-    summary: 'Guided bootloader unlocking and verified LineageOS installation on the reference device.',
+    status: 'Software + Simulator Ready',
+    summary: 'Guided unlock, sideload install, automatic Lifeline stock rollback, 20/20 sim suite, and guide.',
     deliverables: [
-      'On-screen vendor unlock guidance paired with S12 explicit erasure consent',
-      'End-to-end verified LineageOS installation with journaled recovery fallback',
-      'Real-hardware boot verification across 20 consecutive clean installs',
+      'execute_first_flight_install enforcing S1–S12, S10 OEM guidance, and automatic Lifeline rollback',
+      '20 consecutive clean simulator installs with 0 unrecovered failures (crates/sim)',
+      'docs/guides/v0.6-first-flight.md + First Flight UI (0/20 physical installs pending hardware)',
     ],
-    exitGate: '20 consecutive clean installs on reference device, 0 unrecovered failures',
+    exitGate: '20 consecutive clean physical installs on reference device, 0 unrecovered failures',
   },
   {
     version: 'v0.7',
     codename: 'Fleet',
-    phase: 'Expansion',
-    status: 'Planned',
-    summary: 'Hardware-attested expansion to second and third device families (e.g. Motorola, global OnePlus).',
+    phase: 'Multi-Family Expansion',
+    status: 'Software + Simulator Ready',
+    summary: 'Pixel, Motorola, and OnePlusGlobal capabilities, variant/carrier exclusions, and 3-family sim gates.',
     deliverables: [
-      'Multi-OEM unlock flow & partition adapters behind verified recipe tests',
-      'Physical hardware attestation for each new device family',
-      'Registry expansion beyond LineageOS reference hardware',
+      'DeviceFamily, BootloaderUnlockMethod (incl. Motorola oem get_unlock_data/unlock), VariantConstraints, HardwareAttestation',
+      'Carrier/CID/region refusal checks in crates/verdict + 4 new golden tests + multi-family executor',
+      '3-family simulator gates (crates/sim/src/fleet.rs) + docs/guides/v0.7-fleet.md (0 physical units attested)',
     ],
-    exitGate: 'Each recipe attested on physical hardware; same safety gates per family',
+    exitGate: 'Physical hardware_attested = true (tested_units >= 1) per Pixel, Motorola, and global OnePlus family',
   },
   {
     version: 'v0.8',
     codename: 'Armor',
-    phase: 'Hardening',
+    phase: 'Hardening (Next)',
     status: 'Planned',
-    summary: 'Published threat model, signed/notarized installers, opt-in redacted diagnostics, external audit.',
+    summary: 'Published threat model, signed/notarized installers, opt-in diagnostics, external security audit.',
     deliverables: [
       'External security review of executor state machine and registry trust chain',
       'Signed & notarized desktop binaries across Windows, Linux, and macOS',
@@ -769,6 +769,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
 export interface ContributionArea {
   title: string;
   scope: string;
+  goodFirstStep: string;
   sparePhone: string;
   description: string;
 }
@@ -777,46 +778,157 @@ export const CONTRIBUTION_AREAS: ContributionArea[] = [
   {
     title: 'Rust core engineering',
     scope: 'crates/{transport,probe,registry,verdict,planner,executor,vault}',
-    sparePhone: 'No spare phone needed',
+    goodFirstStep: 'Pick a crate task in the active milestone',
+    sparePhone: 'No',
     description:
-      'Pick a crate task in the active milestone—all automated tests run safely offline without touching physical phones.',
+      'Build deterministic parsers, Ed25519/SHA-256 verifiers, and resumable state machines. Automated tests run offline without hardware.',
   },
   {
-    title: 'Desktop UI & Accessibility',
+    title: 'Desktop UI',
     scope: 'apps/desktop (Tauri 2 + React/TS)',
-    sparePhone: 'No spare phone needed',
+    goodFirstStep: 'Accessibility, clear wording, error states',
+    sparePhone: 'No',
     description:
-      'Improve accessibility, clear error states, plain-language warnings, and interactive screens for Scout, Oracle, Vault, and Rehearsal.',
+      'Refine interactive workflows, plain-language erasure warnings, accessibility states, and diagnostic screens.',
   },
   {
-    title: 'Simulator & Fault Injection',
-    scope: 'crates/sim · 20-Case Matrix',
-    sparePhone: 'No spare phone needed',
+    title: 'Simulator',
+    scope: 'crates/sim · Fault Injection',
+    goodFirstStep: 'Add a failure case such as a pulled cable',
+    sparePhone: 'No',
     description:
-      'Add failure scenarios such as mid-flash cable pulls, malformed ADB output, or truncated downloads.',
+      'Expand the fault-injection test matrix across steps, transport timeouts, truncated archives, and multi-family states.',
   },
   {
-    title: 'Device Recipes (v0.2+)',
+    title: 'Device recipe',
     scope: 'registry/ · Device Support Request',
-    sparePhone: 'Needs a spare phone',
+    goodFirstStep: 'Open a Device support request',
+    sparePhone: 'Yes (Spare phone)',
     description:
-      'Recipes are data (never shell commands) requiring exact codenames, ROM + stock SHA-256 hashes, firmware minimums, and physical test proof.',
+      'Recipes are declarative YAML/JSON (never shell commands) requiring exact codenames, carrier/region bounds, ROM + stock SHA-256 hashes, and physical test results.',
   },
   {
-    title: 'Hardware Scan Testing (v0.1+)',
-    scope: 'Physical Device Validation (0/10 gate)',
-    sparePhone: 'Any phone for read-only scan',
+    title: 'Testing',
+    scope: 'Physical Device Validation (from v0.1)',
+    goodFirstStep: 'Run a scan and report wrong results',
+    sparePhone: 'Any phone for scanning',
     description:
-      'Run a read-only Scout scan and report inaccurate codename, SKU, or bootloader detections—remembering to strip serials and IMEI from logs.',
+      'Run read-only Scout scans and report inaccurate codename, SKU, or bootloader detections—stripping serials and IMEI first.',
   },
   {
-    title: 'Documentation & Hindi Translation',
-    scope: 'README · roadmap · Bilingual v0.9',
-    sparePhone: 'No spare phone needed',
+    title: 'Documentation & Hindi translation',
+    scope: 'README · CONTRIBUTING · Bilingual v0.9',
+    goodFirstStep: 'Fix anything that confused you',
+    sparePhone: 'No',
     description:
-      'Fix anything confusing in setup or safety guides and help bring clear Hindi and English localization to RomPilot.',
+      'Clarify setup instructions, safety explanations, recovery steps, and help translate RomPilot into Hindi.',
   },
 ];
+
+export const CONTRIBUTING_GROUND_RULES: string[] = [
+  'No FRP, screen-lock, or carrier-lock bypasses, and no unlock exploits.',
+  'No automatic bootloader relocking (enforces invariant S7).',
+  'No code that guesses when a device, variant, or response is unknown (S1).',
+  'Never commit ROM images, binaries, signing keys, tokens, or personal identifiers.',
+  'Never submit device facts, firmware limits, SHA-256 hashes, or links that were not verified.',
+];
+
+export interface TestingRequirement {
+  crateOrArea: string;
+  requirement: string;
+}
+
+export const CONTRIBUTING_TESTING_MATRIX: TestingRequirement[] = [
+  {
+    crateOrArea: 'crates/transport',
+    requirement: 'Parsing tests for good, malformed, and timed-out ADB/fastboot responses.',
+  },
+  {
+    crateOrArea: 'crates/verdict',
+    requirement: 'A golden file per new case, including a refusal (UPDATE_GOLDEN=1 cargo test -p verdict --test golden).',
+  },
+  {
+    crateOrArea: 'crates/planner, crates/executor',
+    requirement: 'Fault injection at every new step showing deterministic resume or stock recovery.',
+  },
+  {
+    crateOrArea: 'crates/registry',
+    requirement: 'Rejection of bad signatures, mismatched SHA-256/512 hashes, and unknown fields.',
+  },
+  {
+    crateOrArea: 'apps/desktop',
+    requirement: 'Component tests, ESLint/typecheck/build pass, plus a screenshot in the pull request.',
+  },
+];
+
+export const CONTRIBUTING_SAFETY_EVIDENCE: string[] = [
+  'Which safety invariants (S1 to S12) the change touches.',
+  'Full cargo test / crates/sim simulator output.',
+  'Exact behaviour if the USB cable, power, or app fails halfway.',
+  'Hardware tested (exact model/codename/firmware), or explicitly "none".',
+];
+
+export interface IssueReportType {
+  situation: string;
+  template: string;
+  guidance: string;
+}
+
+export const CONTRIBUTING_REPORT_TYPES: IssueReportType[] = [
+  {
+    situation: 'Phone does not boot or lost data',
+    template: 'Flash failure (urgent)',
+    guidance: 'Stop immediately. Do not relock the bootloader or keep flashing.',
+  },
+  {
+    situation: 'Wrong behaviour, phone fine',
+    template: 'Bug report',
+    guidance: 'Include OS, commit/nightly version, and redacted logs.',
+  },
+  {
+    situation: 'New phone support',
+    template: 'Device support request',
+    guidance: 'Provide exact codename, SKU bounds, primary links, and spare-phone test status.',
+  },
+  {
+    situation: 'Improvement or feature idea',
+    template: 'Feature request',
+    guidance: 'Open an issue before starting work larger than a small fix.',
+  },
+  {
+    situation: 'Security vulnerability',
+    template: 'Private report (SECURITY.md)',
+    guidance: 'Never disclose exploits or key/signature bugs in public issues.',
+  },
+];
+
+export const CONTRIBUTING_SETUP_COMMANDS = `# Debian / Kali Linux dependencies + Rust toolchain
+sudo apt update && sudo apt install -y git nodejs npm adb fastboot build-essential curl wget file \\
+  libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Fork, clone & branch from upstream/dev
+git clone https://github.com/<your-username>/RomPilot.git && cd RomPilot
+git remote add upstream https://github.com/virtual-atharvv/RomPilot.git
+git fetch upstream && git switch -c feat/sim-unplug-case upstream/dev`;
+
+export const CONTRIBUTING_VERIFY_COMMANDS = `# Mandatory checks before every push (never touch a real phone in automated tests)
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+
+cd apps/desktop
+npm ci && npm run lint && npm run typecheck && npm test && npm run build`;
+
+export const CONTRIBUTING_RECIPE_YAML = `# Recipes are declarative data — never shell commands
+codename: <codename>
+models: [<model-number>]
+experimental: true
+unlock: { method: <typed-method>, source: <url> }
+firmware: { minimum: <version>, anti_rollback: <index-or-unknown> }
+rom: { url: <url>, sha256: <sha256>, source: <url> }
+stock: { url: <url>, sha256: <sha256> }
+tested: []`;
 
 export interface FAQItem {
   question: string;
@@ -827,7 +939,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What is RomPilot, and is there a release yet?',
     answer:
-      'RomPilot is an open-source (GNU GPL-3.0) desktop application built with Tauri 2 and Rust for Windows, Linux, and macOS. Milestones v0.0–v0.4 are implemented in the core Rust crates and offline simulator (wireless Scout, Ed25519 Oracle verdicts, SHA-256 Vault verification, and 20-case Rehearsal fault injection), with nightly builds on GitHub—however, the 10-phone v0.1 scan gate, production signed recipes, and v0.5–v0.6 USB flashing have not shipped yet.',
+      'RomPilot is an open-source (GNU GPL-3.0) desktop application built with Tauri 2 and Rust for Windows, Linux, and macOS. Milestones v0.0–v0.7 are implemented in the core Rust crates and offline simulators (Scout, Oracle, Vault, Rehearsal, Lifeline, First Flight, and v0.7 Fleet across Pixel, Motorola, and OnePlusGlobal), with nightly builds on GitHub—however, physical multi-phone testing, production signed recipes, and a final GA installer remain ahead.',
   },
   {
     question: 'Why do I need a USB cable if the scan is wireless?',
@@ -842,7 +954,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'Can RomPilot brick my phone?',
     answer:
-      'Any flashing tool carries real risk, and RomPilot will never guarantee zero risk. It mitigates risk with S1–S12 invariants: refusing uncertain matches, verifying Ed25519 registry signatures and SHA-256 digests, staging a verified stock restore image before destructive steps (v0.5 Lifeline before v0.6 First Flight), and journaling every step for resume or recovery.',
+      'Any flashing tool carries real risk, and RomPilot will never guarantee zero risk. It mitigates risk with S1–S12 invariants: refusing uncertain matches, verifying Ed25519 registry signatures and SHA-256 digests, verifying stock restore first (v0.5 Lifeline before v0.6 First Flight), and journaling every step for resume or automatic stock rollback.',
   },
   {
     question: 'Does RomPilot work with Samsung, Huawei, or every Android phone?',
@@ -862,6 +974,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What is the current repository architecture?',
     answer:
-      'The workspace spans apps/desktop/ (Tauri 2 + React/TS) and eight Rust crates: transport (the sole place adb/fastboot processes spawn), probe, registry (Ed25519 + SHA-512), verdict, vault (SHA-256 + backup), planner, executor (atomic ExecutionJournal), and sim (20-case fault-injection test harness).',
+      'The workspace spans apps/desktop/ (Tauri 2 + React/TS) and eight Rust crates: transport (the sole place adb/fastboot processes spawn), probe, registry (Ed25519 + SHA-512), verdict, vault (SHA-256 + backup), planner, executor (atomic ExecutionJournal + Lifeline/First Flight engines), and sim (fault-injection & 3-family Fleet harness).',
   },
 ];

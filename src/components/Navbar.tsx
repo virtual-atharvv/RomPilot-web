@@ -13,6 +13,7 @@ const NAV_LINKS = [
   {label: 'Technology', href: '#technology'},
   {label: 'Compatibility', href: '#compatibility'},
   {label: 'Roadmap', href: '#roadmap'},
+  {label: 'Contribute', href: '#contribute'},
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {

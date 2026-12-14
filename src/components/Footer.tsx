@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
               with Tauri 2 and Rust for Windows, Linux, and macOS.
             </p>
             <p className="font-mono text-[11px] text-[#B8F36A]">
-              PRE-ALPHA · v0.4 REHEARSAL (SIMULATOR) · GNU GPL-3.0
+              PRE-ALPHA · v0.7 FLEET (SIMULATOR) · GNU GPL-3.0
             </p>
           </div>
 
@@ -58,6 +58,9 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
                 </a>
                 <a href="#roadmap" className="hover:text-[#F4F5F7] transition-colors">
                   Roadmap
+                </a>
+                <a href="#contribute" className="hover:text-[#F4F5F7] transition-colors">
+                  Contribute
                 </a>
               </nav>
             </div>

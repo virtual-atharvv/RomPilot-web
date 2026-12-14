@@ -35,7 +35,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#252A32]">
           <div>
             <p className="font-mono text-xs text-[#B8F36A]">
-              Project Brief · PRE-ALPHA (v0.4 REHEARSAL) · GNU GPL-3.0
+              Project Brief · PRE-ALPHA (v0.7 FLEET) · GNU GPL-3.0
             </p>
             <h2
               id="docs-modal-title"
@@ -59,9 +59,10 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
             RomPilot is an open-source (<strong className="text-[#F4F5F7]">GNU GPL-3.0</strong>)
             desktop application built with <strong className="text-[#F4F5F7]">Rust</strong> (8 core
             crates) and <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> for Windows,
-            Linux, and macOS. Milestones <strong className="text-[#F4F5F7]">v0.0–v0.4</strong> are
-            implemented in software and simulator testing; physical multi-phone validation and USB
-            flashing (<strong className="text-[#F4F5F7]">v0.5–v0.6</strong>) remain ahead.
+            Linux, and macOS. Milestones <strong className="text-[#F4F5F7]">v0.0–v0.7</strong> are
+            implemented across software and simulators—including 3-family support (Pixel,
+            Motorola, OnePlusGlobal)—while physical hardware gates and{' '}
+            <strong className="text-[#F4F5F7]">v0.8 Armor</strong> remain ahead.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -78,11 +79,12 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Usb className="w-4 h-4 text-[#B8F36A]" />
-                <span>v0.5 Lifeline &amp; v0.6 First Flight</span>
+                <span>v0.5 Lifeline · v0.6 First Flight · v0.7 Fleet</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Wired USB transport, stock restoration before custom flashing, manual OEM unlocking,
-                and atomic disk ExecutionJournal recovery on physical reference hardware.
+                Wired USB transport, stock restore verification, Pixel/Motorola/OnePlusGlobal
+                unlock &amp; sideload flows, and automatic Lifeline rollback (physical attestation
+                ahead).
               </p>
             </div>
           </div>

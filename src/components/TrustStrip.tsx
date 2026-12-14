@@ -15,7 +15,7 @@ export const TrustStrip: React.FC = () => {
               Built with Rust, Tauri 2, and fail-closed verification.
             </p>
             <p className="text-xs text-[#9298A3] mt-1">
-              Pre-alpha workspace (v0.0–v0.4 simulator ready) · USB flashing ships in v0.5–v0.6
+              Pre-alpha workspace (v0.0–v0.7 software &amp; simulators ready) · Physical hardware gates ahead
             </p>
           </div>
 

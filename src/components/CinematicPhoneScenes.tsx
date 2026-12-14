@@ -59,7 +59,7 @@ const SCENES: SceneSpec[] = [
     sceneLabel: 'Scene C · Safety Architecture',
     title: 'Verification, preflight, consent, and recovery.',
     subtitle:
-      'Enforcing invariants S1–S12: v0.4 Rehearsal proves 20/20 simulated fault recovery ahead of v0.5 Lifeline stock restore and v0.6 First Flight over USB.',
+      'Enforcing invariants S1–S12: v0.4–v0.7 software & 3-family simulators verify fault recovery, Lifeline stock rollback, and multi-family USB unlock gates ahead of physical tests.',
     rotateY: -4,
     rotateX: 8,
     leftNodes: [
