@@ -1,8 +1,8 @@
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
 export const TELEGRAM_URL = 'https://t.me/virtual_athrvv';
 export const TELEGRAM_HANDLE = '@virtual_athrvv';
-export const INSTAGRAM_URL = 'https://instagram.com/virtual-athrvv';
-export const INSTAGRAM_HANDLE = '@virtual-athrvv';
+export const INSTAGRAM_URL = 'https://instagram.com/virtual_athrvv';
+export const INSTAGRAM_HANDLE = '@virtual_athrvv';
 
 export interface TrustItem {
   name: string;
