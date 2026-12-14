@@ -1,5 +1,5 @@
-import React from 'react';
-import {motion, useReducedMotion} from 'motion/react';
+import React, {useRef, useState, useEffect} from 'react';
+import {motion, useReducedMotion, useMotionValue, useSpring} from 'motion/react';
 
 export const RomPilotLogo: React.FC<{className?: string}> = ({className = 'w-7 h-7'}) => (
   <svg
@@ -36,9 +36,57 @@ export const Reveal: React.FC<RevealProps> = ({children, className = '', delay =
     <motion.div
       initial={{opacity: 0, y: 18}}
       whileInView={{opacity: 1, y: 0}}
-      viewport={{once: true, amount: 0.15}}
-      transition={{duration: 0.48, delay, ease: [0.16, 1, 0.3, 1]}}
+      viewport={{once: true, amount: 0.14}}
+      transition={{duration: 0.5, delay, ease: [0.16, 1, 0.3, 1]}}
       className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+interface MagneticWrapperProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const MagneticWrapper: React.FC<MagneticWrapperProps> = ({children, className = ''}) => {
+  const prefersReducedMotion = useReducedMotion();
+  const [canHover, setCanHover] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, {stiffness: 260, damping: 20});
+  const y = useSpring(rawY, {stiffness: 260, damping: 20});
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      setCanHover(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    }
+  }, []);
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !canHover || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const dx = ((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)) * 4;
+    const dy = ((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)) * 4;
+    rawX.set(dx);
+    rawY.set(dy);
+  };
+
+  const handleLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      style={prefersReducedMotion || !canHover ? undefined : {x, y}}
+      className={`inline-block ${className}`}
     >
       {children}
     </motion.div>

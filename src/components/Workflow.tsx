@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
+import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
 import {Wifi, Usb, ArrowRight} from 'lucide-react';
 import {WORKFLOW_STEPS} from '../data/rompilotData';
 import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const Workflow: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const activeStep = WORKFLOW_STEPS[activeIndex];
 
@@ -14,36 +16,38 @@ export const Workflow: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <SectionHeader
               kicker="How RomPilot Works"
-              title="From device discovery to informed decisions."
-              subtitle="Steps 01–05 focus on read-only discovery and evidence-backed evaluation. Steps 06–08 belong to later safety-gated milestones."
+              title="Five deliberate stages from scan to safety-gated flash."
+              subtitle="Wireless debugging powers strictly read-only discovery and analysis. Actual flashing workflows require wired USB and explicit physical consent."
             />
 
             {/* Transport distinction note */}
             <div className="shrink-0 rounded-xl border border-[#252A32] bg-[#101216] px-4 py-3 text-xs space-y-1.5">
               <div className="flex items-center gap-2 text-[#F4F5F7]">
                 <Wifi className="w-3.5 h-3.5 text-[#B8F36A]" />
-                <span>Steps 01–03: Wireless ADB (Read-only scan)</span>
+                <span>Stages 01–02: Wireless ADB (Read-only discovery)</span>
               </div>
               <div className="flex items-center gap-2 text-[#9298A3]">
                 <Usb className="w-3.5 h-3.5 text-[#9298A3]" />
-                <span>Steps 07–08: Wired USB Required (Planned flashing)</span>
+                <span>Stage 05: Wired USB Required (Planned milestone)</span>
               </div>
             </div>
           </div>
         </Reveal>
 
-        {/* Desktop Interactive Horizontal Pipeline */}
+        {/* Desktop Interactive 5-Stage Pipeline */}
         <Reveal delay={0.08} className="hidden lg:block mt-14">
-          <div className="grid grid-cols-8 gap-2.5">
+          <div className="grid grid-cols-5 gap-3">
             {WORKFLOW_STEPS.map((step, idx) => {
               const isSelected = idx === activeIndex;
-              const isFutureFlash = idx >= 5;
+              const isFutureFlash = idx >= 3;
               return (
-                <button
+                <motion.button
                   key={step.number}
                   type="button"
+                  whileHover={prefersReducedMotion ? undefined : {y: -2}}
+                  whileTap={prefersReducedMotion ? undefined : {scale: 0.98}}
                   onClick={() => setActiveIndex(idx)}
-                  className={`group relative rounded-xl border p-4 text-left transition-all duration-150 cursor-pointer flex flex-col justify-between min-h-[156px] ${
+                  className={`group relative rounded-xl border p-5 text-left transition-colors duration-150 cursor-pointer flex flex-col justify-between min-h-[168px] ${
                     isSelected
                       ? 'bg-[#15181D] border-[#B8F36A]'
                       : 'bg-[#08090B] border-[#252A32] hover:bg-[#101216] hover:border-[#3A414D]'
@@ -59,52 +63,63 @@ export const Workflow: React.FC = () => {
                         {step.number}
                       </span>
                       {idx < WORKFLOW_STEPS.length - 1 && (
-                        <ArrowRight className="w-3 h-3 text-[#3A414D] group-hover:text-[#9298A3] transition-colors" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#3A414D] group-hover:text-[#9298A3] transition-colors" />
                       )}
                     </div>
-                    <div className="mt-3 font-display text-base font-semibold text-[#F4F5F7]">
+                    <div className="mt-3 font-display text-lg font-semibold text-[#F4F5F7]">
                       {step.title}
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[#252A32]/70 space-y-1">
-                    <div className="font-mono text-[10px] text-[#9298A3] truncate">
+                  <div className="pt-4 border-t border-[#252A32]/70 space-y-1">
+                    <div className="font-mono text-[11px] text-[#9298A3] truncate">
                       {step.transport}
                     </div>
                     <div
-                      className={`font-mono text-[10px] truncate ${
+                      className={`font-mono text-[11px] truncate ${
                         isFutureFlash ? 'text-amber-400/90' : 'text-[#B8F36A]/90'
                       }`}
                     >
                       {step.milestoneScope}
                     </div>
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
           {/* Active Step Inspector Panel */}
           <div className="mt-4 rounded-xl border border-[#252A32] bg-[#101216] p-6 flex items-center justify-between gap-8">
-            <div className="space-y-1.5 max-w-3xl">
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="text-[#B8F36A]">Step {activeStep.number}</span>
-                <span className="text-[#3A414D]">/</span>
-                <span className="text-[#F4F5F7]">{activeStep.transport}</span>
-                <span className="text-[#3A414D]">/</span>
-                <span className="text-[#9298A3]">{activeStep.milestoneScope}</span>
-              </div>
-              <h3 className="font-display text-xl font-semibold text-[#F4F5F7]">
-                {activeStep.title}
-              </h3>
-              <p className="text-sm text-[#9298A3] leading-relaxed">{activeStep.description}</p>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep.number}
+                initial={prefersReducedMotion ? undefined : {opacity: 0, x: -8}}
+                animate={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+                exit={prefersReducedMotion ? undefined : {opacity: 0, x: 8}}
+                transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
+                className="space-y-1.5 max-w-3xl"
+              >
+                <div className="flex items-center gap-3 font-mono text-xs">
+                  <span className="text-[#B8F36A]">Stage {activeStep.number}</span>
+                  <span className="text-[#3A414D]">/</span>
+                  <span className="text-[#F4F5F7]">{activeStep.transport}</span>
+                  <span className="text-[#3A414D]">/</span>
+                  <span className="text-[#9298A3]">{activeStep.milestoneScope}</span>
+                </div>
+                <h3 className="font-display text-xl font-semibold text-[#F4F5F7]">
+                  {activeStep.title}
+                </h3>
+                <p className="text-sm text-[#9298A3] leading-relaxed">{activeStep.description}</p>
+              </motion.div>
+            </AnimatePresence>
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() =>
-                  setActiveIndex((prev) => (prev - 1 + WORKFLOW_STEPS.length) % WORKFLOW_STEPS.length)
+                  setActiveIndex(
+                    (prev) => (prev - 1 + WORKFLOW_STEPS.length) % WORKFLOW_STEPS.length,
+                  )
                 }
                 className="px-3.5 py-2 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#08090B] hover:bg-[#15181D] rounded-lg transition-colors cursor-pointer"
               >
@@ -115,7 +130,7 @@ export const Workflow: React.FC = () => {
                 onClick={() => setActiveIndex((prev) => (prev + 1) % WORKFLOW_STEPS.length)}
                 className="px-3.5 py-2 text-xs font-medium text-[#08090B] bg-[#B8F36A] hover:bg-[#c8f789] rounded-lg transition-colors cursor-pointer"
               >
-                Next step
+                Next stage
               </button>
             </div>
           </div>
@@ -132,7 +147,7 @@ export const Workflow: React.FC = () => {
               <div className="flex items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2.5">
                   <span className="font-mono text-xs text-[#B8F36A] tabular-nums">
-                    Step {step.number}
+                    Stage {step.number}
                   </span>
                   <span className="text-base font-display font-semibold text-[#F4F5F7]">
                     {step.title}

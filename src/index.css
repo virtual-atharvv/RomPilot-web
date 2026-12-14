@@ -49,6 +49,23 @@
   background-size: 48px 48px;
 }
 
+/* Fine micro-grid for precision hardware frames */
+.bg-micro-grid {
+  background-image:
+    linear-gradient(to right, rgba(184, 243, 106, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 243, 106, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 3D Perspective utilities */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
 /* Custom hairline surface elevation */
 .surface-card {
   background-color: #101216;

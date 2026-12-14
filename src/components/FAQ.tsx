@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
+import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
 import {Plus, Minus} from 'lucide-react';
 import {FAQ_ITEMS} from '../data/rompilotData';
 import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const FAQ: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -39,11 +41,19 @@ export const FAQ: React.FC = () => {
                     )}
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-[#9298A3] leading-relaxed bg-[#101216]/40">
-                    {item.answer}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={prefersReducedMotion ? undefined : {opacity: 0, y: -4}}
+                      animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+                      exit={prefersReducedMotion ? undefined : {opacity: 0, y: -4}}
+                      transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
+                      className="px-6 pb-5 pt-1 text-sm text-[#9298A3] leading-relaxed bg-[#101216]/40"
+                    >
+                      {item.answer}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

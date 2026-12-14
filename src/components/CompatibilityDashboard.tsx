@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
 import {
   CheckCircle2,
   AlertTriangle,
@@ -6,9 +7,10 @@ import {
   HelpCircle,
   ChevronDown,
   ChevronUp,
+  ArrowRight,
 } from 'lucide-react';
 import {
-  COMPATIBILITY_SCENARIOS,
+  COMPATIBILITY_CASES,
   CompatibilityScenario,
   EvidenceCategory,
 } from '../data/rompilotData';
@@ -53,14 +55,22 @@ const EvidenceStatusIcon: React.FC<{status: EvidenceCategory['status']}> = ({sta
   }
 };
 
+const EVALUATION_PIPELINE = [
+  'Device identification',
+  'ROM metadata',
+  'Evidence evaluation',
+  'Verdict',
+];
+
 export const CompatibilityDashboard: React.FC = () => {
-  const [scenarioId, setScenarioId] = useState<string>(COMPATIBILITY_SCENARIOS[0].id);
+  const prefersReducedMotion = useReducedMotion();
+  const [scenarioId, setScenarioId] = useState<string>(COMPATIBILITY_CASES[0].id);
   const [expandedEvidenceIds, setExpandedEvidenceIds] = useState<Record<string, boolean>>({
     match: true,
   });
 
   const activeScenario =
-    COMPATIBILITY_SCENARIOS.find((item) => item.id === scenarioId) ?? COMPATIBILITY_SCENARIOS[0];
+    COMPATIBILITY_CASES.find((item) => item.id === scenarioId) ?? COMPATIBILITY_CASES[0];
   const verdictTone = verdictStyleMap[activeScenario.verdictTone];
 
   const toggleEvidence = (id: string) => {
@@ -78,15 +88,30 @@ export const CompatibilityDashboard: React.FC = () => {
           />
         </Reveal>
 
+        {/* Conceptual Evaluation Pipeline Chain */}
+        <Reveal delay={0.04} className="mt-8 flex flex-wrap items-center gap-2 text-xs">
+          {EVALUATION_PIPELINE.map((stage, idx) => (
+            <React.Fragment key={stage}>
+              <span className="px-3 py-1.5 rounded-lg border border-[#252A32] bg-[#101216] font-mono text-[#F4F5F7]">
+                <span className="text-[#B8F36A] mr-1.5">0{idx + 1}</span>
+                {stage}
+              </span>
+              {idx < EVALUATION_PIPELINE.length - 1 && (
+                <ArrowRight className="w-3.5 h-3.5 text-[#3A414D]" />
+              )}
+            </React.Fragment>
+          ))}
+        </Reveal>
+
         {/* Scenario Switcher Controls */}
-        <Reveal delay={0.05} className="mt-10">
+        <Reveal delay={0.06} className="mt-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
             <div
               role="tablist"
               aria-label="Conceptual compatibility verdict scenarios"
               className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#101216] border border-[#252A32]"
             >
-              {COMPATIBILITY_SCENARIOS.map((scenario) => {
+              {COMPATIBILITY_CASES.map((scenario) => {
                 const isActive = scenario.id === activeScenario.id;
                 return (
                   <button
@@ -124,138 +149,160 @@ export const CompatibilityDashboard: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#252A32]">
-              {/* Left Panel: Device Profile */}
-              <div className="lg:col-span-5 p-6 sm:p-8 space-y-6 bg-[#08090B]/45">
-                <div className="space-y-1">
-                  <p className="font-mono text-[11px] text-[#9298A3]">
-                    DEMO DATA — NOT A LIVE DEVICE
-                  </p>
-                  <h3 className="font-display text-lg font-semibold text-[#F4F5F7]">
-                    Scanned Device Profile
-                  </h3>
-                </div>
-
-                <dl className="space-y-3.5 text-xs sm:text-sm">
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
-                    <dt className="text-[#9298A3] shrink-0">Manufacturer</dt>
-                    <dd className="font-mono text-[#F4F5F7] text-right">
-                      {activeScenario.deviceProfile.manufacturer}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
-                    <dt className="text-[#9298A3] shrink-0">Model</dt>
-                    <dd className="font-mono text-[#F4F5F7] text-right">
-                      {activeScenario.deviceProfile.model}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
-                    <dt className="text-[#9298A3] shrink-0">Codename</dt>
-                    <dd className="font-mono text-[#B8F36A] text-right">
-                      {activeScenario.deviceProfile.codename}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
-                    <dt className="text-[#9298A3] shrink-0">Android version</dt>
-                    <dd className="font-mono text-[#F4F5F7] text-right tabular-nums">
-                      {activeScenario.deviceProfile.androidVersion}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
-                    <dt className="text-[#9298A3] shrink-0">Bootloader state</dt>
-                    <dd className="font-mono text-[#F4F5F7] text-right">
-                      {activeScenario.deviceProfile.bootloaderState}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
-                    <dt className="text-[#9298A3] shrink-0">Firmware requirements</dt>
-                    <dd className="font-mono text-[#F4F5F7] text-right tabular-nums">
-                      {activeScenario.deviceProfile.firmwareBaseline}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-4">
-                    <dt className="text-[#9298A3] shrink-0">Partition scheme</dt>
-                    <dd className="font-mono text-[#F4F5F7] text-right">
-                      {activeScenario.deviceProfile.partitionScheme}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              {/* Right Panel: Compatibility Verdict & Expandable Evidence */}
-              <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span
-                        className={`inline-flex items-center px-3 py-1 rounded-md border font-mono text-xs font-semibold ${verdictTone.bg} ${verdictTone.border} ${verdictTone.text}`}
-                      >
-                        {activeScenario.verdict}
-                      </span>
-                      <span className="font-mono text-xs text-[#9298A3]">
-                        Illustrative preview
-                      </span>
-                    </div>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-[#F4F5F7] pt-1">
-                      {activeScenario.headline}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeScenario.id}
+                initial={prefersReducedMotion ? undefined : {opacity: 0, y: 8}}
+                animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+                exit={prefersReducedMotion ? undefined : {opacity: 0, y: -6}}
+                transition={{duration: 0.24, ease: [0.16, 1, 0.3, 1]}}
+                className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#252A32]"
+              >
+                {/* Left Panel: Device Profile */}
+                <div className="lg:col-span-5 p-6 sm:p-8 space-y-6 bg-[#08090B]/45">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] text-[#9298A3]">
+                      DEMO DATA — NOT A LIVE DEVICE
+                    </p>
+                    <h3 className="font-display text-lg font-semibold text-[#F4F5F7]">
+                      Scanned Device Profile
                     </h3>
                   </div>
+
+                  <dl className="space-y-3.5 text-xs sm:text-sm">
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
+                      <dt className="text-[#9298A3] shrink-0">Manufacturer</dt>
+                      <dd className="font-mono text-[#F4F5F7] text-right">
+                        {activeScenario.deviceProfile.manufacturer}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
+                      <dt className="text-[#9298A3] shrink-0">Model</dt>
+                      <dd className="font-mono text-[#F4F5F7] text-right">
+                        {activeScenario.deviceProfile.model}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
+                      <dt className="text-[#9298A3] shrink-0">Codename</dt>
+                      <dd className="font-mono text-[#B8F36A] text-right">
+                        {activeScenario.deviceProfile.codename}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
+                      <dt className="text-[#9298A3] shrink-0">Android version</dt>
+                      <dd className="font-mono text-[#F4F5F7] text-right tabular-nums">
+                        {activeScenario.deviceProfile.androidVersion}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
+                      <dt className="text-[#9298A3] shrink-0">Bootloader state</dt>
+                      <dd className="font-mono text-[#F4F5F7] text-right">
+                        {activeScenario.deviceProfile.bootloaderState}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#252A32]/70">
+                      <dt className="text-[#9298A3] shrink-0">Firmware requirements</dt>
+                      <dd className="font-mono text-[#F4F5F7] text-right tabular-nums">
+                        {activeScenario.deviceProfile.firmwareBaseline}
+                      </dd>
+                    </div>
+                    <div className="flex items-start justify-between gap-4">
+                      <dt className="text-[#9298A3] shrink-0">Partition scheme</dt>
+                      <dd className="font-mono text-[#F4F5F7] text-right">
+                        {activeScenario.deviceProfile.partitionScheme}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <p className="text-sm text-[#9298A3] leading-relaxed">
-                  {activeScenario.explanation}
-                </p>
-
-                {/* Evidence Categories with Expandable Details */}
-                <div className="space-y-2.5 pt-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#F4F5F7]">
-                      Supporting Evidence Breakdown
-                    </span>
-                    <span className="font-mono text-[11px] text-[#9298A3]">
-                      Click any row to inspect details
-                    </span>
+                {/* Right Panel: Compatibility Verdict & Expandable Evidence */}
+                <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span
+                          className={`inline-flex items-center px-3 py-1 rounded-md border font-mono text-xs font-semibold ${verdictTone.bg} ${verdictTone.border} ${verdictTone.text}`}
+                        >
+                          {activeScenario.verdict}
+                        </span>
+                        <span className="font-mono text-xs text-[#9298A3]">
+                          Illustrative preview
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg sm:text-xl font-semibold text-[#F4F5F7] pt-1">
+                        {activeScenario.headline}
+                      </h3>
+                    </div>
                   </div>
 
-                  <div className="divide-y divide-[#252A32] rounded-xl border border-[#252A32] bg-[#08090B] overflow-hidden">
-                    {activeScenario.evidence.map((ev) => {
-                      const isExpanded = !!expandedEvidenceIds[ev.id];
-                      return (
-                        <div key={ev.id}>
-                          <button
-                            type="button"
-                            onClick={() => toggleEvidence(ev.id)}
-                            aria-expanded={isExpanded}
-                            className="w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[#101216] transition-colors cursor-pointer"
+                  <p className="text-sm text-[#9298A3] leading-relaxed">
+                    {activeScenario.explanation}
+                  </p>
+
+                  {/* Evidence Categories with Expandable Details */}
+                  <div className="space-y-2.5 pt-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-[#F4F5F7]">
+                        Supporting Evidence Breakdown
+                      </span>
+                      <span className="font-mono text-[11px] text-[#9298A3]">
+                        Click any row to inspect details
+                      </span>
+                    </div>
+
+                    <div className="divide-y divide-[#252A32] rounded-xl border border-[#252A32] bg-[#08090B] overflow-hidden">
+                      {activeScenario.evidence.map((ev, idx) => {
+                        const isExpanded = !!expandedEvidenceIds[ev.id];
+                        return (
+                          <motion.div
+                            key={ev.id}
+                            initial={prefersReducedMotion ? undefined : {opacity: 0, x: -6}}
+                            animate={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+                            transition={{duration: 0.22, delay: idx * 0.04}}
                           >
-                            <div className="flex items-center gap-3 min-w-0">
-                              <EvidenceStatusIcon status={ev.status} />
-                              <div className="min-w-0">
-                                <div className="text-xs sm:text-sm font-medium text-[#F4F5F7]">
-                                  {ev.label}
+                            <button
+                              type="button"
+                              onClick={() => toggleEvidence(ev.id)}
+                              aria-expanded={isExpanded}
+                              className="w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[#101216] transition-colors cursor-pointer"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <EvidenceStatusIcon status={ev.status} />
+                                <div className="min-w-0">
+                                  <div className="text-xs sm:text-sm font-medium text-[#F4F5F7]">
+                                    {ev.label}
+                                  </div>
+                                  <div className="text-xs text-[#9298A3] truncate">{ev.summary}</div>
                                 </div>
-                                <div className="text-xs text-[#9298A3] truncate">{ev.summary}</div>
                               </div>
-                            </div>
-                            {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-[#9298A3] shrink-0" />
-                            ) : (
-                              <ChevronDown className="w-4 h-4 text-[#9298A3] shrink-0" />
-                            )}
-                          </button>
+                              {isExpanded ? (
+                                <ChevronUp className="w-4 h-4 text-[#9298A3] shrink-0" />
+                              ) : (
+                                <ChevronDown className="w-4 h-4 text-[#9298A3] shrink-0" />
+                              )}
+                            </button>
 
-                          {isExpanded && (
-                            <div className="px-4 pb-4 pt-1 pl-11 text-xs sm:text-sm text-[#9298A3] leading-relaxed bg-[#101216]/60">
-                              {ev.detail}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
+                            <AnimatePresence initial={false}>
+                              {isExpanded && (
+                                <motion.div
+                                  initial={prefersReducedMotion ? undefined : {opacity: 0, y: -4}}
+                                  animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+                                  exit={prefersReducedMotion ? undefined : {opacity: 0, y: -4}}
+                                  transition={{duration: 0.18}}
+                                  className="px-4 pb-4 pt-1 pl-11 text-xs sm:text-sm text-[#9298A3] leading-relaxed bg-[#101216]/60"
+                                >
+                                  {ev.detail}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </Reveal>
       </div>

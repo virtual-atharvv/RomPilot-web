@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
 import {Menu, X, ArrowUpRight} from 'lucide-react';
 import {RomPilotLogo} from './ui/MotionPrimitives';
 import {GITHUB_REPO_URL} from '../data/rompilotData';
@@ -15,6 +16,7 @@ const NAV_LINKS = [
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
+  const prefersReducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -29,10 +31,13 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
   };
 
   return (
-    <header
+    <motion.header
+      initial={prefersReducedMotion ? undefined : {opacity: 0, y: -12}}
+      animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+      transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled || mobileOpen
-          ? 'bg-[#08090B]/88 backdrop-blur-md border-b border-[#252A32]'
+          ? 'bg-[#08090B]/90 backdrop-blur-md border-b border-[#252A32]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -40,9 +45,9 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
         {/* Zone 1: Brand wordmark + logo */}
         <a
           href="#overview"
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A] rounded-md"
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A] rounded-md group"
         >
-          <RomPilotLogo className="w-7 h-7" />
+          <RomPilotLogo className="w-7 h-7 transition-transform duration-200 group-hover:scale-105" />
           <span className="font-display text-base font-semibold tracking-tight text-[#F4F5F7]">
             RomPilot
           </span>
@@ -99,53 +104,61 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-[#252A32] bg-[#08090B]/95 backdrop-blur-lg px-4 py-5 space-y-4">
-          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={handleNavClick}
-                className="px-3 py-3 text-base font-medium text-[#F4F5F7] hover:bg-[#15181D] rounded-lg transition-colors"
+      {/* Animated Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={prefersReducedMotion ? undefined : {opacity: 0, y: -8}}
+            animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+            exit={prefersReducedMotion ? undefined : {opacity: 0, y: -8}}
+            transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
+            className="md:hidden border-t border-[#252A32] bg-[#08090B]/95 backdrop-blur-lg px-4 py-5 space-y-4"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={handleNavClick}
+                  className="px-3 py-3 text-base font-medium text-[#F4F5F7] hover:bg-[#15181D] rounded-lg transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenDocs();
+                }}
+                className="text-left px-3 py-3 text-base font-medium text-[#F4F5F7] hover:bg-[#15181D] rounded-lg transition-colors cursor-pointer"
               >
-                {link.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenDocs();
-              }}
-              className="text-left px-3 py-3 text-base font-medium text-[#F4F5F7] hover:bg-[#15181D] rounded-lg transition-colors cursor-pointer"
-            >
-              Documentation
-            </button>
-          </nav>
+                Documentation
+              </button>
+            </nav>
 
-          <div className="pt-3 border-t border-[#252A32] grid grid-cols-2 gap-3">
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleNavClick}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] rounded-lg"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight className="w-4 h-4 text-[#9298A3]" />
-            </a>
-            <a
-              href="#compatibility"
-              onClick={handleNavClick}
-              className="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-[#08090B] bg-[#B8F36A] rounded-lg"
-            >
-              Get Started
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
+            <div className="pt-3 border-t border-[#252A32] grid grid-cols-2 gap-3">
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleNavClick}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] rounded-lg"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-4 h-4 text-[#9298A3]" />
+              </a>
+              <a
+                href="#compatibility"
+                onClick={handleNavClick}
+                className="inline-flex items-center justify-center px-4 py-3 text-sm font-semibold text-[#08090B] bg-[#B8F36A] rounded-lg"
+              >
+                Get Started
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };

@@ -1,4 +1,8 @@
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
+export const TELEGRAM_URL = 'https://t.me/virtual_athrvv';
+export const TELEGRAM_HANDLE = '@virtual_athrvv';
+export const INSTAGRAM_URL = 'https://instagram.com/virtual-athrvv';
+export const INSTAGRAM_HANDLE = '@virtual-athrvv';
 
 export interface TrustItem {
   name: string;
@@ -65,59 +69,43 @@ export interface WorkflowStep {
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '01',
-    title: 'Connect',
-    transport: 'Wireless ADB',
+    title: 'Discover',
+    transport: 'Wireless ADB · Read-Only',
     milestoneScope: 'v0.1 Scout',
-    description: 'Connect an Android device through wireless debugging for non-destructive inspection.',
+    description:
+      'Identify the connected Android device over wireless debugging with a strictly read-only inspection.',
   },
   {
     number: '02',
-    title: 'Scan',
-    transport: 'Read-Only',
+    title: 'Analyse',
+    transport: 'Telemetry Collector',
     milestoneScope: 'v0.1 Scout',
-    description: 'Perform a strictly read-only scan to gather system properties without modifying partitions.',
+    description:
+      'Collect exact codename, hardware SKU, Android build, firmware baseline, partition slots, and bootloader state.',
   },
   {
     number: '03',
-    title: 'Identify',
-    transport: 'Fingerprint Match',
-    milestoneScope: 'v0.1 Scout',
-    description: 'Match the device codename, retail model, hardware variant, and installed firmware details.',
+    title: 'Verify',
+    transport: 'Signed Registry',
+    milestoneScope: 'v0.2 Oracle',
+    description:
+      'Evaluate compatibility using curated, cryptographically signed evidence—never unvetted forum guesses.',
   },
   {
     number: '04',
-    title: 'Evaluate',
-    transport: 'Signed Registry',
-    milestoneScope: 'v0.2 Oracle',
-    description: 'Compare the normalized device profile against the curated, cryptographically signed ROM registry.',
+    title: 'Prepare',
+    transport: 'SHA-256 + Restore Plan',
+    milestoneScope: 'v0.3–v0.5 Planned',
+    description:
+      'Validate required files, SHA-256 checksums, stock restore images, and device installation prerequisites.',
   },
   {
     number: '05',
-    title: 'Understand',
-    transport: 'Evidence Report',
-    milestoneScope: 'v0.2 Oracle',
-    description: 'Receive an explicit compatibility verdict backed by transparent prerequisites and explanations.',
-  },
-  {
-    number: '06',
-    title: 'Prepare',
-    transport: 'SHA-256 + Backup',
-    milestoneScope: 'v0.3 Vault',
-    description: 'For a supported device, verify file hashes, signatures, and stock restore artifacts before proceeding.',
-  },
-  {
-    number: '07',
     title: 'Install',
-    transport: 'USB Required',
-    milestoneScope: 'v0.4–v0.6 Planned',
-    description: 'Connect over USB and follow a device-specific, safety-gated workflow with physical confirmation.',
-  },
-  {
-    number: '08',
-    title: 'Verify',
-    transport: 'Recovery Ready',
-    milestoneScope: 'v0.5–v0.6 Planned',
-    description: 'Verify boot outcome via the installation journal or guide the user through stock recovery.',
+    transport: 'USB Required · Safety-Gated',
+    milestoneScope: 'v0.6+ Planned',
+    description:
+      'Provide safety-gated wired USB installation guidance with physical confirmation, disk journaling, and recovery paths.',
   },
 ];
 
@@ -155,7 +143,7 @@ export interface CompatibilityScenario {
   evidence: EvidenceCategory[];
 }
 
-export const COMPATIBILITY_SCENARIOS: CompatibilityScenario[] = [
+export const COMPATIBILITY_CASES: CompatibilityScenario[] = [
   {
     id: 'supported',
     tabLabel: 'Supported Example',

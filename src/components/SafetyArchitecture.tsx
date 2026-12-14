@@ -1,9 +1,11 @@
 import React, {useState} from 'react';
-import {ShieldCheck} from 'lucide-react';
+import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
+import {ShieldCheck, CheckCircle2} from 'lucide-react';
 import {SAFETY_PRINCIPLES} from '../data/rompilotData';
 import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const SafetyArchitecture: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [selectedGate, setSelectedGate] = useState<string>('All');
   const gates = ['All', 'Identity Gate', 'Integrity Gate', 'Preflight Gate', 'Recovery Gate'];
 
@@ -39,7 +41,7 @@ export const SafetyArchitecture: React.FC = () => {
               </p>
             </div>
 
-            {/* Technical Gate Architecture Visual */}
+            {/* Technical Gate Architecture Visual with sequential verification */}
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-5 space-y-3">
               <p className="text-xs font-medium text-[#F4F5F7]">Fail-Closed Execution Sequence</p>
               <div className="space-y-2 font-mono text-xs">
@@ -49,14 +51,20 @@ export const SafetyArchitecture: React.FC = () => {
                   {step: '03 Recovery Gate', rule: 'Require verified stock restore path'},
                   {step: '04 Consent + Journal', rule: 'Physical confirmation + disk log'},
                 ].map((node, i) => (
-                  <div
+                  <motion.div
                     key={node.step}
+                    initial={prefersReducedMotion ? undefined : {opacity: 0, x: -10}}
+                    whileInView={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+                    viewport={{once: true, amount: 0.4}}
+                    transition={{duration: 0.35, delay: i * 0.09, ease: [0.16, 1, 0.3, 1]}}
                     className="flex items-center justify-between gap-3 py-2 border-b last:border-b-0 border-[#252A32]/70"
                   >
-                    <span className="text-[#B8F36A]">{node.step}</span>
+                    <span className="inline-flex items-center gap-2 text-[#B8F36A]">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      <span>{node.step}</span>
+                    </span>
                     <span className="text-[#9298A3] text-right">{node.rule}</span>
-                    <span className="sr-only">Step {i + 1}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -87,32 +95,44 @@ export const SafetyArchitecture: React.FC = () => {
               </span>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {visiblePrinciples.map((principle, idx) => (
-                <Reveal
-                  key={principle.number}
-                  delay={idx * 0.03}
-                  className="rounded-xl border border-[#252A32] bg-[#08090B] hover:bg-[#101216] transition-colors p-5 flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-[#B8F36A] tabular-nums">
-                        {principle.number}
-                      </span>
-                      <span className="font-mono text-[11px] text-[#9298A3]">
-                        {principle.gate}
-                      </span>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedGate}
+                initial={prefersReducedMotion ? undefined : {opacity: 0, y: 8}}
+                animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+                exit={prefersReducedMotion ? undefined : {opacity: 0, y: -6}}
+                transition={{duration: 0.22}}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              >
+                {visiblePrinciples.map((principle, idx) => (
+                  <motion.div
+                    key={principle.number}
+                    initial={prefersReducedMotion ? undefined : {opacity: 0, y: 12}}
+                    whileInView={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+                    viewport={{once: true, amount: 0.15}}
+                    transition={{duration: 0.35, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1]}}
+                    className="rounded-xl border border-[#252A32] bg-[#08090B] hover:bg-[#101216] hover:border-[#3A414D] transition-colors p-5 flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs text-[#B8F36A] tabular-nums">
+                          {principle.number}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#9298A3]">
+                          {principle.gate}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-base font-semibold text-[#F4F5F7] leading-snug">
+                        {principle.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#9298A3] leading-relaxed">
+                        {principle.detail}
+                      </p>
                     </div>
-                    <h3 className="font-display text-base font-semibold text-[#F4F5F7] leading-snug">
-                      {principle.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#9298A3] leading-relaxed">
-                      {principle.detail}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

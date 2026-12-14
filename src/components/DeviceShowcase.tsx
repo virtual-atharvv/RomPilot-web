@@ -1,12 +1,11 @@
 import React, {useState} from 'react';
 import {motion, useReducedMotion} from 'motion/react';
-import {CheckCircle2, ShieldCheck, Wifi, Usb, Cpu, HardDrive} from 'lucide-react';
-
-type InspectionMode = 'identity' | 'compatibility' | 'safety';
+import {CheckCircle2, ShieldCheck, Wifi, Usb} from 'lucide-react';
+import {FlagshipPhone3D, PhoneSceneMode} from './FlagshipPhone3D';
 
 export const DeviceShowcase: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const [activeLayer, setActiveLayer] = useState<InspectionMode>('identity');
+  const [activeLayer, setActiveLayer] = useState<PhoneSceneMode>('hero');
 
   return (
     <div className="relative w-full">
@@ -18,7 +17,7 @@ export const DeviceShowcase: React.FC = () => {
         <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#101216] border border-[#252A32]">
           {(
             [
-              {id: 'identity', label: 'Device Profile'},
+              {id: 'hero', label: 'Device Profile'},
               {id: 'compatibility', label: 'Verdict Layer'},
               {id: 'safety', label: 'Transport Rules'},
             ] as const
@@ -58,18 +57,8 @@ export const DeviceShowcase: React.FC = () => {
           className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none"
           preserveAspectRatio="none"
         >
-          <path
-            d="M 190 120 L 245 120 L 270 155"
-            stroke="#252A32"
-            strokeWidth="1.25"
-            fill="none"
-          />
-          <path
-            d="M 185 305 L 245 305 L 270 270"
-            stroke="#252A32"
-            strokeWidth="1.25"
-            fill="none"
-          />
+          <path d="M 190 120 L 245 120 L 270 155" stroke="#252A32" strokeWidth="1.25" fill="none" />
+          <path d="M 185 305 L 245 305 L 270 270" stroke="#252A32" strokeWidth="1.25" fill="none" />
           <path
             d="M 450 115 L 395 115 L 370 150"
             stroke={activeLayer === 'compatibility' ? '#B8F36A' : '#252A32'}
@@ -77,12 +66,7 @@ export const DeviceShowcase: React.FC = () => {
             strokeWidth="1.25"
             fill="none"
           />
-          <path
-            d="M 450 295 L 395 295 L 370 265"
-            stroke="#252A32"
-            strokeWidth="1.25"
-            fill="none"
-          />
+          <path d="M 450 295 L 395 295 L 370 265" stroke="#252A32" strokeWidth="1.25" fill="none" />
           {!prefersReducedMotion && (
             <>
               <motion.circle
@@ -107,18 +91,13 @@ export const DeviceShowcase: React.FC = () => {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           {/* Left Floating Technical Panels */}
           <div className="lg:col-span-4 space-y-4 order-2 lg:order-1">
-            {/* Device Identity Panel */}
             <motion.div
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      borderColor:
-                        activeLayer === 'identity' ? 'rgba(184, 243, 106, 0.5)' : 'rgba(37, 42, 50, 1)',
-                    }
-              }
-              transition={{duration: 0.2}}
-              className="rounded-xl bg-[#15181D]/95 border border-[#252A32] p-4"
+              initial={prefersReducedMotion ? undefined : {opacity: 0, x: -14}}
+              animate={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+              transition={{duration: 0.45, delay: 0.25, ease: [0.16, 1, 0.3, 1]}}
+              className={`rounded-xl bg-[#15181D]/95 border p-4 transition-colors duration-200 ${
+                activeLayer === 'hero' ? 'border-[#B8F36A]/50' : 'border-[#252A32]'
+              }`}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="text-xs font-medium text-[#F4F5F7]">Device Identity</span>
@@ -140,18 +119,13 @@ export const DeviceShowcase: React.FC = () => {
               </dl>
             </motion.div>
 
-            {/* Connection Visualization Panel */}
             <motion.div
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      borderColor:
-                        activeLayer === 'safety' ? 'rgba(184, 243, 106, 0.5)' : 'rgba(37, 42, 50, 1)',
-                    }
-              }
-              transition={{duration: 0.2}}
-              className="rounded-xl bg-[#15181D]/95 border border-[#252A32] p-4"
+              initial={prefersReducedMotion ? undefined : {opacity: 0, x: -14}}
+              animate={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+              transition={{duration: 0.45, delay: 0.35, ease: [0.16, 1, 0.3, 1]}}
+              className={`rounded-xl bg-[#15181D]/95 border p-4 transition-colors duration-200 ${
+                activeLayer === 'safety' ? 'border-[#B8F36A]/50' : 'border-[#252A32]'
+              }`}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className="text-xs font-medium text-[#F4F5F7]">Transport Boundary</span>
@@ -177,106 +151,24 @@ export const DeviceShowcase: React.FC = () => {
           </div>
 
           {/* Center Android Smartphone Schematic */}
-          <div className="lg:col-span-4 flex justify-center order-1 lg:order-2 py-2">
-            <motion.div
-              animate={prefersReducedMotion ? undefined : {y: [0, -4, 0]}}
-              transition={{duration: 6, repeat: Infinity, ease: 'easeInOut'}}
-              className="relative w-52 sm:w-56 rounded-[2rem] border-2 border-[#323945] bg-[#08090B] p-2.5 shadow-2xl"
-            >
-              {/* Side hardware buttons */}
-              <div
-                aria-hidden="true"
-                className="absolute -right-[4px] top-20 w-[3px] h-10 rounded-r bg-[#323945]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -right-[4px] top-34 w-[3px] h-14 rounded-r bg-[#323945]"
-              />
-
-              {/* Inner Screen */}
-              <div className="rounded-[1.5rem] border border-[#252A32] bg-[#0D1014] px-3.5 py-4 space-y-3.5">
-                {/* Camera punch-hole + top bar */}
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] text-[#9298A3] tabular-nums">ADB:5555</span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#15181D] border border-[#252A32]" />
-                  <span className="font-mono text-[10px] text-[#B8F36A]">READ-ONLY</span>
-                </div>
-
-                {/* Screen Schematic Diagram */}
-                <div className="rounded-xl border border-[#252A32] bg-[#12161C] p-3 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-[#F4F5F7]">
-                      {activeLayer === 'identity'
-                        ? 'Hardware Fingerprint'
-                        : activeLayer === 'compatibility'
-                          ? 'Compatibility Check'
-                          : 'Safety Preflight'}
-                    </span>
-                    <Cpu className="w-3.5 h-3.5 text-[#B8F36A]" />
-                  </div>
-
-                  <div className="space-y-1.5 font-mono text-[10px] text-[#9298A3]">
-                    <div className="flex justify-between">
-                      <span>ABI</span>
-                      <span className="text-[#F4F5F7]">arm64-v8a</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Slots</span>
-                      <span className="text-[#F4F5F7]">Dynamic A/B</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>SPL</span>
-                      <span className="text-[#F4F5F7] tabular-nums">2025-01-05</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>AVB</span>
-                      <span className="text-[#F4F5F7]">Enforced</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Partition Map Visualization */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[10px] text-[#9298A3]">
-                    <span className="inline-flex items-center gap-1">
-                      <HardDrive className="w-3 h-3" />
-                      <span>Partition Layout</span>
-                    </span>
-                    <span className="font-mono">_a / _b</span>
-                  </div>
-                  <div className="grid grid-cols-4 gap-1">
-                    <div className="h-2 rounded-sm bg-[#B8F36A]/75" title="boot_a" />
-                    <div className="h-2 rounded-sm bg-[#B8F36A]/45" title="init_boot_a" />
-                    <div className="h-2 rounded-sm bg-[#252A32]" title="vendor_boot" />
-                    <div className="h-2 rounded-sm bg-[#252A32]" title="super" />
-                  </div>
-                </div>
-
-                {/* Bottom Physical Consent Note */}
-                <div className="pt-2 border-t border-[#252A32] flex items-center justify-between text-[10px]">
-                  <span className="text-[#9298A3]">Flash Consent</span>
-                  <span className="font-mono text-[#F4F5F7]">Physical Required</span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={prefersReducedMotion ? undefined : {opacity: 0, scale: 0.96, y: 12}}
+            animate={prefersReducedMotion ? undefined : {opacity: 1, scale: 1, y: 0}}
+            transition={{duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1]}}
+            className="lg:col-span-4 flex justify-center order-1 lg:order-2 py-2"
+          >
+            <FlagshipPhone3D mode={activeLayer} />
+          </motion.div>
 
           {/* Right Floating Technical Panels */}
           <div className="lg:col-span-4 space-y-4 order-3">
-            {/* ROM Compatibility Panel */}
             <motion.div
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      borderColor:
-                        activeLayer === 'compatibility'
-                          ? 'rgba(184, 243, 106, 0.5)'
-                          : 'rgba(37, 42, 50, 1)',
-                    }
-              }
-              transition={{duration: 0.2}}
-              className="rounded-xl bg-[#15181D]/95 border border-[#252A32] p-4"
+              initial={prefersReducedMotion ? undefined : {opacity: 0, x: 14}}
+              animate={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+              transition={{duration: 0.45, delay: 0.3, ease: [0.16, 1, 0.3, 1]}}
+              className={`rounded-xl bg-[#15181D]/95 border p-4 transition-colors duration-200 ${
+                activeLayer === 'compatibility' ? 'border-[#B8F36A]/50' : 'border-[#252A32]'
+              }`}
             >
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="text-xs font-medium text-[#F4F5F7]">ROM Compatibility</span>
@@ -291,8 +183,12 @@ export const DeviceShowcase: React.FC = () => {
               </p>
             </motion.div>
 
-            {/* Verification & Integrity Metadata */}
-            <div className="rounded-xl bg-[#15181D]/95 border border-[#252A32] p-4">
+            <motion.div
+              initial={prefersReducedMotion ? undefined : {opacity: 0, x: 14}}
+              animate={prefersReducedMotion ? undefined : {opacity: 1, x: 0}}
+              transition={{duration: 0.45, delay: 0.4, ease: [0.16, 1, 0.3, 1]}}
+              className="rounded-xl bg-[#15181D]/95 border border-[#252A32] p-4"
+            >
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <span className="text-xs font-medium text-[#F4F5F7]">Verification Gate</span>
                 <ShieldCheck className="w-4 h-4 text-[#B8F36A]" />
@@ -311,7 +207,7 @@ export const DeviceShowcase: React.FC = () => {
                   <dd className="font-mono text-[#F4F5F7]">Stock Image Staged</dd>
                 </div>
               </dl>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
