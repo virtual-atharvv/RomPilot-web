@@ -248,16 +248,16 @@ export const FeatureShowcase: React.FC = () => {
             <div id="pillar-install" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <p className="font-mono text-xs text-[#B8F36A]">
-                  03 · Execution &amp; Fleet Recovery (v0.3–v0.7)
+                  03 · Hardening, Beta &amp; GA Readiness (v0.3–v1.0)
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
-                  Build the undo before the do.
+                  Verified undo, Armor hardening, and GA gate.
                 </h3>
                 <p className="text-sm sm:text-base text-[#9298A3] leading-relaxed">
-                  v0.3 Vault, v0.4 Rehearsal, v0.5 Lifeline (5/5 stock restore), v0.6 First Flight
-                  (20/20 install + auto-rollback), and v0.7 Fleet (Pixel, Motorola, OnePlusGlobal)
-                  are verified in simulation. Physical hardware attestation and v0.8 Armor are
-                  ahead.
+                  v0.0–v1.0 software and simulators are complete: Vault, Rehearsal (20/20), Lifeline,
+                  First Flight, Fleet (3 families), Armor (0 internal P0/P1), bilingual EN/हिन्दी
+                  v0.9 Beta (100/100 sim), and v1.0 GA’s frozen 1.0.0 schema + Ed25519 updater.
+                  Physical hardware testing and external human audit remain ahead.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
                   Select any stage in the pipeline to inspect its safety gate.

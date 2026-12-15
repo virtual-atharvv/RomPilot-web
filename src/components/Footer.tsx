@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
               with Tauri 2 and Rust for Windows, Linux, and macOS.
             </p>
             <p className="font-mono text-[11px] text-[#B8F36A]">
-              PRE-ALPHA · v0.7 FLEET (SIMULATOR) · GNU GPL-3.0
+              v1.0 GA (SOFTWARE + SIM) · HARDWARE &amp; AUDIT GATES PENDING · GNU GPL-3.0
             </p>
           </div>
 

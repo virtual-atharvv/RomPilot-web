@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1]}}
               className="font-mono text-xs tracking-wider text-[#B8F36A]"
             >
-              OPEN SOURCE · PRE-ALPHA (v0.7 FLEET)
+              OPEN SOURCE · v1.0 GA (SOFTWARE & SIM COMPLETE)
             </motion.p>
 
             {/* Staggered Masked Hero Headline with light sweep */}
@@ -155,11 +155,11 @@ export const Hero: React.FC = () => {
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>Signed Ed25519 Oracle</span>
+              <span>Schema 1.0.0 &amp; Ed25519 Updater</span>
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>v0.7 Fleet simulator &amp; S1–S12</span>
+              <span>EN / हिन्दी UI &amp; S1–S12</span>
             </motion.div>
 
             {/* Personal Creator Signature — ATHARV */}

@@ -89,7 +89,7 @@ export const DeviceShowcase: React.FC = () => {
 
       {/* Caption directly below right composition */}
       <p className="mt-2 sm:mr-4 font-mono text-[11px] text-[#6D7480]">
-        Conceptual preview · v0.7 Fleet simulators ready, physical hardware tests ahead
+        Conceptual preview · v1.0 GA software &amp; simulators complete, physical beta gate ahead
       </p>
     </div>
   );

@@ -14,11 +14,11 @@ export interface TrustItem {
 export const TRUST_ECOSYSTEM: TrustItem[] = [
   {name: 'Windows · Linux · macOS', category: 'Desktop Targets'},
   {name: 'Rust (8 Crates)', category: 'Core Engine'},
-  {name: 'Tauri 2 + React/TS', category: 'Desktop Shell'},
+  {name: 'Tauri 2 + React/TS', category: 'EN / हिन्दी Desktop UI'},
   {name: 'Wi-Fi ADB', category: 'Read-Only Scout'},
-  {name: 'USB Fastboot', category: 'Lifeline & First Flight'},
-  {name: 'Pixel · Moto · OnePlus', category: 'v0.7 Fleet Families'},
-  {name: 'Ed25519 + SHA-256', category: 'Signed Registry & Vault'},
+  {name: 'USB Fastboot', category: 'Lifeline · First Flight · Fleet'},
+  {name: 'Schema 1.0.0', category: 'Frozen Registry Contract'},
+  {name: 'Ed25519 + SHA-256', category: 'Registry, Vault & Updater'},
   {name: 'GNU GPL-3.0', category: 'Open-Source Licence'},
 ];
 
@@ -105,9 +105,9 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     number: '05',
     title: 'Unlock, Flash & Recover',
     transport: 'USB Cable Required · S12 Consent',
-    milestoneScope: 'v0.5–v0.7 (Sim Ready · Hardware Ahead)',
+    milestoneScope: 'v0.5–v1.0 (Sim Ready · Hardware Ahead)',
     description:
-      'Execute vendor-specific unlock methods (Pixel/OnePlus fastboot flashing unlock, Motorola oem unlock key), journaled sideload installs, and automatic Lifeline stock rollback.',
+      'Execute vendor-specific unlock methods, journaled sideload installs, automatic Lifeline stock rollback, and verified Ed25519 app updates—gated on physical beta & external audit.',
   },
 ];
 
@@ -728,41 +728,41 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
   {
     version: 'v0.8',
     codename: 'Armor',
-    phase: 'Hardening (Next)',
-    status: 'Planned',
-    summary: 'Published threat model, signed/notarized installers, opt-in diagnostics, external security audit.',
+    phase: 'Hardening',
+    status: 'Software + Simulator Ready',
+    summary: 'STRIDE threat model, hardened signing/notarisation CI, 0 internal P0/P1, and OFF-by-default diagnostics.',
     deliverables: [
-      'External security review of executor state machine and registry trust chain',
-      'Signed & notarized desktop binaries across Windows, Linux, and macOS',
-      'Zero open P0/P1 safety or security defects',
+      'docs/security/threat-model.md, ADR 0006, and signing/notarisation/SLSA provenance workflows',
+      'Workspace hardening (VerifiedFlashStage 0700 TOCTOU staging, Ed25519 small-order checks, 0 open internal P0/P1)',
+      'OFF-by-default redacted diagnostics (crates/probe::diagnostics) + 5/5 Armor sim (external audit & secrets pending)',
     ],
-    exitGate: 'External review of executor and registry trust; no open P0/P1 issues',
+    exitGate: 'Independent external third-party human review of executor & registry trust; live signing secrets provisioned',
   },
   {
     version: 'v0.9',
     codename: 'Public Beta',
     phase: 'Accessibility',
-    status: 'Planned',
-    summary: 'Complete documentation, Hindi + English UI, incident playbook, and 100 opt-in installs.',
+    status: 'Software + Simulator Ready',
+    summary: 'Bilingual English + Devanagari हिन्दी UI, incident playbook, fail-closed beta ledger, and 100/100 sim suite.',
     deliverables: [
-      'Bilingual Hindi and English desktop interface and user safety docs',
-      'Public incident response playbook for failed flashes',
-      'Published real-world install success rate across 100 opt-in runs',
+      'English + Devanagari हिन्दी desktop UI (i18n.ts) covering S12 consent and S7/P0 emergency guidance',
+      'Incident Response Playbook (v0.9-incident-playbook.md), Public Beta Guide, and ADR 0007',
+      'Fail-closed BetaInstallLedger & 100/100 simulated multi-family runs (0/100 physical opt-in installs yet)',
     ],
-    exitGate: '100 opt-in installs completed; real install success rate published openly',
+    exitGate: '100 opt-in installs on physical hardware; published field install success rate',
   },
   {
     version: 'v1.0',
     codename: 'General Availability',
-    phase: 'Production',
-    status: 'Planned',
-    summary: 'Stable signed registry format, verified auto-updates, and zero unrecovered beta bricks.',
+    phase: 'GA Readiness',
+    status: 'Software + Simulator Ready',
+    summary: 'Frozen 1.0.0 registry schema, domain-separated Ed25519 anti-rollback updater, and zero-brick readiness gate.',
     deliverables: [
-      'Stable versioned device/ROM recipe schema',
-      'Signature-checked desktop auto-update mechanism',
-      'Production-ready v1.0 release with zero unrecovered bricks in final beta window',
+      'Frozen 1.0.0 recipe.schema.json (v0.x compat; fails closed on 2.0.0+/0.x) & ADR 0008',
+      'Domain-separated Ed25519 + SHA-256 updater (crates/vault/src/updater.rs) blocking downgrades & unconfirmed installs',
+      'evaluate_ga_readiness zero-brick gate & 4/4 sim suite (production_ga_ready: false until hardware beta & audit)',
     ],
-    exitGate: 'Zero unrecovered bricks in final beta window (v1.x adds GSIs & community recipes)',
+    exitGate: '100 physical beta units with 0 unrecovered bricks, external human audit complete, and signed v1.0.0 release run',
   },
 ];
 
@@ -937,9 +937,9 @@ export interface FAQItem {
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
-    question: 'What is RomPilot, and is there a release yet?',
+    question: 'What is RomPilot, and is it production GA yet?',
     answer:
-      'RomPilot is an open-source (GNU GPL-3.0) desktop application built with Tauri 2 and Rust for Windows, Linux, and macOS. Milestones v0.0–v0.7 are implemented in the core Rust crates and offline simulators (Scout, Oracle, Vault, Rehearsal, Lifeline, First Flight, and v0.7 Fleet across Pixel, Motorola, and OnePlusGlobal), with nightly builds on GitHub—however, physical multi-phone testing, production signed recipes, and a final GA installer remain ahead.',
+      'RomPilot is an open-source (GNU GPL-3.0) desktop application built with Tauri 2 and Rust for Windows, Linux, and macOS. All software milestones v0.0–v1.0 GA—including Scout, Oracle, Vault, Rehearsal, Lifeline, First Flight, v0.7 Fleet, v0.8 Armor, bilingual English/हिन्दी v0.9 Public Beta UI, frozen 1.0.0 registry schema, and the Ed25519 anti-rollback auto-updater—are complete in the workspace and offline simulators. Production GA sign-off remains honestly blocked (production_ga_ready: false) until physical hardware testing (0/100 real units tested), independent external human audit, and release signing secrets are completed.',
   },
   {
     question: 'Why do I need a USB cable if the scan is wireless?',
@@ -974,6 +974,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What is the current repository architecture?',
     answer:
-      'The workspace spans apps/desktop/ (Tauri 2 + React/TS) and eight Rust crates: transport (the sole place adb/fastboot processes spawn), probe, registry (Ed25519 + SHA-512), verdict, vault (SHA-256 + backup), planner, executor (atomic ExecutionJournal + Lifeline/First Flight engines), and sim (fault-injection & 3-family Fleet harness).',
+      'The workspace spans apps/desktop/ (Tauri 2 + bilingual English/हिन्दी React UI), frozen 1.0.0 registry/recipe.schema.json, docs/security/ (STRIDE threat model & signing), and eight Rust crates: transport (sole process spawn boundary), probe (Scout, diagnostics & beta/GA ledger), registry (Ed25519 + SHA-512), verdict, vault (SHA-256, backup & domain-separated Ed25519 updater), planner, executor (atomic ExecutionJournal + Lifeline/First Flight engines), and sim.',
   },
 ];

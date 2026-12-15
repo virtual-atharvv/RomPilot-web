@@ -35,7 +35,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#252A32]">
           <div>
             <p className="font-mono text-xs text-[#B8F36A]">
-              Project Brief · PRE-ALPHA (v0.7 FLEET) · GNU GPL-3.0
+              Project Brief · v1.0 GA (SOFTWARE + SIM) · GNU GPL-3.0
             </p>
             <h2
               id="docs-modal-title"
@@ -58,33 +58,34 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
           <p>
             RomPilot is an open-source (<strong className="text-[#F4F5F7]">GNU GPL-3.0</strong>)
             desktop application built with <strong className="text-[#F4F5F7]">Rust</strong> (8 core
-            crates) and <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> for Windows,
-            Linux, and macOS. Milestones <strong className="text-[#F4F5F7]">v0.0–v0.7</strong> are
-            implemented across software and simulators—including 3-family support (Pixel,
-            Motorola, OnePlusGlobal)—while physical hardware gates and{' '}
-            <strong className="text-[#F4F5F7]">v0.8 Armor</strong> remain ahead.
+            crates) and <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> (bilingual{' '}
+            <strong className="text-[#F4F5F7]">English + हिन्दी</strong>) for Windows, Linux, and
+            macOS. Software &amp; simulator milestones{' '}
+            <strong className="text-[#F4F5F7]">v0.0–v1.0 GA</strong> are complete, while{' '}
+            <strong className="text-[#F4F5F7]">production_ga_ready</strong> stays{' '}
+            <code className="font-mono text-amber-300">false</code> until physical hardware beta
+            installs (0/100), external human audit, and release signing secrets complete.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Wifi className="w-4 h-4 text-[#B8F36A]" />
-                <span>v0.1 Scout · Wi-Fi Read-Only</span>
+                <span>v0.1 Scout · v0.8 Armor · v0.9 EN/हिन्दी Beta</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Enforces zero write commands via ProcessTransport::scout_readonly, supports
-                WIFI:T:ADB QR pairing, and scrubs serials, IMEIs, accounts, and MACs on export.
+                Read-only WIFI:T:ADB QR pairing, STRIDE threat model &amp; OFF-by-default redacted
+                diagnostics, plus 100/100 simulated multi-family beta runs &amp; P0 playbook.
               </p>
             </div>
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Usb className="w-4 h-4 text-[#B8F36A]" />
-                <span>v0.5 Lifeline · v0.6 First Flight · v0.7 Fleet</span>
+                <span>v1.0 GA · Frozen Schema 1.0.0 &amp; Updater</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Wired USB transport, stock restore verification, Pixel/Motorola/OnePlusGlobal
-                unlock &amp; sideload flows, and automatic Lifeline rollback (physical attestation
-                ahead).
+                Frozen recipe.schema.json (1.0.0), domain-separated Ed25519 + SHA-256 anti-rollback
+                updater (crates/vault/src/updater.rs), and fail-closed zero-brick GA gate.
               </p>
             </div>
           </div>
@@ -92,19 +93,19 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
           <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
               <ShieldCheck className="w-4 h-4 text-[#B8F36A]" />
-              <span>Workspace &amp; Safety Boundaries (S1–S12)</span>
+              <span>Workspace &amp; Safety Boundaries (S1–S12 · ADR 0001–0008)</span>
             </div>
             <ul className="space-y-1.5 text-xs text-[#9298A3]">
               <li>
-                • Crates: transport, probe, registry (Ed25519), verdict, vault (SHA-256), planner,
-                executor, sim.
+                • Crates: transport, probe (diagnostics + beta/GA ledger), registry (Ed25519),
+                verdict, vault (SHA-256 + updater), planner, executor, sim.
               </li>
               <li>
                 • Vault media/file backups explicitly state that app data is not fully backed up.
               </li>
               <li>
-                • Never bypasses FRP, carrier locks, or screen locks; never relocks bootloaders
-                automatically.
+                • Pending for live GA tag: 100 physical beta installs with 0 bricks, external human
+                review, and APPLE_* / WINDOWS_* / release signing secrets.
               </li>
             </ul>
           </div>
