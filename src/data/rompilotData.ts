@@ -6,6 +6,28 @@ export const TELEGRAM_HANDLE = '@virtual_athrvv';
 export const INSTAGRAM_URL = 'https://instagram.com/virtual_athrvv';
 export const INSTAGRAM_HANDLE = '@virtual_athrvv';
 
+export interface ProjectContributor {
+  name: string;
+  handle: string;
+  role: string;
+  githubUrl: string;
+}
+
+export const PROJECT_CONTRIBUTORS: ProjectContributor[] = [
+  {
+    name: 'ATHARV',
+    handle: '@virtual-atharvv',
+    role: 'Creator & Lead Maintainer',
+    githubUrl: 'https://github.com/virtual-atharvv',
+  },
+  {
+    name: 'RAMESHVAR MISHRA',
+    handle: '@mishraxram',
+    role: 'Contributor',
+    githubUrl: 'https://github.com/mishraxram',
+  },
+];
+
 export interface TrustItem {
   name: string;
   category: string;
