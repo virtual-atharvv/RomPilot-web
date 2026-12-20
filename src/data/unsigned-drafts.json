@@ -1,0 +1,325 @@
+{
+  "generated_from": "registry/recipes (unsigned experimental drafts only)",
+  "note": "Unsigned draft preview only. Owner O1 offline key ceremony and production signing are pending; these entries are never production-trusted and must never render as Supported.",
+  "drafts": [
+    {
+      "codename": "bluejay",
+      "models": [
+        "Pixel 6a",
+        "GX7AS",
+        "G1AZG",
+        "GB17L"
+      ],
+      "skus": [
+        "GX7AS",
+        "G1AZG",
+        "GB17L"
+      ],
+      "family": "pixel",
+      "unlock_method": "fastboot_flashing_unlock",
+      "unlock_policy": {
+        "kind": "allowed"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [
+          "verizon"
+        ],
+        "allowed_regions": [
+          "ROW",
+          "EMEA+",
+          "JP"
+        ],
+        "blocked_project_ids": [
+          "GB62Z"
+        ]
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-18"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/bluejay.yml",
+        "https://support.google.com/pixelphone/answer/7158570?hl=en",
+        "https://wiki.lineageos.org/devices/bluejay/install",
+        "https://developers.google.com/android/images",
+        "https://download.lineageos.org/api/v2/devices/bluejay/builds"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-18 UTC | Facts & primary sources: codename/device metadata (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/bluejay.yml); carrier-free SKUs GX7AS/G1AZG/GB17L & Verizon GB62Z exclusion (https://support.google.com/pixelphone/answer/7158570?hl=en); Android 17 stock firmware req, unlock command `fastboot flashing unlock`, boot+dtbo additional partitions & vendor_boot recovery (https://wiki.lineageos.org/devices/bluejay/install); May 2025 bootloader anti-rollback warning & two-slot bootloader sync requirement (https://developers.google.com/android/images); official LineageOS 24.0 20261212 zip & partition SHA-256/byte sizes (https://download.lineageos.org/api/v2/devices/bluejay/builds). No stock_restore hash included because static factory image SHA-256 table did not render without JS.",
+      "source_file": "registry/recipes/bluejay.json"
+    },
+    {
+      "codename": "cupid",
+      "models": [
+        "2201123C",
+        "2201123G"
+      ],
+      "skus": [],
+      "family": "xiaomi",
+      "unlock_method": "xiaomi_community_approval",
+      "unlock_policy": {
+        "kind": "requires_vendor_approval",
+        "reason": "Xiaomi HyperOS/MIUI bootloader unlock requires an approved Mi Account (>=30 days old with SIM mobile-data binding), daily GMT+8 quota / annual device cap (max 4 unique devices/yr: 1 HyperOS + 3 MIUI, 1/30 days), and Mi Unlock Tool wait (up to 30 days). Retrieved 2026-12-18 UTC from https://wiki.lineageos.org/devices/cupid/install and https://c.mi.com/."
+      },
+      "variant_constraints": {
+        "blocked_carriers": [],
+        "allowed_regions": [],
+        "blocked_project_ids": []
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-18"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/cupid.yml",
+        "https://wiki.lineageos.org/devices/cupid/install",
+        "https://en.miui.com/unlock/",
+        "https://c.mi.com/",
+        "https://download.lineageos.org/api/v2/devices/cupid/builds"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-18 UTC | Facts and primary sources: Xiaomi 12 codename cupid, arm64 A/B, and models 2201123C / 2201123G (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/cupid.yml); stock Android 15 firmware prerequisite (ships_fw: true), boot/dtbo/vendor_boot/recovery partitions, and Xiaomi HyperOS/MIUI bootloader approval wait and quotas (https://wiki.lineageos.org/devices/cupid/install); official Xiaomi unlock portals checked (https://en.miui.com/unlock/ and https://c.mi.com/); LineageOS 24.0 20261217 zip and partition SHA-256/byte sizes (https://download.lineageos.org/api/v2/devices/cupid/builds). Note: stock_restore omitted until verified primary-source fastboot stock hash exists.",
+      "source_file": "registry/recipes/cupid.json"
+    },
+    {
+      "codename": "dubai",
+      "models": [
+        "XT2203-1"
+      ],
+      "skus": [],
+      "family": "motorola",
+      "unlock_method": "motorola_oem_unlock_key",
+      "unlock_policy": {
+        "kind": "requires_vendor_approval",
+        "reason": "unsigned: owner signs offline. Motorola edge 30 (XT2203-1) requires enabling Developer Options + OEM Unlock (newer Motorola devices may require internet connectivity for up to 7 days), running `fastboot oem get_unlock_data`, and obtaining an official unlock key from Motorola Support (carrier-locked US models ineligible per LineageOS / Motorola unlock workflow). Inactive slot consistency requires sideloading LineageOS copy-partitions-20261011-signed.zip before OS sideload. Sources (retrieved 2026-12-18): https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/dubai.yml | https://wiki.lineageos.org/devices/dubai/install | https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [
+          "verizon",
+          "at&t",
+          "cricket"
+        ],
+        "allowed_regions": [],
+        "blocked_project_ids": []
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-18"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/dubai.yml",
+        "https://wiki.lineageos.org/devices/dubai/install",
+        "https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a",
+        "https://download.lineageos.org/api/v2/devices/dubai/builds"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-18 UTC | Facts & primary sources: codename dubai & exact model XT2203-1 (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/dubai.yml); Motorola bootloader key flow, OEM unlock up-to-7-day internet note, dtbo+vendor_boot additional partitions, boot recovery partition, and ab_copy_partitions copy-partitions-20261011-signed.zip prereq (https://wiki.lineageos.org/devices/dubai/install); Motorola unlock portal reference (https://en-us.support.motorola.com/app/standalone/bootloader/unlock-your-device-a, returned HTTP 403 to non-browser HTTP on 2026-12-18); LineageOS 24.0 20261218 zip & partition SHA-256/byte sizes (https://download.lineageos.org/api/v2/devices/dubai/builds). Note: mirrorbits.lineageos.org copy-partitions-20261011-signed.zip.sha256 returned HTTP 404, so no unverified copy-partitions or stock_restore SHA-256 hashes are included.",
+      "source_file": "registry/recipes/dubai.json"
+    },
+    {
+      "codename": "kebab",
+      "models": [
+        "KB2000",
+        "KB2001",
+        "KB2003",
+        "KB2005"
+      ],
+      "skus": [],
+      "family": "one_plus_global",
+      "unlock_method": "fastboot_oem_unlock",
+      "unlock_policy": {
+        "kind": "allowed"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [
+          "t-mobile"
+        ],
+        "allowed_regions": [],
+        "blocked_project_ids": [
+          "KB2007"
+        ]
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-18"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/kebab_variant1.yml",
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/kebab_variant2.yml",
+        "https://wiki.lineageos.org/devices/kebab/install/variant1/",
+        "https://www.oneplus.com/global/8t/specs",
+        "https://www.oneplus.in/8t/specs",
+        "https://download.lineageos.org/api/v2/devices/kebab/builds"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-18 UTC | Facts & primary sources: kebab variant 1 global models KB2000/KB2001/KB2003/KB2005 vs T-Mobile KB2007 exclusion (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/kebab_variant1.yml & https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/kebab_variant2.yml); Android 13/14 stock firmware requirement, `fastboot oem unlock` (`unlock_method: fastboot_oem_unlock`), dtbo+vbmeta additional partitions, recovery partition, and ab_copy_partitions copy-partitions-20261011-signed.zip prereq (https://wiki.lineageos.org/devices/kebab/install/variant1/); OnePlus official specs URL check (https://www.oneplus.com/global/8t/specs & https://www.oneplus.in/8t/specs); LineageOS 24.0 20261211 zip & partition SHA-256/byte sizes (https://download.lineageos.org/api/v2/devices/kebab/builds). Note: no copy-partitions or stock_restore SHA-256 hashes invented.",
+      "source_file": "registry/recipes/kebab.json"
+    },
+    {
+      "codename": "lemonade",
+      "models": [
+        "LE2110",
+        "LE2111",
+        "LE2113",
+        "LE2115"
+      ],
+      "skus": [],
+      "family": "one_plus_global",
+      "unlock_method": "fastboot_oem_unlock",
+      "unlock_policy": {
+        "kind": "allowed"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [
+          "t-mobile"
+        ],
+        "allowed_regions": [],
+        "blocked_project_ids": [
+          "LE2117"
+        ]
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-20"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/lemonade_variant1.yml",
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/lemonade_variant2.yml",
+        "https://wiki.lineageos.org/devices/lemonade/install/variant1/",
+        "https://wiki.lineageos.org/devices/lemonade/install/variant2/",
+        "https://www.oneplus.com/support/answer/detail/op588",
+        "https://www.oneplus.com/us/unlock_token?type=2",
+        "https://www.oneplus.com/global/support/spec/oneplus-9",
+        "https://download.lineageos.org/api/v2/devices/lemonade/builds"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-20 UTC | Facts & primary sources: codename lemonade is OnePlus 9; supported global variant 1 models LE2110/LE2111/LE2113/LE2115 and T-Mobile US variant 2 model LE2117 (install_method fastboot_oneplus_tmo) from https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/lemonade_variant1.yml and https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/lemonade_variant2.yml. Install guide variant 1 requires exact models LE2110/LE2111/LE2113/LE2115, stock Android 13/14 firmware (ships_fw: true), fastboot oem unlock after OEM unlocking, additional partitions dtbo.img/dtbo, vbmeta.img/vbmeta, vendor_boot.img/vendor_boot, and recovery partition boot (boot.img); uses no copy-partitions step (https://wiki.lineageos.org/devices/lemonade/install/variant1/). Carrier exclusion: T-Mobile Edition LE2117 is blocked via blocked_carriers t-mobile and blocked_project_ids LE2117; variant 2 guide directs T-Mobile users to OnePlus Support unlock flow (https://wiki.lineageos.org/devices/lemonade/install/variant2/). OnePlus support article op588 states T-Mobile Edition requires SIM unlock and an OEM unlock-token application, with the token emailed within 7 days; the unlock-token page says the process may take 1-2 weeks (https://www.oneplus.com/support/answer/detail/op588 and https://www.oneplus.com/us/unlock_token?type=2; both rendered as JavaScript shells to direct HTTP on 2026-12-20, content verified via the official OnePlus search index per ADR 0012). Official OnePlus 9 technical specs checked at https://www.oneplus.com/global/support/spec/oneplus-9. Official LineageOS 24.0 20261214 zip and partition SHA-256/byte sizes from https://download.lineageos.org/api/v2/devices/lemonade/builds. No stock_restore entry because no verified primary-source stock fastboot hash was fetched; no copy-partitions or vendor flash-script hashes invented.",
+      "source_file": "registry/recipes/lemonade.json"
+    },
+    {
+      "codename": "lynx",
+      "models": [
+        "Pixel 7a",
+        "GWKK3",
+        "GHL1X",
+        "G82U8"
+      ],
+      "skus": [
+        "GWKK3",
+        "GHL1X",
+        "G82U8"
+      ],
+      "family": "pixel",
+      "unlock_method": "fastboot_flashing_unlock",
+      "unlock_policy": {
+        "kind": "allowed"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [
+          "verizon"
+        ],
+        "allowed_regions": [],
+        "blocked_project_ids": [
+          "G0DZQ"
+        ]
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-20"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/lynx.yml",
+        "https://wiki.lineageos.org/devices/lynx/install",
+        "https://support.google.com/pixelphone/answer/10082009?hl=en",
+        "https://support.google.com/pixelphone/answer/13014099?hl=en",
+        "https://support.google.com/pixelphone/answer/7107188?hl=en",
+        "https://download.lineageos.org/api/v2/devices/lynx/builds"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-20 UTC | Facts & primary sources: codename lynx is Google Pixel 7a, arm64 A/B Tensor GS201 device; stock Android 17 firmware prerequisite (ships_fw: true, version 17); unlock command is fastboot flashing unlock; additional boot_stack partitions are boot/dtbo/vendor_kernel_boot and recovery partition is vendor_boot (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/lynx.yml and https://wiki.lineageos.org/devices/lynx/install). Regional SKU split: GHL1X (AU, DE, DK, ES, FR, GB, IE, IN, IT, NL, NO, SE, SG, TW), G82U8 (JP), GWKK3 (CA, US: AT&T, Google Store or Fi, T-Mobile only; carrier-locked units are not bootloader-unlocked), and G0DZQ/US-VZ Verizon-only variant excluded in blocked_project_ids/blocked_carriers (https://support.google.com/pixelphone/answer/10082009?hl=en renders the Verizon SKU as GODZQ with letter O, while the official Pixel 7a regulatory guide lists Model number G0DZQ and GWKK3 at https://support.google.com/pixelphone/answer/13014099?hl=en; GHL1X and G82U8 declarations also appear there; Google Store phones come unlocked per https://support.google.com/pixelphone/answer/7107188?hl=en). allowed_regions left empty because Google sales-region labels are not verified ro.boot.hwc tokens. Official LineageOS 24.0 20261218 zip and partition SHA-256/byte sizes from https://download.lineageos.org/api/v2/devices/lynx/builds. No stock_restore entry: no verified primary-source fastboot stock hash was fetched.",
+      "source_file": "registry/recipes/lynx.json"
+    },
+    {
+      "codename": "panther",
+      "models": [
+        "Pixel 7"
+      ],
+      "skus": [],
+      "family": "pixel",
+      "unlock_method": "fastboot_flashing_unlock",
+      "unlock_policy": {
+        "kind": "allowed"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [],
+        "allowed_regions": [],
+        "blocked_project_ids": []
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-20"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/panther.yml",
+        "https://raw.githubusercontent.com/crdroidandroid/android_vendor_crDroidOTA/17.0/panther.json"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-20 UTC | Facts and primary sources: codename panther is Pixel 7, an A/B Tensor GS201 device; stock Android 17 firmware prerequisite (ships_fw: true, version 17); recovery partition is vendor_boot and the boot stack is boot/dtbo/vendor_kernel_boot; unlock command is fastboot flashing unlock (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/panther.yml); official crDroid 17.0-branch OTA feed entry for crDroidAndroid-17.0-20261108-panther-v13.1.zip gives the SHA-256, byte size and download URL (https://raw.githubusercontent.com/crdroidandroid/android_vendor_crDroidOTA/17.0/panther.json). Per-image boot partition hashes omitted because no primary-source table was fetched for this draft. Carrier and SKU constraints were not primary-sourced, so variant_constraints stay empty until verified. No stock_restore entry: no verified primary-source fastboot stock hash fetched.",
+      "source_file": "registry/recipes/panther.json"
+    },
+    {
+      "codename": "shiba",
+      "models": [
+        "Pixel 8"
+      ],
+      "skus": [],
+      "family": "pixel",
+      "unlock_method": "fastboot_flashing_unlock",
+      "unlock_policy": {
+        "kind": "allowed"
+      },
+      "variant_constraints": {
+        "blocked_carriers": [],
+        "allowed_regions": [],
+        "blocked_project_ids": []
+      },
+      "experimental": true,
+      "hardware_attested": false,
+      "tested_units": 0,
+      "rom_count": 1,
+      "has_stock_restore": false,
+      "retrieved_dates": [
+        "2026-12-20"
+      ],
+      "source_urls": [
+        "https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/shiba.yml",
+        "https://doc.e.foundation/devices/shiba",
+        "https://images.ecloud.global/api/v1/shiba/official",
+        "https://images.ecloud.global/official/shiba/e-4.5.2-a15-20261216737137-official-shiba.zip.sha256sum"
+      ],
+      "recorded_notes": "unsigned: owner signs offline | Retrieved 2026-12-20 UTC | Facts and primary sources: codename shiba is Google Pixel 8, an A/B Tensor G3 device; stock Android 17 firmware prerequisite for the current branch (ships_fw: true, version 17); recovery partition is vendor_boot; unlock command is fastboot flashing unlock (https://raw.githubusercontent.com/LineageOS/lineage_wiki/main/_data/devices/shiba.yml); the /e/OS device page lists Pixel 8 (shiba) with release type official and bootloader lockable (https://doc.e.foundation/devices/shiba); the official /e/OS API latest official build is e-4.5.2-a15-20261216737137-official-shiba.zip with byte size (https://images.ecloud.global/api/v1/shiba/official) and its SHA-256 sidecar file (https://images.ecloud.global/official/shiba/e-4.5.2-a15-20261216737137-official-shiba.zip.sha256sum). The /e/OS IMG fastboot package contains a vendor flashing script which RomPilot never runs (S11); this draft tracks the OTA zip only. Per-image boot partition hashes omitted because no primary-source table was fetched for this draft. Carrier and SKU constraints were not primary-sourced, so variant_constraints stay empty until verified.",
+      "source_file": "registry/recipes/shiba.json"
+    }
+  ]
+}

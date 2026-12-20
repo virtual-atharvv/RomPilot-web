@@ -1,6 +1,6 @@
 {
   "name": "RomPilot",
-  "description": "Open-source Android device intelligence and custom ROM compatibility platform. Know your device. Find your ROM. Flash with confidence.",
+  "description": "Open-source read-only Android device intelligence and ROM verification platform. Know your device. Inspect a ROM file. Writes Disabled (Nightly Safe); 0 real phones flashed.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

@@ -4,7 +4,7 @@ import {ArrowRight, ArrowDown, Tag, ArrowUpRight} from 'lucide-react';
 import {DeviceShowcase} from './DeviceShowcase';
 import {AtharvSignature} from './AtharvSignature';
 import {MagneticWrapper} from './ui/MotionPrimitives';
-import {GITHUB_RELEASE_URL} from '../data/rompilotData';
+import {GITHUB_RELEASES_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
 
 export const Hero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1]}}
               className="font-mono text-xs tracking-wider text-[#B8F36A]"
             >
-              OPEN SOURCE · v0.0.1 PRE-ALPHA · READ-ONLY NIGHTLY
+              OPEN SOURCE · v0.0.1 PRE-ALPHA · READ-ONLY · WRITES DISABLED
             </motion.p>
 
             {/* Staggered Masked Hero Headline with light sweep */}
@@ -95,9 +95,9 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.5, delay: 0.36, ease: [0.16, 1, 0.3, 1]}}
               className="text-base sm:text-lg text-[#9298A3] leading-relaxed max-w-xl"
             >
-              Know what your phone can safely run, before you flash it. Scan over USB or Wi-Fi
-              without modifying your device, inspect local ROM files with Drop &amp; Check (L0–L3),
-              and keep writes disabled in default and Nightly builds.
+              Read-only Android device intelligence. Scan over USB or Wi-Fi without modifying your
+              device, inspect local ROM files with Drop &amp; Check (L0–L3), and keep writes disabled
+              in default and Nightly builds — Writes Disabled (Nightly Safe). 0 real phones flashed.
             </motion.p>
 
             {/* Primary & Secondary Magnetic CTAs */}
@@ -132,17 +132,41 @@ export const Hero: React.FC = () => {
               <MagneticWrapper>
                 <motion.a
                   whileTap={prefersReducedMotion ? undefined : {scale: 0.98}}
-                  href={GITHUB_RELEASE_URL}
+                  href={GITHUB_RELEASES_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors duration-150 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
                 >
                   <Tag className="w-4 h-4 text-[#B8F36A]" />
-                  <span>Nightly Release</span>
+                  <span>All Releases</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#9298A3]" />
+                </motion.a>
+              </MagneticWrapper>
+
+              <MagneticWrapper>
+                <motion.a
+                  whileTap={prefersReducedMotion ? undefined : {scale: 0.98}}
+                  href={GITHUB_RELEASE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors duration-150 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
+                >
+                  <span>Nightly Pre-release</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#9298A3]" />
                 </motion.a>
               </MagneticWrapper>
             </motion.div>
+
+            <motion.p
+              initial={prefersReducedMotion ? undefined : {opacity: 0, y: 8}}
+              animate={prefersReducedMotion ? undefined : {opacity: 1, y: 0}}
+              transition={{duration: 0.4, delay: 0.48}}
+              className="text-xs text-[#9298A3] leading-relaxed"
+            >
+              Verify downloads with <code className="font-mono text-[#F4F5F7]">SHA256SUMS</code> and{' '}
+              <code className="font-mono text-[#F4F5F7]">gh attestation verify</code>. Nightly is an
+              unsigned pre-release with Writes Disabled (real_flash_enabled: false).
+            </motion.p>
 
             {/* Three subtle value propositions */}
             <motion.div
@@ -159,7 +183,7 @@ export const Hero: React.FC = () => {
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>Writes Off in Nightly (R2)</span>
+              <span>Writes Disabled (Nightly Safe)</span>
             </motion.div>
 
             {/* Personal Creator Signature — ATHARV */}

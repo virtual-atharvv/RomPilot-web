@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import {X, ArrowUpRight, Wifi, Usb, ShieldCheck, Tag} from 'lucide-react';
-import {GITHUB_REPO_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
+import {GITHUB_REPO_URL, GITHUB_RELEASES_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
 
 interface DocumentationModalProps {
   isOpen: boolean;
@@ -63,11 +63,12 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
             <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> (trilingual{' '}
             <strong className="text-[#F4F5F7]">EN / हिन्दी / Español</strong>, 279 keys). Default
             and <code className="font-mono text-[#F4F5F7]">Nightly</code> builds keep writes
-            strictly disabled (<code className="font-mono text-amber-300">real_flash_enabled: false</code>).
+            strictly disabled (<strong className="text-amber-300">Writes Disabled (Nightly Safe)</strong>,{' '}
+            <code className="font-mono text-amber-300">real_flash_enabled: false</code>).
             Only <strong className="text-[#F4F5F7]">2/10</strong> real devices have been scanned
             read-only on Linux (<code className="font-mono text-[#F4F5F7]">RMX5030</code>,{' '}
             <code className="font-mono text-[#F4F5F7]">SM-T225</code>), and{' '}
-            <strong className="text-[#F4F5F7]">0 real phones have been flashed</strong>.
+            <strong className="text-[#F4F5F7]">0 real phones flashed</strong>.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -78,7 +79,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
               </div>
               <p className="text-xs text-[#9298A3]">
                 USB + Wi-Fi read-only scanning (ADR 0010), offline zero-permission CanIFlash app
-                (808 devices, CC BY-SA 3.0), Drop &amp; Check (L0–L3, ADR 0011), and official HTTPS
+                (809 devices, CC BY-SA 3.0), Drop &amp; Check (L0–L3, ADR 0011), and official HTTPS
                 feeds (LineageOS, crDroid, /e/OS, Pixel links, Telegram Path A/B).
               </p>
             </div>
@@ -91,6 +92,12 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
                 Step 5 restore/install sits behind opt-in <code className="font-mono text-[#F4F5F7]">--features test-flash</code>.
                 Custom active-flash-locked updater (ADR 0013), packaging generators (winget/Homebrew/Flatpak/AUR),
                 and community attestations (ADR 0015) are built; pinned keys are empty (<code className="font-mono text-[#F4F5F7]">&amp;[]</code>).
+                Bootloader unlock, factory reset, and stock restore erase all user data; planned Vault
+                backup covers media and shared files only (<code className="font-mono text-[#F4F5F7]">/sdcard/DCIM</code>,{' '}
+                <code className="font-mono text-[#F4F5F7]">Pictures</code>,{' '}
+                <code className="font-mono text-[#F4F5F7]">Documents</code>,{' '}
+                <code className="font-mono text-[#F4F5F7]">Download</code>) — not apps, settings, accounts,
+                or keystore secrets/2FA.
               </p>
             </div>
           </div>
@@ -106,7 +113,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
                 offline CLI), verdict, planner, executor, and sim (excluded from release builds).
               </li>
               <li>
-                • Registry: 6 unsigned experimental recipe drafts, 5 brand unlock-policy records, 0
+                • Registry: 8 unsigned experimental recipe drafts, 5 brand unlock-policy records, 0
                 signed/attested recipes. Media/file backups explicitly omit full app data.
               </li>
               <li>
@@ -127,13 +134,21 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
           </button>
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href={GITHUB_RELEASE_URL}
+              href={GITHUB_RELEASES_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#08090B] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg"
             >
               <Tag className="w-3.5 h-3.5 text-[#B8F36A]" />
-              <span>Nightly Release</span>
+              <span>All Releases</span>
+            </a>
+            <a
+              href={GITHUB_RELEASE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#08090B] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg"
+            >
+              <span>Nightly Pre-release</span>
             </a>
             <a
               href={GITHUB_REPO_URL}
@@ -146,6 +161,10 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
             </a>
           </div>
         </div>
+        <p className="text-[11px] font-mono text-[#9298A3]">
+          Verify downloads with SHA256SUMS and GitHub SLSA build provenance (gh attestation verify).
+          Default/Nightly builds: Writes Disabled (Nightly Safe); 0 real phones flashed.
+        </p>
       </div>
     </div>
   );

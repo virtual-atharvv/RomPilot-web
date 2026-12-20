@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
 import {Menu, X, ArrowUpRight, Tag} from 'lucide-react';
 import {RomPilotLogo} from './ui/MotionPrimitives';
-import {GITHUB_REPO_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
+import {GITHUB_REPO_URL, GITHUB_RELEASES_URL, GITHUB_RELEASE_URL} from '../data/rompilotData';
 
 interface NavbarProps {
   onOpenDocs: () => void;
@@ -77,13 +77,21 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
         {/* Zone 3: Action buttons */}
         <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <a
-            href={GITHUB_RELEASE_URL}
+            href={GITHUB_RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
           >
             <Tag className="w-3.5 h-3.5 text-[#B8F36A]" />
             <span>Releases</span>
+          </a>
+          <a
+            href={GITHUB_RELEASE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] hover:bg-[#15181D] hover:border-[#B8F36A]/50 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8F36A]"
+          >
+            <span>Nightly</span>
           </a>
           <a
             href={GITHUB_REPO_URL}
@@ -147,9 +155,9 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
               </button>
             </nav>
 
-            <div className="pt-3 border-t border-[#252A32] grid grid-cols-3 gap-2.5">
+            <div className="pt-3 border-t border-[#252A32] grid grid-cols-2 gap-2.5">
               <a
-                href={GITHUB_RELEASE_URL}
+                href={GITHUB_RELEASES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleNavClick}
@@ -157,6 +165,15 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
               >
                 <Tag className="w-3.5 h-3.5 text-[#B8F36A]" />
                 <span>Releases</span>
+              </a>
+              <a
+                href={GITHUB_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleNavClick}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-xs font-medium text-[#F4F5F7] border border-[#252A32] bg-[#101216] rounded-lg"
+              >
+                <span>Nightly</span>
               </a>
               <a
                 href={GITHUB_REPO_URL}

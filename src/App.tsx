@@ -14,6 +14,7 @@ import {CinematicPhoneScenes} from './components/CinematicPhoneScenes';
 import {FeatureShowcase} from './components/FeatureShowcase';
 import {Workflow} from './components/Workflow';
 import {CompatibilityDashboard} from './components/CompatibilityDashboard';
+import {DevicePages} from './components/DevicePages';
 import {SafetyArchitecture} from './components/SafetyArchitecture';
 import {RomEcosystem} from './components/RomEcosystem';
 import {Roadmap} from './components/Roadmap';
@@ -40,6 +41,7 @@ export default function App() {
             <CinematicPhoneScenes />
             <FeatureShowcase />
             <Workflow />
+            <DevicePages />
             <CompatibilityDashboard />
             <SafetyArchitecture />
             <RomEcosystem />

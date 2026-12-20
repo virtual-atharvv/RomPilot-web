@@ -22,7 +22,7 @@ export const FeatureShowcase: React.FC = () => {
     {
       name: 'Backup',
       status: 'Stock Restore Staged + Media Backup (App Data Excluded)',
-      note: 'Verifies stock restore SHA-256 before writes; Vault covers media/files and explicitly states app data is not fully backed up.',
+      note: 'Bootloader unlock, factory reset, and stock restore erase all user data. Vault backup covers media/shared files only (/sdcard/DCIM, Pictures, Documents, Download) — not apps, settings, accounts, or keystore secrets/2FA; verified stock restore SHA-256 is required before writes.',
     },
     {
       name: 'USB Connection',
@@ -178,10 +178,10 @@ export const FeatureShowcase: React.FC = () => {
                     {
                       project: '/e/OS & crDroid (Official Feeds)',
                       support: 'shiba / panther drafts',
-                      firmware: 'Experimental · Unsigned',
+                      firmware: 'Experimental / Unsigned Draft (0 units tested)',
                       method: 'Official HTTPS + SHA-256',
                       source: 'L2 Source-Matched (Guided when attested)',
-                      verdict: 'NEEDS PREREQUISITE',
+                      verdict: 'EXPERIMENTAL / UNSIGNED DRAFT',
                       tone: 'text-amber-400',
                     },
                     {
@@ -243,7 +243,7 @@ export const FeatureShowcase: React.FC = () => {
                   works via Path A (drop a file) or signed Path B manifests—never scraping.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
-                  6 unsigned experimental drafts · 5 brand policies · 0 signed recipes yet
+                  8 unsigned experimental drafts · 5 brand policies · 0 signed recipes yet
                 </p>
               </div>
             </div>
@@ -272,6 +272,11 @@ export const FeatureShowcase: React.FC = () => {
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
                   Select any stage in the pipeline to inspect its safety gate.
+                </p>
+                <p className="rounded-lg border border-amber-400/30 bg-amber-400/[0.05] px-3.5 py-3 text-xs text-amber-100/90 leading-relaxed">
+                  Bootloader unlock, factory reset, and stock restore erase all user data. Planned
+                  Vault backup covers media and shared files only (/sdcard/DCIM, Pictures, Documents,
+                  Download) — not apps, settings, accounts, or keystore secrets/2FA.
                 </p>
               </div>
 
