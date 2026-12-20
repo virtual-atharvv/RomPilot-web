@@ -35,7 +35,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#252A32]">
           <div>
             <p className="font-mono text-xs text-[#B8F36A]">
-              Project Brief · v1.0 GA (SOFTWARE + SIM) · GNU GPL-3.0
+              Project Brief · v0.0.1 PRE-ALPHA · READ-ONLY NIGHTLY · GNU GPL-3.0
             </p>
             <h2
               id="docs-modal-title"
@@ -56,36 +56,41 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
 
         <div className="space-y-5 text-sm text-[#9298A3] leading-relaxed">
           <p>
-            RomPilot is an open-source (<strong className="text-[#F4F5F7]">GNU GPL-3.0</strong>)
-            desktop application built with <strong className="text-[#F4F5F7]">Rust</strong> (8 core
-            crates) and <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> (bilingual{' '}
-            <strong className="text-[#F4F5F7]">English + हिन्दी</strong>) for Windows, Linux, and
-            macOS. Software &amp; simulator milestones{' '}
-            <strong className="text-[#F4F5F7]">v0.0–v1.0 GA</strong> are complete, while{' '}
-            <strong className="text-[#F4F5F7]">production_ga_ready</strong> stays{' '}
-            <code className="font-mono text-amber-300">false</code> until physical hardware beta
-            installs (0/100), external human audit, and release signing secrets complete.
+            RomPilot is an early <strong className="text-[#F4F5F7]">v0.0.1 pre-alpha</strong>,
+            open-source (<strong className="text-[#F4F5F7]">GNU GPL-3.0</strong>) desktop app
+            built with <strong className="text-[#F4F5F7]">Rust</strong> (11 crates + standalone{' '}
+            <code className="font-mono text-[#F4F5F7]">fuzz/</code>) and{' '}
+            <strong className="text-[#F4F5F7]">Tauri 2 + React</strong> (trilingual{' '}
+            <strong className="text-[#F4F5F7]">EN / हिन्दी / Español</strong>, 279 keys). Default
+            and <code className="font-mono text-[#F4F5F7]">Nightly</code> builds keep writes
+            strictly disabled (<code className="font-mono text-amber-300">real_flash_enabled: false</code>).
+            Only <strong className="text-[#F4F5F7]">2/10</strong> real devices have been scanned
+            read-only on Linux (<code className="font-mono text-[#F4F5F7]">RMX5030</code>,{' '}
+            <code className="font-mono text-[#F4F5F7]">SM-T225</code>), and{' '}
+            <strong className="text-[#F4F5F7]">0 real phones have been flashed</strong>.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Wifi className="w-4 h-4 text-[#B8F36A]" />
-                <span>v0.1 Scout · v0.8 Armor · v0.9 EN/हिन्दी Beta</span>
+                <span>v0.1 Scout · CanIFlash · Drop &amp; Check</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Read-only WIFI:T:ADB QR pairing, STRIDE threat model &amp; OFF-by-default redacted
-                diagnostics, plus 100/100 simulated multi-family beta runs &amp; P0 playbook.
+                USB + Wi-Fi read-only scanning (ADR 0010), offline zero-permission CanIFlash app
+                (808 devices, CC BY-SA 3.0), Drop &amp; Check (L0–L3, ADR 0011), and official HTTPS
+                feeds (LineageOS, crDroid, /e/OS, Pixel links, Telegram Path A/B).
               </p>
             </div>
             <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
                 <Usb className="w-4 h-4 text-[#B8F36A]" />
-                <span>v1.0 GA · Frozen Schema 1.0.0 &amp; Updater</span>
+                <span>v0.5–v1.0 · Isolated Write Path &amp; Updater</span>
               </div>
               <p className="text-xs text-[#9298A3]">
-                Frozen recipe.schema.json (1.0.0), domain-separated Ed25519 + SHA-256 anti-rollback
-                updater (crates/vault/src/updater.rs), and fail-closed zero-brick GA gate.
+                Step 5 restore/install sits behind opt-in <code className="font-mono text-[#F4F5F7]">--features test-flash</code>.
+                Custom active-flash-locked updater (ADR 0013), packaging generators (winget/Homebrew/Flatpak/AUR),
+                and community attestations (ADR 0015) are built; pinned keys are empty (<code className="font-mono text-[#F4F5F7]">&amp;[]</code>).
               </p>
             </div>
           </div>
@@ -93,19 +98,20 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({isOpen, o
           <div className="rounded-xl border border-[#252A32] bg-[#08090B] p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-medium text-[#F4F5F7]">
               <ShieldCheck className="w-4 h-4 text-[#B8F36A]" />
-              <span>Workspace &amp; Safety Boundaries (S1–S12 · ADR 0001–0008)</span>
+              <span>Workspace &amp; Safety Boundaries (S1–S12 · R1–R6 · ADR 0010–0015)</span>
             </div>
             <ul className="space-y-1.5 text-xs text-[#9298A3]">
               <li>
-                • Crates: transport, probe (diagnostics + beta/GA ledger), registry (Ed25519),
-                verdict, vault (SHA-256 + updater), planner, executor, sim.
+                • 11 crates: transport, probe, registry, vault, inspect, sources, signer (isolated
+                offline CLI), verdict, planner, executor, and sim (excluded from release builds).
               </li>
               <li>
-                • Vault media/file backups explicitly state that app data is not fully backed up.
+                • Registry: 6 unsigned experimental recipe drafts, 5 brand unlock-policy records, 0
+                signed/attested recipes. Media/file backups explicitly omit full app data.
               </li>
               <li>
-                • Pending for live GA tag: 100 physical beta installs with 0 bricks, external human
-                review, and APPLE_* / WINDOWS_* / release signing secrets.
+                • Open gates: V1–V18 (hardware scans, Wi-Fi pairing, 5/5 restores, 20/20 installs,
+                external review) and O1–O10 (offline key ceremony, ruleset, signing secrets).
               </li>
             </ul>
           </div>

@@ -21,11 +21,11 @@ const SCENES: SceneSpec[] = [
     sceneLabel: 'Scene A · Device Discovery',
     title: 'Hardware identity resolved in read-only mode.',
     subtitle:
-      'Wireless ADB gathers exact codename, board variant, partition slots, and bootloader capability without touching device storage.',
+      'USB cable (first-class for < Android 11) or Wi-Fi ADB gathers exact codename, board variant, and bootloader capability—or import an offline CanIFlash report—without touching device storage.',
     rotateY: -10,
     rotateX: 4,
     leftNodes: [
-      {kicker: 'Transport', label: 'Wireless ADB Pairing', value: 'Read-Only Inspection'},
+      {kicker: 'Transport', label: 'USB / Wi-Fi / CanIFlash', value: 'Read-Only Inspection'},
       {kicker: 'Identifier', label: 'Codename & Variant', value: 'codename_ref · Global'},
       {kicker: 'Topology', label: 'Partition Scheme', value: 'Dynamic Virtual A/B'},
     ],
@@ -40,18 +40,18 @@ const SCENES: SceneSpec[] = [
     sceneLabel: 'Scene B · Compatibility Analysis',
     title: 'Curated ROM metadata tested against real evidence.',
     subtitle:
-      'A scanning pass cross-references hardware identifiers against signed ROM manifests—activating evidence checks step by step.',
+      'Drop & Check (ADR 0011) and official HTTPS feeds (LineageOS, crDroid, /e/OS) evaluate local files and manifests into honest L3–L0 trust tiers without scraping Telegram.',
     rotateY: 11,
     rotateX: 5,
     leftNodes: [
-      {kicker: 'Registry Target', label: 'LineageOS (Example)', value: 'Signed Manifest Match'},
-      {kicker: 'Registry Target', label: 'crDroid (Example)', value: 'Requires FW 14.3+'},
-      {kicker: 'Policy Rule', label: 'Unvetted Mirrors', value: 'Excluded Automatically'},
+      {kicker: 'Official Feed', label: 'LineageOS / crDroid / /e/OS', value: 'HTTPS + SHA-256'},
+      {kicker: 'Drop & Check', label: 'Trust Levels (ADR 0011)', value: 'L3 · L2 · L1 · L0'},
+      {kicker: 'Policy Rule', label: 'Telegram Path A / B', value: 'No Channel Scraping'},
     ],
     rightNodes: [
       {kicker: 'Evidence 01', label: 'Exact Codename Match', value: 'No SKU ambiguity', status: 'Pass'},
-      {kicker: 'Evidence 02', label: 'Firmware Baseline', value: 'Meets target minimum', status: 'Pass'},
-      {kicker: 'Verdict', label: 'Illustrative Outcome', value: 'SUPPORTED (Example)', status: 'Verified'},
+      {kicker: 'Evidence 02', label: 'Companion Coherency', value: 'Blocks L0Refused sets', status: 'Pass'},
+      {kicker: 'Verdict', label: 'Illustrative Outcome', value: 'SUPPORTED (Example)', status: 'Demo'},
     ],
   },
   {
@@ -59,17 +59,17 @@ const SCENES: SceneSpec[] = [
     sceneLabel: 'Scene C · Safety Architecture',
     title: 'Verification, preflight, consent, and recovery.',
     subtitle:
-      'Enforcing invariants S1–S12: v0.4–v1.0 software & simulators cover fault recovery, Lifeline stock rollback, Armor 0700 staging, EN/हिन्दी beta ledger, and Ed25519 anti-rollback updates.',
+      'Enforcing S1–S12 and R1–R6: Nightly and default builds keep writes disabled (real_flash_enabled: false). Step 5 restore/install logic sits behind opt-in --features test-flash builds (0 real phones flashed).',
     rotateY: -4,
     rotateX: 8,
     leftNodes: [
-      {kicker: 'Integrity (S3)', label: 'Ed25519 + SHA-256', value: 'Artifact Verified'},
+      {kicker: 'Trust (R1 / R3)', label: 'Pinned Keys Empty (&[])', value: 'Production Fails Closed'},
       {kicker: 'Preflight (S5)', label: 'Battery & Storage', value: 'Charge >= 60% · Host Disk Free'},
-      {kicker: 'Transport (D-001)', label: 'Wired USB Required', value: 'Wi-Fi Flashing Blocked'},
+      {kicker: 'Transport (R2)', label: 'Nightly Builds Safe', value: 'real_flash_enabled: false'},
     ],
     rightNodes: [
       {kicker: 'Consent (S12)', label: 'Physical Confirmation', value: 'Plain-Language Erasure Gate', status: 'Required'},
-      {kicker: 'Journal (S9)', label: 'Atomic ExecutionJournal', value: '20/20 Fault Matrix Passed', status: 'Verified'},
+      {kicker: 'Journal (S9)', label: 'Simulator Matrix (R6)', value: '20/20 Fault Matrix · Not HW', status: 'Sim Only'},
       {kicker: 'Lifeline (S4)', label: 'Stock Restore Image', value: 'On Disk Before Writes', status: 'Mandatory'},
     ],
   },

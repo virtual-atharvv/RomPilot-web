@@ -12,6 +12,7 @@ import {
 import {
   COMPATIBILITY_CASES,
   BRAND_UNLOCKABILITY_SURVEY,
+  SUPPORT_TIERS,
   CompatibilityScenario,
   EvidenceCategory,
 } from '../data/rompilotData';
@@ -318,8 +319,8 @@ export const CompatibilityDashboard: React.FC = () => {
                 </h3>
               </div>
               <p className="font-mono text-[11px] text-[#9298A3] max-w-md sm:text-right">
-                Market reality only — not RomPilot supported devices (production recipes ship after
-                v0.2+ physical validation). Every official unlock erases user data.
+                Market reality only — not RomPilot&apos;s supported devices. 0 signed recipes yet
+                (6 unsigned experimental drafts &amp; 5 brand policies). Every official unlock erases user data.
               </p>
             </div>
 
@@ -356,6 +357,44 @@ export const CompatibilityDashboard: React.FC = () => {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            {/* Support Matrix Policy (Tiers A-D) */}
+            <div className="border-t border-[#252A32] bg-[#08090B]/55 px-6 py-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p className="font-mono text-xs text-[#B8F36A]">
+                  Support Matrix Policy (Tiers A–D)
+                </p>
+                <p className="font-mono text-[11px] text-[#9298A3]">
+                  GA rule: v1.0 claims only Tier A rows — supported list is currently empty.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {SUPPORT_TIERS.map((item) => (
+                  <div
+                    key={item.tier}
+                    className="rounded-xl border border-[#252A32] bg-[#101216] p-4 space-y-1.5"
+                  >
+                    <p
+                      className={`font-mono text-xs font-semibold ${
+                        item.tone === 'tierA'
+                          ? 'text-[#B8F36A]'
+                          : item.tone === 'tierB'
+                            ? 'text-amber-300'
+                            : item.tone === 'tierC'
+                              ? 'text-rose-300'
+                              : 'text-[#F4F5F7]'
+                      }`}
+                    >
+                      {item.tier}
+                    </p>
+                    <p className="text-xs text-[#9298A3] leading-relaxed">{item.meaning}</p>
+                    <p className="font-mono text-[11px] text-[#F4F5F7]/85 pt-1 border-t border-[#252A32]/70">
+                      Install: {item.install}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>

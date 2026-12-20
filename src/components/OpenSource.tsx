@@ -58,7 +58,7 @@ export const OpenSource: React.FC = () => {
             <SectionHeader
               kicker="Contribute · GNU GPL-3.0"
               title="A mistake here can brick someone's phone. Careful work is the most valuable kind."
-              subtitle="RomPilot is built openly under GNU GPL-3.0. Automated tests run offline in crates/sim—never on real phones—and safety-critical PRs require S1–S12 evidence."
+              subtitle="Built openly under GNU GPL-3.0 (CanIFlash devices.tsv under CC BY-SA 3.0). Pick from 15 ready-to-file good-first-issues; automated tests run offline—never on real phones."
             />
             <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
               <a
@@ -258,7 +258,7 @@ export const OpenSource: React.FC = () => {
                         <p className="text-xs text-[#9298A3] leading-relaxed">
                           Scopes:{' '}
                           <span className="font-mono text-[#F4F5F7]">
-                            transport, probe, registry, verdict, planner, executor, sim, ui, ci
+                            transport, probe, registry, vault, inspect, sources, signer, verdict, planner, executor, sim, scout, ui, ci
                           </span>
                           . Example:{' '}
                           <span className="font-mono text-[#B8F36A]">
@@ -402,6 +402,9 @@ export const OpenSource: React.FC = () => {
                         <p className="text-xs sm:text-sm text-[#9298A3]">
                           Changes touching{' '}
                           <code className="font-mono text-[#F4F5F7]">crates/transport</code>,{' '}
+                          <code className="font-mono text-[#F4F5F7]">crates/inspect</code>,{' '}
+                          <code className="font-mono text-[#F4F5F7]">crates/sources</code>,{' '}
+                          <code className="font-mono text-[#F4F5F7]">crates/signer</code>,{' '}
                           <code className="font-mono text-[#F4F5F7]">crates/planner</code>,{' '}
                           <code className="font-mono text-[#F4F5F7]">crates/executor</code>,{' '}
                           <code className="font-mono text-[#F4F5F7]">crates/registry</code>, or{' '}

@@ -1,7 +1,11 @@
 import React, {useState} from 'react';
 import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
 import {ShieldCheck, CheckCircle2} from 'lucide-react';
-import {SAFETY_PRINCIPLES} from '../data/rompilotData';
+import {
+  SAFETY_PRINCIPLES,
+  TRUST_LEVELS,
+  RELEASE_TRUST_RULES,
+} from '../data/rompilotData';
 import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const SafetyArchitecture: React.FC = () => {
@@ -140,6 +144,69 @@ export const SafetyArchitecture: React.FC = () => {
                 ))}
               </motion.div>
             </AnimatePresence>
+
+            {/* Trust Levels for Files (ADR 0011) */}
+            <Reveal delay={0.08} className="rounded-2xl border border-[#252A32] bg-[#08090B] p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-xs text-[#B8F36A]">
+                  Trust Levels for Files (Drop &amp; Check · ADR 0011)
+                </p>
+                <span className="font-mono text-[11px] text-[#9298A3]">
+                  Never executes bundled scripts
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {TRUST_LEVELS.map((tier) => (
+                  <div
+                    key={tier.level}
+                    className="rounded-xl border border-[#252A32] bg-[#101216] p-4 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-xs font-semibold ${
+                          tier.tone === 'verified'
+                            ? 'text-[#B8F36A]'
+                            : tier.tone === 'source'
+                              ? 'text-sky-300'
+                              : tier.tone === 'warn'
+                                ? 'text-amber-300'
+                                : 'text-rose-300'
+                        }`}
+                      >
+                        {tier.level} · {tier.label}
+                      </span>
+                      <span className="font-mono text-[11px] text-[#F4F5F7]/85">
+                        {tier.installPolicy}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#9298A3] leading-relaxed">{tier.meaning}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            {/* Release & Trust Rules (R1–R6) */}
+            <Reveal delay={0.1} className="rounded-2xl border border-[#252A32] bg-[#08090B] p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-xs text-[#B8F36A]">
+                  Release &amp; Trust Rules (R1–R6)
+                </p>
+                <span className="font-mono text-[11px] text-[#9298A3]">
+                  Enforced before any public claim
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                {RELEASE_TRUST_RULES.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-start gap-2.5 rounded-lg border border-[#252A32] bg-[#101216] px-3.5 py-2.5"
+                  >
+                    <span className="font-mono text-[#B8F36A] shrink-0">{item.id}</span>
+                    <span className="text-[#9298A3] leading-relaxed">{item.rule}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

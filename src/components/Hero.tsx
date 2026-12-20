@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1]}}
               className="font-mono text-xs tracking-wider text-[#B8F36A]"
             >
-              OPEN SOURCE · v1.0 GA (SOFTWARE & SIM COMPLETE)
+              OPEN SOURCE · v0.0.1 PRE-ALPHA · READ-ONLY NIGHTLY
             </motion.p>
 
             {/* Staggered Masked Hero Headline with light sweep */}
@@ -95,9 +95,9 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.5, delay: 0.36, ease: [0.16, 1, 0.3, 1]}}
               className="text-base sm:text-lg text-[#9298A3] leading-relaxed max-w-xl"
             >
-              Know what your phone can safely run, before you flash it. Scan over Wi-Fi without
-              modifying your device, verify evidence-backed verdicts, and move toward resumable USB
-              installation.
+              Know what your phone can safely run, before you flash it. Scan over USB or Wi-Fi
+              without modifying your device, inspect local ROM files with Drop &amp; Check (L0–L3),
+              and keep writes disabled in default and Nightly builds.
             </motion.p>
 
             {/* Primary & Secondary Magnetic CTAs */}
@@ -151,15 +151,15 @@ export const Hero: React.FC = () => {
               transition={{duration: 0.5, delay: 0.52}}
               className="pt-4 border-t border-[#252A32] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9298A3]"
             >
-              <span>Wi-Fi read-only Scout</span>
+              <span>USB + Wi-Fi Read-Only Scout</span>
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>Schema 1.0.0 &amp; Ed25519 Updater</span>
+              <span>Drop &amp; Check (L0–L3)</span>
               <span aria-hidden="true" className="text-[#3A414D]">
                 ·
               </span>
-              <span>EN / हिन्दी UI &amp; S1–S12</span>
+              <span>Writes Off in Nightly (R2)</span>
             </motion.div>
 
             {/* Personal Creator Signature — ATHARV */}

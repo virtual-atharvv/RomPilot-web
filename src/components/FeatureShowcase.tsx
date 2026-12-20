@@ -56,9 +56,9 @@ export const FeatureShowcase: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            kicker="Architecture · 8 Rust Crates + Tauri 2"
+            kicker="Architecture · 11 Rust Crates + CanIFlash + Tauri 2"
             title="Meet your Android's intelligence layer."
-            subtitle="Modular crates isolate process execution, Ed25519 signature verification, SHA-256 artifact staging, and atomic journal recovery."
+            subtitle="Modular crates isolate process execution, Drop & Check file inspection (L0–L3), official HTTPS sources, pinned-key verification, and atomic journal recovery."
           />
         </Reveal>
 
@@ -89,12 +89,12 @@ export const FeatureShowcase: React.FC = () => {
                   Know exactly what you&apos;re working with.
                 </h3>
                 <p className="text-sm sm:text-base text-[#9298A3] leading-relaxed">
-                  RomPilot normalizes raw Android properties from a read-only scan into a clean
-                  hardware profile—distinguishing retail names from exact codenames, regional SKUs,
-                  bootloader policy, and partition topology.
+                  RomPilot normalizes raw Android properties from a read-only USB or Wi-Fi scan—or
+                  an offline report from the zero-permission CanIFlash app—into a clean hardware
+                  profile separating retail names from codenames, SKUs, and partition topology.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
-                  v0.1 Scout (Software + Sim Ready) · Zero write commands enforced by test
+                  v0.1 Scout · 2/10 real Linux scans (RMX5030, SM-T225) · Zero writes enforced
                 </p>
               </div>
 
@@ -176,20 +176,29 @@ export const FeatureShowcase: React.FC = () => {
                       tone: 'text-[#B8F36A]',
                     },
                     {
-                      project: 'crDroid (Example Schema)',
-                      support: 'codename_alpha',
-                      firmware: 'Requires FW >= 14.3',
-                      method: 'Clean Flash via Custom Recovery',
-                      source: 'Signed Registry · SHA-256 Policy',
+                      project: '/e/OS & crDroid (Official Feeds)',
+                      support: 'shiba / panther drafts',
+                      firmware: 'Experimental · Unsigned',
+                      method: 'Official HTTPS + SHA-256',
+                      source: 'L2 Source-Matched (Guided when attested)',
                       verdict: 'NEEDS PREREQUISITE',
                       tone: 'text-amber-400',
                     },
                     {
-                      project: 'Unverified Mirror Archive',
-                      support: 'Unmapped',
+                      project: 'Telegram Path B (Signed rompilot.json)',
+                      support: 'Opt-in publisher',
+                      firmware: 'No scraping',
+                      method: 'User drops or checks manifest',
+                      source: 'Signed by <publisher> — NOT vouched safe',
+                      verdict: 'L1 / L2–L3 CHECK',
+                      tone: 'text-amber-300',
+                    },
+                    {
+                      project: 'Unverified Mirror / Mismatched Set',
+                      support: 'Incoherent / Unknown',
                       firmware: 'Unknown',
                       method: 'Rejected',
-                      source: 'Unsigned / Unvetted Origin',
+                      source: 'L0 Refused · No override',
                       verdict: 'EXCLUDED',
                       tone: 'text-rose-400',
                     },
@@ -224,17 +233,17 @@ export const FeatureShowcase: React.FC = () => {
               </div>
 
               <div className="lg:col-span-5 order-1 lg:order-2 space-y-4">
-                <p className="font-mono text-xs text-[#B8F36A]">02 · ROM Intelligence</p>
+                <p className="font-mono text-xs text-[#B8F36A]">02 · ROM Intelligence &amp; Drop &amp; Check</p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
                   Compatibility backed by evidence, not assumptions.
                 </h3>
                 <p className="text-sm sm:text-base text-[#9298A3] leading-relaxed">
-                  Instead of scraping random links, RomPilot evaluates a curated, signed ROM
-                  registry against your exact hardware profile—surfacing firmware dependencies,
-                  installation methods, and explicit verification status.
+                  Browse official HTTPS feeds (LineageOS, crDroid, /e/OS, Pixel links) or drop local
+                  ROM sets to classify trust levels (L3–L0) and block incoherent add-ons. Telegram
+                  works via Path A (drop a file) or signed Path B manifests—never scraping.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
-                  v0.2 Oracle (Golden Verified) · Pure-Rust Ed25519 + SHA-512 bundle check
+                  6 unsigned experimental drafts · 5 brand policies · 0 signed recipes yet
                 </p>
               </div>
             </div>
@@ -248,16 +257,18 @@ export const FeatureShowcase: React.FC = () => {
             <div id="pillar-install" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <p className="font-mono text-xs text-[#B8F36A]">
-                  03 · Hardening, Beta &amp; GA Readiness (v0.3–v1.0)
+                  03 · Isolation, Hardening &amp; Readiness (v0.4–v1.0)
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
-                  Verified undo, Armor hardening, and GA gate.
+                  Write path isolated. Fail-closed by default.
                 </h3>
                 <p className="text-sm sm:text-base text-[#9298A3] leading-relaxed">
-                  v0.0–v1.0 software and simulators are complete: Vault, Rehearsal (20/20), Lifeline,
-                  First Flight, Fleet (3 families), Armor (0 internal P0/P1), bilingual EN/हिन्दी
-                  v0.9 Beta (100/100 sim), and v1.0 GA’s frozen 1.0.0 schema + Ed25519 updater.
-                  Physical hardware testing and external human audit remain ahead.
+                  Default and Nightly desktop builds compile out all device write commands
+                  (real_flash_enabled: false). Step 5 restore, install, and expert L1 logic live
+                  behind opt-in --features test-flash builds. Standalone fuzz/ (7 targets),
+                  deny.toml, SBOMs, trilingual EN/हिन्दी/ES UI, and the custom active-flash-locked
+                  updater (ADR 0013) are built—with production pinned keys empty (&amp;[]) and 0 real
+                  phones flashed.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">
                   Select any stage in the pipeline to inspect its safety gate.

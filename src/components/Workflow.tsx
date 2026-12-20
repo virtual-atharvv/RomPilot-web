@@ -17,18 +17,18 @@ export const Workflow: React.FC = () => {
             <SectionHeader
               kicker="How RomPilot Works"
               title="Five deliberate stages from scan to safety-gated flash."
-              subtitle="Wireless debugging powers strictly read-only discovery and analysis. Actual flashing workflows require wired USB and explicit physical consent."
+              subtitle="USB cable (first-class for < Android 11 or any phone) and Wi-Fi power strictly read-only discovery. Flashing requires wired USB and stays compiled out of default and Nightly builds."
             />
 
             {/* Transport distinction note */}
             <div className="shrink-0 rounded-xl border border-[#252A32] bg-[#101216] px-4 py-3 text-xs space-y-1.5">
               <div className="flex items-center gap-2 text-[#F4F5F7]">
                 <Wifi className="w-3.5 h-3.5 text-[#B8F36A]" />
-                <span>Stages 01–04: Wireless Scout, Signed Oracle, SHA-256 Vault &amp; Plan</span>
+                <span>Stages 01–04: USB or Wi-Fi Scan, Drop &amp; Check (L0–L3), Verdict &amp; Dry Run</span>
               </div>
               <div className="flex items-center gap-2 text-[#9298A3]">
                 <Usb className="w-3.5 h-3.5 text-[#9298A3]" />
-                <span>Stage 05: Wired USB Required (v0.5 Lifeline &amp; v0.6 First Flight)</span>
+                <span>Stage 05: USB-Only Flashing (Disabled in Nightly · --features test-flash only)</span>
               </div>
             </div>
           </div>

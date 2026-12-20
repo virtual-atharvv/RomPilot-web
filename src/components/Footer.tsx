@@ -34,11 +34,11 @@ export const Footer: React.FC<FooterProps> = ({onOpenDocs}) => {
               </span>
             </a>
             <p className="text-xs sm:text-sm text-[#9298A3] max-w-md leading-relaxed">
-              An open-source (GNU GPL-3.0) Android device intelligence and custom ROM platform built
-              with Tauri 2 and Rust for Windows, Linux, and macOS.
+              An open-source (GNU GPL-3.0) Android device intelligence and ROM verification platform
+              built with Tauri 2, Rust (11 crates), EN/हिन्दी/ES UI, and the CanIFlash Android Scout app.
             </p>
             <p className="font-mono text-[11px] text-[#B8F36A]">
-              v1.0 GA (SOFTWARE + SIM) · HARDWARE &amp; AUDIT GATES PENDING · GNU GPL-3.0
+              v0.0.1 PRE-ALPHA · READ-ONLY NIGHTLY · GNU GPL-3.0
             </p>
           </div>
 

@@ -1,23 +1,34 @@
 import React, {useState} from 'react';
 import {motion, AnimatePresence, useReducedMotion} from 'motion/react';
-import {ROADMAP_MILESTONES} from '../data/rompilotData';
+import {
+  ROADMAP_MILESTONES,
+  THREE_HORIZONS,
+  RoadmapStatus,
+} from '../data/rompilotData';
 import {Reveal, SectionHeader} from './ui/MotionPrimitives';
 
 export const Roadmap: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const [selectedVersion, setSelectedVersion] = useState<string>('v1.0');
+  const [selectedVersion, setSelectedVersion] = useState<string>('v0.1');
 
   const selectedMilestone =
     ROADMAP_MILESTONES.find((m) => m.version === selectedVersion) ?? ROADMAP_MILESTONES[0];
 
-  const getStatusStyle = (status: 'Done' | 'Software + Simulator Ready' | 'Planned') => {
-    if (status === 'Done') {
-      return 'text-[#B8F36A] border-[#B8F36A]/40 bg-[#B8F36A]/[0.08]';
+  const getStatusStyle = (status: RoadmapStatus) => {
+    switch (status) {
+      case 'Passed':
+        return 'text-[#B8F36A] border-[#B8F36A]/40 bg-[#B8F36A]/[0.08]';
+      case 'Built · Gates Parked':
+      case 'Built (test-flash) · Parked':
+      case 'Partly Built':
+        return 'text-amber-300 border-amber-400/40 bg-amber-400/[0.08]';
+      case 'Not Releasable Yet':
+        return 'text-rose-300 border-rose-400/40 bg-rose-400/[0.08]';
+      case 'Simulator Only':
+        return 'text-sky-300 border-sky-400/40 bg-sky-400/[0.08]';
+      default:
+        return 'text-[#9298A3] border-[#252A32] bg-[#101216]';
     }
-    if (status === 'Software + Simulator Ready') {
-      return 'text-amber-300 border-amber-400/40 bg-amber-400/[0.08]';
-    }
-    return 'text-[#9298A3] border-[#252A32] bg-[#101216]';
   };
 
   return (
@@ -26,15 +37,15 @@ export const Roadmap: React.FC = () => {
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <SectionHeader
-              kicker="Development Roadmap"
+              kicker="Development Roadmap · Checked 2026-12-18 / 2026-12-20"
               title="Building carefully. Shipping in order."
-              subtitle="A milestone is complete only when its exit gate passes with recorded evidence—discovery, verdicts, and stock restore come before custom flashing."
+              subtitle="A version is done only when its exit gate passes with recorded evidence—discovery, verdicts, and stock restore come before custom flashing."
             />
 
             <div className="shrink-0 rounded-xl border border-[#252A32] bg-[#08090B] px-4 py-3 space-y-1">
               <div className="font-mono text-[11px] text-[#9298A3]">Current Phase</div>
               <div className="font-mono text-xs font-semibold text-[#B8F36A]">
-                v1.0 GA (SOFTWARE + SIM COMPLETE)
+                v0.0.1 PRE-ALPHA · HORIZON 1 PREVIEW
               </div>
             </div>
           </div>
@@ -49,8 +60,25 @@ export const Roadmap: React.FC = () => {
             &ldquo;Build the way back before building the way forward.&rdquo;
           </p>
           <span className="font-mono text-xs text-[#9298A3]">
-            v0.0–v1.0 software &amp; sims complete · production_ga_ready: false until hardware beta &amp; external audit
+            2/10 real Linux scans · 0 real phones flashed · V1–V18 &amp; O1–O10 open
           </span>
+        </Reveal>
+
+        {/* Three Horizons Strip */}
+        <Reveal delay={0.06} className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+          {THREE_HORIZONS.map((item) => (
+            <div
+              key={item.horizon}
+              className="rounded-xl border border-[#252A32] bg-[#08090B]/90 px-5 py-4 space-y-1.5"
+            >
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span className="text-[#B8F36A]">{item.horizon}</span>
+                <span className="text-[#9298A3]">{item.versions}</span>
+              </div>
+              <p className="text-xs text-[#F4F5F7]/90 leading-relaxed">{item.promise}</p>
+              <p className="font-mono text-[11px] text-[#9298A3]">Writes: {item.writes}</p>
+            </div>
+          ))}
         </Reveal>
 
         {/* Interactive Milestone Timeline */}

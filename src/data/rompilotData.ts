@@ -35,13 +35,13 @@ export interface TrustItem {
 
 export const TRUST_ECOSYSTEM: TrustItem[] = [
   {name: 'Windows · Linux · macOS', category: 'Desktop Targets'},
-  {name: 'Rust (8 Crates)', category: 'Core Engine'},
-  {name: 'Tauri 2 + React/TS', category: 'EN / हिन्दी Desktop UI'},
-  {name: 'Wi-Fi ADB', category: 'Read-Only Scout'},
-  {name: 'USB Fastboot', category: 'Lifeline · First Flight · Fleet'},
-  {name: 'Schema 1.0.0', category: 'Frozen Registry Contract'},
-  {name: 'Ed25519 + SHA-256', category: 'Registry, Vault & Updater'},
-  {name: 'GNU GPL-3.0', category: 'Open-Source Licence'},
+  {name: 'Rust (11 Crates + fuzz/)', category: 'Core Engine'},
+  {name: 'Tauri 2 + React/TS', category: 'EN / हिन्दी / ES UI'},
+  {name: 'CanIFlash', category: 'Android Scout · 808 Devices'},
+  {name: 'USB + Wi-Fi ADB', category: 'Read-Only · Writes Off'},
+  {name: 'Drop & Check', category: 'L0–L3 Trust · ADR 0011'},
+  {name: 'Ed25519 + SHA-256', category: 'Keys Pending · Fail-Closed'},
+  {name: 'GNU GPL-3.0', category: '+ CC BY-SA 3.0 Scout Data'},
 ];
 
 export interface ProblemItem {
@@ -94,42 +94,42 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     number: '01',
     title: 'Pair & Scan',
-    transport: 'Wireless ADB · Read-Only',
-    milestoneScope: 'v0.1 Scout (Software Ready)',
+    transport: 'USB or Wi-Fi ADB · Read-Only',
+    milestoneScope: 'v0.1 Scout · CanIFlash',
     description:
-      'Enable wireless debugging, pair via WIFI:T:ADB QR code or pairing code, and inspect device properties without writing anything to the phone.',
+      'Connect via USB cable (first-class for < Android 11 or any phone) or wireless debugging QR/code (Android 11+), or import a rompilot.scout.v1 report from the offline CanIFlash app—with zero writes.',
   },
   {
     number: '02',
-    title: 'Verdict',
-    transport: 'Offline Ed25519 Registry',
-    milestoneScope: 'v0.2 Oracle (Golden Verified)',
+    title: 'Drop & Check / Sources',
+    transport: 'Offline Parser · Official HTTPS',
+    milestoneScope: 'v0.3 Inspect & Sources',
     description:
-      'Evaluate the scanned DeviceProfile against signed recipes—enforcing family, carrier, and SKU rules—and output one of five evidence-backed verdicts.',
+      'Browse official feeds (LineageOS, crDroid, /e/OS, Pixel links) or drop local ROM/image sets to classify trust levels (L3–L0) and detect companion mismatches—plus Telegram Path A/B with zero scraping.',
   },
   {
     number: '03',
-    title: 'Download & Verify',
-    transport: 'HTTPS + FIPS SHA-256',
-    milestoneScope: 'v0.3 Vault (Simulator Ready)',
+    title: 'Verdict',
+    transport: 'Pinned Ed25519 Registry',
+    milestoneScope: 'v0.2 Oracle · 5 Brand Policies',
     description:
-      'Resumably stage both the target ROM and a verified stock restore image on disk, rejecting truncated or mismatched archives.',
+      'Evaluate the scanned DeviceProfile against signed recipes and brand unlock-policy records—outputting one of five evidence-backed verdicts (production keys pending owner ceremony).',
   },
   {
     number: '04',
-    title: 'Back Up & Plan',
-    transport: 'Wi-Fi Media Backup + Journal',
-    milestoneScope: 'v0.3–v0.4 (Simulator Ready)',
+    title: 'Download, Verify & Back Up',
+    transport: 'HTTPS Allowlist + SHA-256',
+    milestoneScope: 'v0.3–v0.4 Vault & Rehearsal',
     description:
-      'Back up user media and files (noting app data is not fully backed up), compile a typed FlashPlan, and enforce battery >= 60% and disk preflight checks.',
+      'Resumably stage target ROM and stock restore images on disk, verify SHA-256 digests, back up media/files (app data is NOT fully backed up), and compile a dry-run FlashPlan with battery ≥ 60% checks.',
   },
   {
     number: '05',
     title: 'Unlock, Flash & Recover',
-    transport: 'USB Cable Required · S12 Consent',
-    milestoneScope: 'v0.5–v1.0 (Sim Ready · Hardware Ahead)',
+    transport: 'USB Only · Disabled in Nightly',
+    milestoneScope: 'v0.5–v0.6 (--features test-flash)',
     description:
-      'Execute vendor-specific unlock methods, journaled sideload installs, automatic Lifeline stock rollback, and verified Ed25519 app updates—gated on physical beta & external audit.',
+      'Write commands are compiled out of default and Nightly builds (real_flash_enabled: false). Step 5 unlock, journaled install, expert L1 lane, and Lifeline stock rollback live behind opt-in test-flash builds (0 real phones flashed).',
   },
 ];
 
@@ -527,8 +527,8 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   },
   {
     number: 'S3',
-    title: 'No file is flashed unless SHA-256 matches a signed entry',
-    detail: 'crates/registry verifies offline Ed25519 signatures and crates/vault enforces FIPS 180-4 SHA-256 before staging.',
+    title: 'Guided installs need trust level L2 or L3; L1 expert only; L0 never',
+    detail: 'ADR 0011 classifies files via crates/inspect and crates/registry: L3 (signed registry/pinned key) and L2 (official HTTPS SHA-256) allow guided flows; L1 is expert lane only; L0 is always refused.',
     gate: 'Integrity Gate',
   },
   {
@@ -557,7 +557,7 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   },
   {
     number: 'S8',
-    title: 'Never touch bootloader or modem unless a reviewed recipe requires it',
+    title: 'Never touch bootloader, modem, EFS, persist or partition-table unreviewed',
     detail: 'Critical low-level partitions are guarded by CriticalPartitionBlocked unless explicitly declared in a reviewed recipe.',
     gate: 'Policy Guard',
   },
@@ -575,8 +575,8 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   },
   {
     number: 'S11',
-    title: 'Registry data selects typed actions only, never shell commands',
-    detail: 'Recipes are purely declarative YAML/JSON selecting typed enums—never arbitrary shell strings.',
+    title: 'Registry data selects typed actions only; never run vendor scripts',
+    detail: 'Recipes are purely declarative YAML/JSON selecting typed enums—never arbitrary shell strings or bundled scripts.',
     gate: 'Integrity Gate',
   },
   {
@@ -584,6 +584,121 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
     title: 'Data erasure needs one explicit, plain-language consent',
     detail: 'Unlocking and wiping data require clear physical confirmation on the device plus explicit user consent.',
     gate: 'Policy Guard',
+  },
+];
+
+export interface TrustLevelItem {
+  level: 'L3' | 'L2' | 'L1' | 'L0';
+  label: string;
+  meaning: string;
+  installPolicy: string;
+  tone: 'verified' | 'source' | 'warn' | 'refuse';
+}
+
+export const TRUST_LEVELS: TrustLevelItem[] = [
+  {
+    level: 'L3',
+    label: 'Verified',
+    meaning: 'Matches the signed registry, or a project signature checked against a pinned key.',
+    installPolicy: 'Guided',
+    tone: 'verified',
+  },
+  {
+    level: 'L2',
+    label: 'Source-matched',
+    meaning: 'Matches the SHA-256 hash an official source publishes over HTTPS.',
+    installPolicy: 'Guided, source shown',
+    tone: 'source',
+  },
+  {
+    level: 'L1',
+    label: 'Fits, unknown origin',
+    meaning: 'Device metadata matches, but nothing vouches for the file (GSI zips are hard-capped at L1).',
+    installPolicy: 'Expert lane only',
+    tone: 'warn',
+  },
+  {
+    level: 'L0',
+    label: 'Refused',
+    meaning: 'Wrong device, unreadable, incoherent companion set, ambiguous, or dangerous.',
+    installPolicy: 'Never, no override',
+    tone: 'refuse',
+  },
+];
+
+export interface ReleaseTrustRule {
+  id: string;
+  rule: string;
+}
+
+export const RELEASE_TRUST_RULES: ReleaseTrustRule[] = [
+  {id: 'R1', rule: 'Production builds verify only against compiled-in pinned keys (tables currently empty &[]).'},
+  {id: 'R2', rule: 'Default and nightly builds cannot write to a phone (real_flash_enabled: false).'},
+  {id: 'R3', rule: 'A signature means "from this publisher", never "safe".'},
+  {id: 'R4', rule: 'Experimental recipes never enable a guided install.'},
+  {id: 'R5', rule: 'A published tag is never moved or deleted; fix forward.'},
+  {id: 'R6', rule: 'Simulator results are never hardware evidence.'},
+];
+
+export interface SupportTier {
+  tier: string;
+  meaning: string;
+  install: string;
+  tone: 'tierA' | 'tierB' | 'tierC' | 'tierD';
+}
+
+export const SUPPORT_TIERS: SupportTier[] = [
+  {
+    tier: 'Tier A · Attested',
+    meaning: 'Signed recipe, official ROM at L2 or L3, hardware attestation (0 devices yet).',
+    install: 'Guided',
+    tone: 'tierA',
+  },
+  {
+    tier: 'Tier B · Experimental',
+    meaning: 'Draft recipe exists, not signed or attested (6 drafts across main/pvt).',
+    install: 'Verdict only; expert lane in test build',
+    tone: 'tierB',
+  },
+  {
+    tier: 'Tier C · Known blocked',
+    meaning: 'Maker or carrier blocks unlocking (5 brand unlock-policy records).',
+    install: 'None; reason and source shown',
+    tone: 'tierC',
+  },
+  {
+    tier: 'Tier D · Unknown',
+    meaning: 'Cannot be identified with certainty.',
+    install: 'Refuse',
+    tone: 'tierD',
+  },
+];
+
+export interface HorizonItem {
+  horizon: string;
+  versions: string;
+  promise: string;
+  writes: string;
+}
+
+export const THREE_HORIZONS: HorizonItem[] = [
+  {
+    horizon: '1. Know (First Public Product)',
+    versions: 'v0.1 – v0.4',
+    promise: 'Scan, verdict, inspect your own files, find official ROMs, rehearse a plan.',
+    writes: 'No writes',
+  },
+  {
+    horizon: '2. Install safely',
+    versions: 'v0.5 – v0.9',
+    promise: 'Restore to stock first, then guided installs on attested devices.',
+    writes: 'Test builds, then attested',
+  },
+  {
+    horizon: '3. Ecosystem',
+    versions: 'v1.0+',
+    promise: 'Signed recipes, opt-in publishers, and community attestations.',
+    writes: 'Attested devices only',
   },
 ];
 
@@ -596,47 +711,63 @@ export interface EcosystemProject {
 
 export const ROM_ECOSYSTEM_PROJECTS: EcosystemProject[] = [
   {
-    name: 'LineageOS (ADR D-004)',
-    classification: 'First Target Seed',
-    focus: 'Public device metadata · LineageOS 24 & WebUSB context',
+    name: 'LineageOS',
+    classification: 'Primary Official Feed',
+    focus: 'Live API v2 · 1-click primary & companion boot/recovery .img handoffs',
     description:
-      'Chosen as RomPilot’s initial target distribution due to structured per-device metadata, reproducible governance, and clear firmware prerequisite docs.',
+      'Structured per-device metadata and official HTTPS connector via crates/sources—including companion recovery/boot image prefill for Drop & Check.',
   },
   {
     name: 'crDroid',
-    classification: 'Planned Registry Target (v0.7+)',
-    focus: 'LineageOS base · Configurable performance & UI',
+    classification: 'Official Feed · Draft Recipe',
+    focus: 'LineageOS base · panther (crDroid 13.1) unsigned draft',
     description:
-      'Representable across Pixel, Motorola, and global OnePlus recipe families once per-family hardware attestations complete.',
+      'Integrated in crates/sources over allowlisted HTTPS. Draft recipes remain experimental: true with zero production-trusted entries until signed & attested.',
   },
   {
-    name: 'Evolution X',
-    classification: 'Planned Registry Target (v0.7+)',
-    focus: 'Pixel-inspired UX · Maintainer builds',
+    name: '/e/OS',
+    classification: 'Official Feed · Draft Recipe',
+    focus: 'De-Googled privacy Android · shiba (/e/OS 4.5.2) unsigned draft',
     description:
-      'Supported through signed recipe schemas enforcing stock restore URLs, minimum firmware baselines, and SHA-256 verification.',
+      'Supported as an official HTTPS source feed with SHA-256 verification and strict codename checks. Hardware attestation remains pending.',
   },
   {
-    name: 'PixelOS',
-    classification: 'Planned Registry Target (v0.7+)',
-    focus: 'Minimalist AOSP · Focused stability',
+    name: 'Pixel · GrapheneOS · CalyxOS',
+    classification: 'Official Installer Links',
+    focus: 'Direct vendor & upstream web installer handoffs',
     description:
-      'Clean AOSP distribution aligned with RomPilot’s preference for verifiable releases, current SPL baselines, and zero mirror scraping.',
+      'For Pixel devices, RomPilot surfaces official upstream installer links directly instead of mirroring or repacking vendor images.',
+  },
+  {
+    name: 'Telegram Path A & Path B',
+    classification: 'No Channel Scraping',
+    focus: 'User drop (Path A) · Signed rompilot.json (Path B)',
+    description:
+      'Bots cannot read unadministered channels and scraping breaches Telegram terms. Users drop files into Step 3, or opted-in publishers sign manifests rendered "Signed by <publisher> — NOT vouched safe".',
   },
   {
     name: 'OpenAndroidInstaller & Gravitas',
     classification: 'Prior Art & Discipline',
-    focus: 'GPL-3.0 Ecosystem (D-005) · Verified-fact workflow',
+    focus: 'GNU GPL-3.0 Ecosystem · Verified-fact engineering',
     description:
-      'RomPilot adopts GNU GPL-3.0 so guided-installer knowledge stays shareable, pairing OpenAndroidInstaller’s lessons with an evidence-backed verdict engine.',
+      'RomPilot builds openly under GNU GPL-3.0 (Scout devices.tsv separately under CC BY-SA 3.0), pairing guided-installer lessons with an evidence-backed verdict engine.',
   },
 ];
+
+export type RoadmapStatus =
+  | 'Passed'
+  | 'Built · Gates Parked'
+  | 'Built (test-flash) · Parked'
+  | 'Simulator Only'
+  | 'Partly Built'
+  | 'Not Releasable Yet'
+  | 'Planned';
 
 export interface RoadmapMilestone {
   version: string;
   codename: string;
   phase: string;
-  status: 'Done' | 'Software + Simulator Ready' | 'Planned';
+  status: RoadmapStatus;
   summary: string;
   deliverables: string[];
   exitGate: string;
@@ -646,145 +777,158 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
   {
     version: 'v0.0',
     codename: 'Bedrock',
-    phase: 'Foundation',
-    status: 'Done',
-    summary: 'Cargo workspace, Tauri 2 + React shell, CI, ADRs (D-001–D-005), GPL-3.0, and simulator skeleton.',
+    phase: 'Foundation · No Release',
+    status: 'Passed',
+    summary: 'Cargo workspace, Tauri 2 + React shell, CI, ADRs, GNU GPL-3.0, and simulator skeleton.',
     deliverables: [
-      'Merged PR #1 to main with CodeQL & cross-OS Build & Nightly workflows',
-      'Core workspace crates + Tauri 2 desktop shell in apps/desktop/',
-      'Architecture Decision Records (D-001 to D-005) & GNU GPL-3.0 LICENSE',
+      'Merged PR #1..#66 to main with CodeQL & cross-OS Build & Nightly workflows',
+      '11-crate Rust workspace + standalone fuzz/ + Tauri 2 shell in apps/desktop/',
+      'Protect main ruleset JSON ready for owner import (PR gate + CodeQL + 1 review)',
     ],
-    exitGate: 'CI green on PR; 3-OS build artifacts; simulator answers a fake scan (Done)',
+    exitGate: 'CI green on PR; 3-OS build artifacts; simulator answers a fake scan (Passed)',
   },
   {
     version: 'v0.1',
     codename: 'Scout',
-    phase: 'Discovery',
-    status: 'Software + Simulator Ready',
-    summary: 'Wireless WIFI:T:ADB QR/code pairing, mDNS discovery, strict read-only scan, and redacted export.',
+    phase: 'Horizon 1 · Preview',
+    status: 'Built · Gates Parked',
+    summary: 'USB & Wi-Fi ADB discovery, redacted reports, licensed platform-tools, and CanIFlash Android Scout.',
     deliverables: [
-      'ProcessTransport::scout_readonly() + static test enforcing zero write commands',
-      'Serial, IMEI, account, and MAC redaction in JSON/Markdown ScoutReport exports',
-      'Wireless pairing simulator & Scout desktop UI (0/10 real phones hardware gate pending)',
+      'First-run Google platform-tools (r37.0.3) HTTPS provisioning with SHA-256 verification',
+      'USB-first + Wi-Fi QR/code scanning with 2s polling, USB-preferred dedup, and raw getprop redaction',
+      'CanIFlash offline Java app (808 devices, CC BY-SA 3.0); 2/10 real Linux scans done (RMX5030, SM-T225)',
     ],
-    exitGate: '10 real phones scanned; zero write commands (test enforced); serials redacted',
+    exitGate: '10 real devices across ≥4 brands incl. <Android 11 (V2/V5), Wi-Fi pairing (V18), dual dedup (V3), Linux & clean Windows (V1/V4)',
   },
   {
     version: 'v0.2',
     codename: 'Oracle',
-    phase: 'Intelligence',
-    status: 'Software + Simulator Ready',
-    summary: 'Pure-Rust Ed25519 + SHA-512 signed registry verification, 5-state verdict engine, and "Why" screen.',
+    phase: 'Horizon 1 · Preview',
+    status: 'Built · Gates Parked',
+    summary: 'Pinned-key Ed25519 registry verification, 5-state verdict engine, brand unlock policies, and draft recipes.',
     deliverables: [
-      'Offline Ed25519 verification before parsing recipe payloads (crates/registry)',
-      'Golden verdict tests covering Supported, UnlockBlocked, S2 SKU & fastboot refusals',
-      'Desktop "Why" verdict screen ready (production signed recipes pending)',
+      'Strict ed25519-dalek verification before parsing payloads; production pinned key tables currently empty (&[])',
+      '5 brand unlock-policy records (registry/brands/) and 6 unsigned experimental: true recipe drafts (0 signed)',
+      'Redacted per-codename Public Device Readiness Pages & offline non-uploading LocalCheckMetrics',
     ],
-    exitGate: 'Golden tests for every verdict kind; wrong-codename and SKU fixtures refused',
+    exitGate: 'Golden tests for every verdict; owner offline key ceremony (O1), first signed bundle, ruleset enforcement (V17)',
   },
   {
     version: 'v0.3',
     codename: 'Vault',
-    phase: 'Integrity',
-    status: 'Software + Simulator Ready',
-    summary: 'Resumable HTTPS .part downloads, FIPS SHA-256 checks, archive validation, and media/file backup.',
+    phase: 'Horizon 1 · Preview',
+    status: 'Built · Gates Parked',
+    summary: 'Verified downloads, media/file backup, Drop & Check (L0–L3), and Official ROM Sources.',
     deliverables: [
-      'Pure-Rust FIPS 180-4 SHA-256 streaming verifier & traversal/symlink archive rejection',
-      'S4 stock-restore verification gate + BackupManifest restore check',
-      'Vault UI explicitly stating app data is NOT fully backed up (live HTTPS/hardware pending)',
+      'crates/inspect Drop & Check: OTA, fastboot, updater-script, bare .img & companion add-on coherency (ADR 0011)',
+      'crates/sources: LineageOS, crDroid, /e/OS, Pixel links, Telegram Path A/B signed rompilot.json (no scraping)',
+      'Resumable HTTPS .part downloads + FIPS SHA-256 + BackupManifest (explicitly notes app data is NOT fully backed up)',
     ],
-    exitGate: 'Corrupted/truncated files rejected; backup restore verified; honest app-data limit shown',
+    exitGate: 'Real ROM zips incl. wrong-device & edited ones (V6); live source parity (V7); live HTTPS download & backup restore (V8)',
   },
   {
     version: 'v0.4',
     codename: 'Rehearsal',
-    phase: 'Simulation',
-    status: 'Software + Simulator Ready',
-    summary: 'Safety-gated FlashPlan compiler, persistent atomic ExecutionJournal, and 20-case fault injection.',
+    phase: 'Horizon 1 · Dry Run Only',
+    status: 'Passed',
+    summary: 'Safety-gated FlashPlan compiler, atomic ExecutionJournal, dry-run wrapper, and fault injection.',
     deliverables: [
       'build_verified_plan enforcing S3/S4/S5/S11/S12 guards before any step runs',
       'Atomic disk ExecutionJournal with resume_plan and stock-recovery fallback',
-      'Exhaustive 20/20 step × fault simulator matrix + desktop Rehearsal UI',
+      'Simulator gate passed: interrupting every step cleanly resumes or lands in recovery (20/20)',
     ],
-    exitGate: 'Interrupting EVERY step in the simulator cleanly resumes or lands in recovery (20/20)',
+    exitGate: 'Passed (simulator gate). Remaining: non-expert readable dry-run output. Simulator output is never hardware evidence (R6).',
   },
   {
     version: 'v0.5',
     codename: 'Lifeline',
-    phase: 'Recovery First',
-    status: 'Software + Simulator Ready',
-    summary: 'Wired USB transport, fastboot probe, resumable stock restore, 5/5 sim suite, and recovery guide.',
+    phase: 'Horizon 2 · Test Build',
+    status: 'Built (test-flash) · Parked',
+    summary: 'Wired USB transport, fastboot probe, and resumable stock restore before any custom ROM install.',
     deliverables: [
       'Typed USB ADB/fastboot CommandSpecs + S8 critical partition blocks (crates/transport)',
-      'execute_lifeline_restore journaled restore engine + 5/5 consecutive sim + USB-drop resume',
-      'docs/guides/v0.5-lifeline-recovery.md + Lifeline UI (0/5 physical restores pending hardware)',
+      '8-item preflight, OS wake/disk guards, Step5ProgressLedger (5/5 stock streak), and recovery guide (EN/HI/ES)',
+      'Compiled OUT of default & Nightly builds (real_flash_enabled: false); 0/5 physical stock restores tested',
     ],
-    exitGate: '5 consecutive physical restores succeed on reference Pixel; recovery guide second-person tested',
+    exitGate: '5 consecutive physical restores on reference Pixel (V9) + second-person recovery test from guide alone (V12)',
   },
   {
     version: 'v0.6',
     codename: 'First Flight',
-    phase: 'Guided Flashing',
-    status: 'Software + Simulator Ready',
-    summary: 'Guided unlock, sideload install, automatic Lifeline stock rollback, 20/20 sim suite, and guide.',
+    phase: 'Horizon 2 · Test Build',
+    status: 'Built (test-flash) · Parked',
+    summary: 'Guided unlock, sideload install, automatic Lifeline stock rollback, and warned L1 expert lane.',
     deliverables: [
-      'execute_first_flight_install enforcing S1–S12, S10 OEM guidance, and automatic Lifeline rollback',
-      '20 consecutive clean simulator installs with 0 unrecovered failures (crates/sim)',
-      'docs/guides/v0.6-first-flight.md + First Flight UI (0/20 physical installs pending hardware)',
+      'execute_first_flight_install & execute_expert_lane_install (L1, plain full-access warning, S8 exclusion)',
+      '20/20 simulated installs pass with 0 unrecovered failures (crates/sim only)',
+      'Default/Nightly builds keep writes disabled; 0/20 real phones flashed yet',
     ],
-    exitGate: '20 consecutive clean physical installs on reference device, 0 unrecovered failures',
+    exitGate: '20 consecutive clean physical installs, 0 unrecovered failures (V10), cable-drop trials at interrupt-safe steps (V11)',
   },
   {
     version: 'v0.7',
     codename: 'Fleet',
-    phase: 'Multi-Family Expansion',
-    status: 'Software + Simulator Ready',
-    summary: 'Pixel, Motorola, and OnePlusGlobal capabilities, variant/carrier exclusions, and 3-family sim gates.',
+    phase: 'Horizon 2 · Beta (Invite)',
+    status: 'Simulator Only',
+    summary: 'Multi-family capability layer across 4 device families with carrier/CID/region refusals.',
     deliverables: [
-      'DeviceFamily, BootloaderUnlockMethod (incl. Motorola oem get_unlock_data/unlock), VariantConstraints, HardwareAttestation',
-      'Carrier/CID/region refusal checks in crates/verdict + 4 new golden tests + multi-family executor',
-      '3-family simulator gates (crates/sim/src/fleet.rs) + docs/guides/v0.7-fleet.md (0 physical units attested)',
+      'Pixel, Motorola (unlock code), OnePlusGlobal, and Xiaomi draft family metadata & VariantConstraints',
+      'Carrier/CID/region refusal checks in crates/verdict + multi-family simulator suite',
+      '0 physical units attested per family yet (simulator only per R6)',
     ],
-    exitGate: 'Physical hardware_attested = true (tested_units >= 1) per Pixel, Motorola, and global OnePlus family',
+    exitGate: 'Physical hardware_attested = true (tested_units ≥ 1) per extra family with same V9–V11 gates (V13)',
   },
   {
     version: 'v0.8',
     codename: 'Armor',
-    phase: 'Hardening',
-    status: 'Software + Simulator Ready',
-    summary: 'STRIDE threat model, hardened signing/notarisation CI, 0 internal P0/P1, and OFF-by-default diagnostics.',
+    phase: 'Horizon 2 · Release Candidates',
+    status: 'Partly Built',
+    summary: 'T1–T10 threat model, 7 libfuzzer-sys targets, cargo deny, SBOM, SHA-pinned CI, and hardened capabilities.',
     deliverables: [
-      'docs/security/threat-model.md, ADR 0006, and signing/notarisation/SLSA provenance workflows',
-      'Workspace hardening (VerifiedFlashStage 0700 TOCTOU staging, Ed25519 small-order checks, 0 open internal P0/P1)',
-      'OFF-by-default redacted diagnostics (crates/probe::diagnostics) + 5/5 Armor sim (external audit & secrets pending)',
+      'Standalone fuzz/ workspace (7 libfuzzer-sys targets + corpora), deny.toml, SBOMs, and SHA-pinned workflows',
+      'Tightened Tauri capabilities/CSP, VerifiedFlashStage 0700 staging, and isolated offline crates/signer CLI',
+      'External human review of executor & registry trust still pending; installer signing secrets awaiting owner',
     ],
-    exitGate: 'Independent external third-party human review of executor & registry trust; live signing secrets provisioned',
+    exitGate: 'Independent external human review (V16); no open P0 or P1; live signing & notarisation secrets provisioned',
   },
   {
     version: 'v0.9',
     codename: 'Public Beta',
-    phase: 'Accessibility',
-    status: 'Software + Simulator Ready',
-    summary: 'Bilingual English + Devanagari हिन्दी UI, incident playbook, fail-closed beta ledger, and 100/100 sim suite.',
+    phase: 'Horizon 2 · Public Beta',
+    status: 'Simulator Only',
+    summary: 'Trilingual EN/हिन्दी/ES UI (279 keys), first-run wizard, user & recovery guides, and opt-in ledger.',
     deliverables: [
-      'English + Devanagari हिन्दी desktop UI (i18n.ts) covering S12 consent and S7/P0 emergency guidance',
-      'Incident Response Playbook (v0.9-incident-playbook.md), Public Beta Guide, and ADR 0007',
-      'Fail-closed BetaInstallLedger & 100/100 simulated multi-family runs (0/100 physical opt-in installs yet)',
+      'Trilingual desktop UI (EN / हिन्दी / Español, 279 i18n keys) & user-guide-en/hi/es.md',
+      'Incident Response Playbook, 15 ready-to-file good-first-issues, and CanIFlash APK release attachment',
+      'Fail-closed BetaInstallLedger validated in simulator only (0/100 real opt-in beta installs)',
     ],
-    exitGate: '100 opt-in installs on physical hardware; published field install success rate',
+    exitGate: '100 opt-in installs on physical hardware + published field success rate (V15) + landing page audit (O10)',
   },
   {
     version: 'v1.0',
     codename: 'General Availability',
-    phase: 'GA Readiness',
-    status: 'Software + Simulator Ready',
-    summary: 'Frozen 1.0.0 registry schema, domain-separated Ed25519 anti-rollback updater, and zero-brick readiness gate.',
+    phase: 'Horizon 3 · Stable',
+    status: 'Not Releasable Yet',
+    summary: 'Frozen 1.0.0 registry format, custom active-flash-locked updater (ADR 0013), and packaging generators.',
     deliverables: [
-      'Frozen 1.0.0 recipe.schema.json (v0.x compat; fails closed on 2.0.0+/0.x) & ADR 0008',
-      'Domain-separated Ed25519 + SHA-256 updater (crates/vault/src/updater.rs) blocking downgrades & unconfirmed installs',
-      'evaluate_ga_readiness zero-brick gate & 4/4 sim suite (production_ga_ready: false until hardware beta & audit)',
+      'Frozen 1.0.0 recipe.schema.json & custom Ed25519 anti-rollback updater (active-flash-locked, ADR 0013)',
+      'Package manifest generators for winget, Homebrew, Flatpak, and AUR',
+      'Support matrix remains empty until Tier A attestation; production builds fail closed while pinned keys are &[]',
     ],
-    exitGate: '100 physical beta units with 0 unrecovered bricks, external human audit complete, and signed v1.0.0 release run',
+    exitGate: 'Zero unrecovered bricks in final beta window, external audit complete, owner key ceremony (O1/O9), signed v1.0.0 tag',
+  },
+  {
+    version: 'v1.x',
+    codename: 'Expansion',
+    phase: 'Horizon 3 · Ecosystem',
+    status: 'Planned',
+    summary: 'More ROM projects, opt-in publisher programme, metadata-only Telegram bot, and community attestations.',
+    deliverables: [
+      'Phase H software tracks built on pvt: panther (crDroid 13.1), shiba (/e/OS 4.5.2), ES locale',
+      'Community attestation records (ADR 0015), publisher identity bindings, and GSI detection hard-capped at L1 Expert-only',
+      'Metadata-only Telegram channel-bot script (10 unit tests) for opted-in publisher channels (zero scraping)',
+    ],
+    exitGate: 'Opted-in maintainer key onboarding, verified community attestations, and expanded Tier A support matrix',
   },
 ];
 
@@ -799,51 +943,51 @@ export interface ContributionArea {
 export const CONTRIBUTION_AREAS: ContributionArea[] = [
   {
     title: 'Rust core engineering',
-    scope: 'crates/{transport,probe,registry,verdict,planner,executor,vault}',
-    goodFirstStep: 'Pick a crate task in the active milestone',
+    scope: 'crates/{transport,probe,registry,vault,inspect,sources,signer,verdict,planner,executor}',
+    goodFirstStep: 'Pick from 15 good-first-issues',
     sparePhone: 'No',
     description:
-      'Build deterministic parsers, Ed25519/SHA-256 verifiers, and resumable state machines. Automated tests run offline without hardware.',
+      'Build deterministic parsers, Drop & Check inspectors, official HTTPS source connectors, Ed25519/SHA-256 verifiers, and resumable state machines offline.',
   },
   {
-    title: 'Desktop UI',
-    scope: 'apps/desktop (Tauri 2 + React/TS)',
-    goodFirstStep: 'Accessibility, clear wording, error states',
+    title: 'Desktop UI & Android Scout',
+    scope: 'apps/desktop (Tauri 2) · apps/android-scout (Java)',
+    goodFirstStep: 'Accessibility, EN/HI/ES wording, CanIFlash data',
     sparePhone: 'No',
     description:
-      'Refine interactive workflows, plain-language erasure warnings, accessibility states, and diagnostic screens.',
+      'Refine interactive workflows, plain-language erasure warnings, trilingual i18n (279 keys), and the zero-permission offline CanIFlash scanner.',
   },
   {
-    title: 'Simulator',
-    scope: 'crates/sim · Fault Injection',
-    goodFirstStep: 'Add a failure case such as a pulled cable',
+    title: 'Simulator & fuzzing',
+    scope: 'crates/sim · fuzz/ (7 libfuzzer-sys targets)',
+    goodFirstStep: 'Add a failure case or parser corpus entry',
     sparePhone: 'No',
     description:
-      'Expand the fault-injection test matrix across steps, transport timeouts, truncated archives, and multi-family states.',
+      'Expand fault-injection matrices and fuzz corpora across ADB/fastboot responses, OTA/fastboot zips, manifests, and multi-family states.',
   },
   {
-    title: 'Device recipe',
-    scope: 'registry/ · Device Support Request',
+    title: 'Device recipe & packaging',
+    scope: 'registry/ · winget / Homebrew / Flatpak / AUR',
     goodFirstStep: 'Open a Device support request',
     sparePhone: 'Yes (Spare phone)',
     description:
-      'Recipes are declarative YAML/JSON (never shell commands) requiring exact codenames, carrier/region bounds, ROM + stock SHA-256 hashes, and physical test results.',
+      'Submit declarative YAML/JSON recipes (never shell commands) with verified hashes and test results, or help maintain cross-OS package manifests.',
   },
   {
-    title: 'Testing',
-    scope: 'Physical Device Validation (from v0.1)',
-    goodFirstStep: 'Run a scan and report wrong results',
+    title: 'Real-device read-only scans',
+    scope: 'v0.1 Gate · 2/10 Linux scans completed',
+    goodFirstStep: 'Run a scan & submit a redacted report',
     sparePhone: 'Any phone for scanning',
     description:
-      'Run read-only Scout scans and report inaccurate codename, SKU, or bootloader detections—stripping serials and IMEI first.',
+      'Help close the 8 remaining read-only scan slots across 4+ brands (especially < Android 11 USB and dual USB+Wi-Fi dedup). Serials and IMEIs are scrubbed.',
   },
   {
-    title: 'Documentation & Hindi translation',
-    scope: 'README · CONTRIBUTING · Bilingual v0.9',
-    goodFirstStep: 'Fix anything that confused you',
+    title: 'Docs & EN / हिन्दी / ES translation',
+    scope: 'README · user-guide-{en,hi,es}.md · 539 links',
+    goodFirstStep: 'Review guides or fix confusing wording',
     sparePhone: 'No',
     description:
-      'Clarify setup instructions, safety explanations, recovery steps, and help translate RomPilot into Hindi.',
+      'Review English, Hindi, and Spanish setup instructions, safety warnings, recovery steps, and contributor onboarding docs.',
   },
 ];
 
@@ -866,6 +1010,14 @@ export const CONTRIBUTING_TESTING_MATRIX: TestingRequirement[] = [
     requirement: 'Parsing tests for good, malformed, and timed-out ADB/fastboot responses.',
   },
   {
+    crateOrArea: 'crates/inspect & fuzz/',
+    requirement: 'Pure read-only archive tests (traversal, bombs, symlinks, L0–L3) + libfuzzer-sys corpora.',
+  },
+  {
+    crateOrArea: 'crates/sources & crates/registry',
+    requirement: 'Allowlisted HTTPS, Path B manifest verification, bad signatures, mismatched hashes, and unknown fields.',
+  },
+  {
     crateOrArea: 'crates/verdict',
     requirement: 'A golden file per new case, including a refusal (UPDATE_GOLDEN=1 cargo test -p verdict --test golden).',
   },
@@ -874,12 +1026,8 @@ export const CONTRIBUTING_TESTING_MATRIX: TestingRequirement[] = [
     requirement: 'Fault injection at every new step showing deterministic resume or stock recovery.',
   },
   {
-    crateOrArea: 'crates/registry',
-    requirement: 'Rejection of bad signatures, mismatched SHA-256/512 hashes, and unknown fields.',
-  },
-  {
-    crateOrArea: 'apps/desktop',
-    requirement: 'Component tests, ESLint/typecheck/build pass, plus a screenshot in the pull request.',
+    crateOrArea: 'apps/desktop & apps/android-scout',
+    requirement: 'Vitest/ESLint/typecheck/build pass, EN/HI/ES key parity, plus offline Java Scout tests.',
   },
 ];
 
@@ -959,34 +1107,34 @@ export interface FAQItem {
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
-    question: 'What is RomPilot, and is it production GA yet?',
+    question: 'What is RomPilot, and is there a production release yet?',
     answer:
-      'RomPilot is an open-source (GNU GPL-3.0) desktop application built with Tauri 2 and Rust for Windows, Linux, and macOS. All software milestones v0.0–v1.0 GA—including Scout, Oracle, Vault, Rehearsal, Lifeline, First Flight, v0.7 Fleet, v0.8 Armor, bilingual English/हिन्दी v0.9 Public Beta UI, frozen 1.0.0 registry schema, and the Ed25519 anti-rollback auto-updater—are complete in the workspace and offline simulators. Production GA sign-off remains honestly blocked (production_ga_ready: false) until physical hardware testing (0/100 real units tested), independent external human audit, and release signing secrets are completed.',
+      'RomPilot is an early v0.0.1 pre-alpha, open-source (GNU GPL-3.0) desktop app built with Tauri 2 and Rust for Windows, Linux, and macOS. There is no production release yet, and the first public product will be a read-only Preview (v0.1.0). Default and Nightly builds compile out all device write commands (real_flash_enabled: false). Only 2/10 real devices have been scanned read-only on Linux (realme RMX5030 & Samsung SM-T225/gta7lite), and 0 real phones have been flashed.',
   },
   {
-    question: 'Why do I need a USB cable if the scan is wireless?',
+    question: 'Why do I need a USB cable if scanning works over Wi-Fi?',
     answer:
-      'Wireless ADB runs inside Android itself. Bootloader unlocking and custom ROM flashing take place in bootloader, fastbootd, or recovery after Android exits, where consumer phones offer no dependable Wi-Fi path. RomPilot uses Wi-Fi strictly for read-only discovery (D-001) and requires wired USB for flashing.',
+      'Wireless ADB runs inside Android itself (and requires Android 11+). Bootloader unlocking and custom ROM flashing take place in bootloader, fastbootd, or recovery after Android exits, where consumer phones offer no dependable Wi-Fi path. RomPilot treats USB as a first-class scan path for any phone (< Android 11 included) alongside Wi-Fi (ADR 0010), and strictly requires wired USB for flashing.',
+  },
+  {
+    question: 'What are Drop & Check trust levels (L0–L3) and CanIFlash?',
+    answer:
+      'Drop & Check (crates/inspect, ADR 0011) inspects local ROM zips, bare images, and companion add-ons without executing bundled scripts: L3 Verified (signed registry/pinned key) and L2 Source-matched (official HTTPS SHA-256) allow guided installs; L1 Fits, unknown origin (including all GSI zips) is expert lane only; and L0 Refused is never allowed. CanIFlash (apps/android-scout) is an offline, zero-permission Java scanner (808 devices under CC BY-SA 3.0) that emits rompilot.scout.v1 reports.',
   },
   {
     question: 'Will installing a custom ROM erase my phone?',
     answer:
-      'Yes. Official bootloader unlocking triggers a mandatory factory wipe of user data on modern Android phones, and requires manual OEM toggling, physical button confirmation, and plain-language S12 consent. RomPilot’s planned Vault backup covers user media and files—it explicitly does NOT back up all app data.',
+      'Yes. Official bootloader unlocking triggers a mandatory factory wipe of user data on modern Android phones, and requires manual OEM toggling, physical button confirmation, and plain-language S12 consent. Vault backup covers user media and files—it explicitly does NOT back up all app data.',
   },
   {
     question: 'Can RomPilot brick my phone?',
     answer:
-      'Any flashing tool carries real risk, and RomPilot will never guarantee zero risk. It mitigates risk with S1–S12 invariants: refusing uncertain matches, verifying Ed25519 registry signatures and SHA-256 digests, verifying stock restore first (v0.5 Lifeline before v0.6 First Flight), and journaling every step for resume or automatic stock rollback.',
+      'Any flashing tool carries real risk, and RomPilot will never guarantee zero risk. It reduces risk with S1–S12 invariants and R1–R6 trust rules: refusing uncertain matches, verifying pinned keys (currently empty &[] so production builds fail closed), requiring a verified stock restore first (v0.5 Lifeline before v0.6 First Flight), and keeping writes disabled in default/Nightly builds.',
   },
   {
-    question: 'Does RomPilot work with Samsung, Huawei, or every Android phone?',
+    question: 'Does RomPilot scrape Telegram or support Samsung / Huawei?',
     answer:
-      'No. Unlockability depends on the manufacturer, carrier, and region. For example, Samsung One UI 8+ reportedly removed OEM unlocking, Huawei/Honor/vivo/ASUS offer no public unlock path, Xiaomi HyperOS requires approval, and carrier-locked units are restricted. When unlocking is disallowed or unverified, RomPilot stops honestly with UnlockBlocked, NoVerifiedRom, or UnknownDevice.',
-  },
-  {
-    question: 'What stops working after unlocking the bootloader?',
-    answer:
-      'Some banking, payment, DRM video streaming, and enterprise apps may refuse to run on an unlocked bootloader or custom ROM. Always check the apps you rely on before modifying your device, and use a spare phone rather than your daily driver during early testing.',
+      'No to both. Telegram bots cannot read unadministered channels and scraping breaches Telegram terms—RomPilot uses Path A (user drops a file into Step 3) and opt-in Path B signed rompilot.json manifests rendered "Signed by <publisher> — NOT vouched safe". On hardware, unlockability depends on brand/carrier/region (e.g., Samsung One UI 8+ reportedly removed OEM unlocking; Huawei/Honor/vivo/ASUS offer no public unlock path), and RomPilot stops honestly with UnlockBlocked, NoVerifiedRom, or UnknownDevice.',
   },
   {
     question: 'Can RomPilot bypass FRP, carrier locks, or screen locks?',
@@ -996,6 +1144,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What is the current repository architecture?',
     answer:
-      'The workspace spans apps/desktop/ (Tauri 2 + bilingual English/हिन्दी React UI), frozen 1.0.0 registry/recipe.schema.json, docs/security/ (STRIDE threat model & signing), and eight Rust crates: transport (sole process spawn boundary), probe (Scout, diagnostics & beta/GA ledger), registry (Ed25519 + SHA-512), verdict, vault (SHA-256, backup & domain-separated Ed25519 updater), planner, executor (atomic ExecutionJournal + Lifeline/First Flight engines), and sim.',
+      'The workspace spans apps/desktop/ (Tauri 2 + trilingual EN/हिन्दी/ES React UI, 279 i18n keys), apps/android-scout/ (CanIFlash, offline Java, 808 devices under CC BY-SA 3.0), standalone fuzz/ (7 libfuzzer-sys targets), registry/ (6 unsigned experimental drafts + 5 brand unlock-policy records; 0 signed), and 11 Rust crates: transport, probe, registry, vault, inspect, sources, signer (isolated offline CLI, never linked into desktop), verdict, planner, executor, and sim (dev-sim only, excluded from release builds).',
   },
 ];
