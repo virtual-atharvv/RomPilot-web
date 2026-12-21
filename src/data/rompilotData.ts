@@ -1,4 +1,6 @@
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
+export const GITHUB_RELEASES_URL =
+  'https://github.com/virtual-atharvv/RomPilot/releases';
 export const GITHUB_RELEASE_URL =
   'https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly';
 export const TELEGRAM_URL = 'https://t.me/virtual_athrvv';
@@ -37,8 +39,8 @@ export const TRUST_ECOSYSTEM: TrustItem[] = [
   {name: 'Windows · Linux · macOS', category: 'Desktop Targets'},
   {name: 'Rust (11 Crates + fuzz/)', category: 'Core Engine'},
   {name: 'Tauri 2 + React/TS', category: 'EN / हिन्दी / ES UI'},
-  {name: 'CanIFlash', category: 'Android Scout · 808 Devices'},
-  {name: 'USB + Wi-Fi ADB', category: 'Read-Only · Writes Off'},
+  {name: 'CanIFlash', category: 'Android Scout · 809 Devices'},
+  {name: 'USB + Wi-Fi ADB', category: 'Read-Only · Writes Disabled (Nightly Safe)'},
   {name: 'Drop & Check', category: 'L0–L3 Trust · ADR 0011'},
   {name: 'Ed25519 + SHA-256', category: 'Keys Pending · Fail-Closed'},
   {name: 'GNU GPL-3.0', category: '+ CC BY-SA 3.0 Scout Data'},
@@ -459,8 +461,17 @@ export interface BrandUnlockabilityRow {
   watchOutFor: string;
 }
 
+export const BRAND_UNLOCKABILITY_SOURCE =
+  'https://droid-developers.com/bootloader-unlock-brands-2026/';
+export const BRAND_UNLOCKABILITY_AS_OF = 'November 2026';
+
 export const BRAND_UNLOCKABILITY_SURVEY: BrandUnlockabilityRow[] = [
-  {brand: 'Google Pixel', officialUnlock: 'Yes', tone: 'yes', watchOutFor: 'Carrier-locked units'},
+  {
+    brand: 'Google Pixel',
+    officialUnlock: 'Yes',
+    tone: 'yes',
+    watchOutFor: 'Carrier-locked units (e.g., Verizon) excluded',
+  },
   {
     brand: 'OnePlus (global)',
     officialUnlock: 'Yes',
@@ -483,7 +494,7 @@ export const BRAND_UNLOCKABILITY_SURVEY: BrandUnlockabilityRow[] = [
     brand: 'Xiaomi, Redmi, POCO',
     officialUnlock: 'Restricted',
     tone: 'partial',
-    watchOutFor: 'Official account approval required (HyperOS)',
+    watchOutFor: 'Official account approval required (HyperOS); approval wait and quotas',
   },
   {
     brand: 'OPPO, realme',
@@ -656,7 +667,7 @@ export const SUPPORT_TIERS: SupportTier[] = [
   },
   {
     tier: 'Tier B · Experimental',
-    meaning: 'Draft recipe exists, not signed or attested (6 drafts across main/pvt).',
+    meaning: 'Draft recipe exists, not signed or attested (8 unsigned drafts; 0 signed).',
     install: 'Verdict only; expert lane in test build',
     tone: 'tierB',
   },
@@ -796,7 +807,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     deliverables: [
       'First-run Google platform-tools (r37.0.3) HTTPS provisioning with SHA-256 verification',
       'USB-first + Wi-Fi QR/code scanning with 2s polling, USB-preferred dedup, and raw getprop redaction',
-      'CanIFlash offline Java app (808 devices, CC BY-SA 3.0); 2/10 real Linux scans done (RMX5030, SM-T225)',
+      'CanIFlash offline Java app (809 devices, CC BY-SA 3.0); 2/10 real Linux scans done (RMX5030, SM-T225)',
     ],
     exitGate: '10 real devices across ≥4 brands incl. <Android 11 (V2/V5), Wi-Fi pairing (V18), dual dedup (V3), Linux & clean Windows (V1/V4)',
   },
@@ -808,7 +819,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     summary: 'Pinned-key Ed25519 registry verification, 5-state verdict engine, brand unlock policies, and draft recipes.',
     deliverables: [
       'Strict ed25519-dalek verification before parsing payloads; production pinned key tables currently empty (&[])',
-      '5 brand unlock-policy records (registry/brands/) and 6 unsigned experimental: true recipe drafts (0 signed)',
+      '5 brand unlock-policy records (registry/brands/) and 8 unsigned experimental: true recipe drafts (0 signed)',
       'Redacted per-codename Public Device Readiness Pages & offline non-uploading LocalCheckMetrics',
     ],
     exitGate: 'Golden tests for every verdict; owner offline key ceremony (O1), first signed bundle, ruleset enforcement (V17)',
@@ -924,7 +935,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     status: 'Planned',
     summary: 'More ROM projects, opt-in publisher programme, metadata-only Telegram bot, and community attestations.',
     deliverables: [
-      'Phase H software tracks built on pvt: panther (crDroid 13.1), shiba (/e/OS 4.5.2), ES locale',
+      'Phase H software tracks built on pvt: 8 unsigned experimental drafts (LineageOS, crDroid, /e/OS), ES locale',
       'Community attestation records (ADR 0015), publisher identity bindings, and GSI detection hard-capped at L1 Expert-only',
       'Metadata-only Telegram channel-bot script (10 unit tests) for opted-in publisher channels (zero scraping)',
     ],
@@ -1119,7 +1130,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What are Drop & Check trust levels (L0–L3) and CanIFlash?',
     answer:
-      'Drop & Check (crates/inspect, ADR 0011) inspects local ROM zips, bare images, and companion add-ons without executing bundled scripts: L3 Verified (signed registry/pinned key) and L2 Source-matched (official HTTPS SHA-256) allow guided installs; L1 Fits, unknown origin (including all GSI zips) is expert lane only; and L0 Refused is never allowed. CanIFlash (apps/android-scout) is an offline, zero-permission Java scanner (808 devices under CC BY-SA 3.0) that emits rompilot.scout.v1 reports.',
+      'Drop & Check (crates/inspect, ADR 0011) inspects local ROM zips, bare images, and companion add-ons without executing bundled scripts: L3 Verified (signed registry/pinned key) and L2 Source-matched (official HTTPS SHA-256) allow guided installs; L1 Fits, unknown origin (including all GSI zips) is expert lane only; and L0 Refused is never allowed. CanIFlash (apps/android-scout) is an offline, zero-permission Java scanner (809 devices under CC BY-SA 3.0) that emits rompilot.scout.v1 reports.',
   },
   {
     question: 'Will installing a custom ROM erase my phone?',
@@ -1144,6 +1155,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What is the current repository architecture?',
     answer:
-      'The workspace spans apps/desktop/ (Tauri 2 + trilingual EN/हिन्दी/ES React UI, 279 i18n keys), apps/android-scout/ (CanIFlash, offline Java, 808 devices under CC BY-SA 3.0), standalone fuzz/ (7 libfuzzer-sys targets), registry/ (6 unsigned experimental drafts + 5 brand unlock-policy records; 0 signed), and 11 Rust crates: transport, probe, registry, vault, inspect, sources, signer (isolated offline CLI, never linked into desktop), verdict, planner, executor, and sim (dev-sim only, excluded from release builds).',
+      'The workspace spans apps/desktop/ (Tauri 2 + trilingual EN/हिन्दी/ES React UI, 279 i18n keys), apps/android-scout/ (CanIFlash, offline Java, 809 devices under CC BY-SA 3.0), standalone fuzz/ (7 libfuzzer-sys targets), registry/ (8 unsigned experimental drafts + 5 brand unlock-policy records; 0 signed), and 11 Rust crates: transport, probe, registry, vault, inspect, sources, signer (isolated offline CLI, never linked into desktop), verdict, planner, executor, and sim (dev-sim only, excluded from release builds).',
   },
 ];

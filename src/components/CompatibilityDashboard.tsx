@@ -12,6 +12,8 @@ import {
 import {
   COMPATIBILITY_CASES,
   BRAND_UNLOCKABILITY_SURVEY,
+  BRAND_UNLOCKABILITY_SOURCE,
+  BRAND_UNLOCKABILITY_AS_OF,
   SUPPORT_TIERS,
   CompatibilityScenario,
   EvidenceCategory,
@@ -319,8 +321,9 @@ export const CompatibilityDashboard: React.FC = () => {
                 </h3>
               </div>
               <p className="font-mono text-[11px] text-[#9298A3] max-w-md sm:text-right">
-                Market reality only — not RomPilot&apos;s supported devices. 0 signed recipes yet
-                (6 unsigned experimental drafts &amp; 5 brand policies). Every official unlock erases user data.
+                Market reality only (summary as of {BRAND_UNLOCKABILITY_AS_OF}) — not RomPilot&apos;s
+                supported devices. 0 signed recipes yet (8 unsigned experimental drafts &amp; 5 brand
+                policies). Every official unlock erases all user data.
               </p>
             </div>
 
@@ -357,6 +360,23 @@ export const CompatibilityDashboard: React.FC = () => {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            {/* Brand survey source and date */}
+            <div className="border-t border-[#252A32] bg-[#08090B]/50 px-6 py-3 text-[11px] text-[#9298A3] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span>
+                Source: Droid-Developers&apos; brand survey ({BRAND_UNLOCKABILITY_AS_OF}) — market
+                summary including Samsung One UI 8+ press reports, Xiaomi approval waits, and carrier
+                exclusions; no unlock bypasses are promised.
+              </span>
+              <a
+                href={BRAND_UNLOCKABILITY_SOURCE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[#B8F36A] hover:underline whitespace-nowrap"
+              >
+                Primary survey ↗
+              </a>
             </div>
 
             {/* Support Matrix Policy (Tiers A-D) */}
