@@ -1,34 +1,63 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RomPilot — Read-Only Android Device Intelligence &amp; ROM Verification</title>
     <meta
       name="description"
-      content="Know your device. Inspect a ROM file. RomPilot is an open-source Android device intelligence, Drop & Check (L0–L3), and read-only Scout platform. Writes Disabled (Nightly Safe); 0 real phones flashed."
+      content="Preview builds for testing. Scan Android phones over USB or Wi-Fi, inspect ROM files (L0 to L3), and get reasoned verdicts. Writes disabled; 0 phones flashed."
     />
-    <meta property="og:title" content="RomPilot — Read-Only Android Device Intelligence &amp; ROM Verification" />
+    <link rel="canonical" href="https://rompilot.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RomPilot" />
+    <meta
+      property="og:title"
+      content="RomPilot — Read-Only Android Device Intelligence &amp; ROM Verification"
+    />
     <meta
       property="og:description"
-      content="Explore read-only Android device discovery, Drop & Check trust levels (L0–L3), and official ROM source lookup with evidence-backed intelligence. Writes Disabled (Nightly Safe); 0 real phones flashed."
+      content="Preview builds for testing. Scan Android phones over USB or Wi-Fi, inspect ROM files (L0 to L3), and get reasoned verdicts. Writes disabled; 0 phones flashed."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rompilot.vercel.app/" />
+    <meta property="og:image" content="https://rompilot.vercel.app/og-banner.svg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="RomPilot — Read-Only Android Device Intelligence &amp; ROM Verification"
+    />
+    <meta
+      name="twitter:description"
+      content="Preview builds for testing. Scans phones and checks ROM files. Cannot flash yet."
+    />
+    <meta name="twitter:image" content="https://rompilot.vercel.app/og-banner.svg" />
     <meta name="theme-color" content="#08090B" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%2308090B'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' stroke='%23252A32' stroke-width='1.5'/%3E%3Cpath d='M9 22V10h7.2c2.8 0 4.6 1.5 4.6 4.1 0 1.9-1 3.3-2.7 3.8L21.5 22h-3.4l-2.9-3.7H12V22H9zm3-6.2h3.9c1.2 0 1.9-.6 1.9-1.7 0-1-.7-1.6-1.9-1.6H12v3.3z' fill='%23F4F5F7'/%3E%3Ccircle cx='23.5' cy='9.5' r='2.5' fill='%23B8F36A'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect x='1' y='1' width='34' height='34' rx='8' fill='%23101216' stroke='%23252A32' stroke-width='1.5'/%3E%3Cpath d='M10.5 25V11H17.8C20.9 11 22.8 12.6 22.8 15.3C22.8 17.3 21.7 18.8 19.9 19.3L23.6 25H19.8L16.5 20H13.7V25H10.5ZM13.7 17.3H17.5C18.9 17.3 19.7 16.6 19.7 15.4C19.7 14.2 18.9 13.5 17.5 13.5H13.7V17.3Z' fill='%23F4F5F7'/%3E%3Crect x='24.5' y='10.5' width='4' height='4' rx='1' fill='%23B8F36A'/%3E%3Cpath d='M24.5 25H28.5' stroke='%23B8F36A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "RomPilot",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Linux, macOS, Windows, Android",
+        "softwareVersion": "nightly",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "url": "https://rompilot.vercel.app/",
+        "downloadUrl": "https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly",
+        "description": "Open-source read-only Android device intelligence and ROM file verification tool. Nightly pre-release builds keep device writes disabled; 0 phones flashed.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
   </head>
-  <body class="bg-[#08090B] text-[#F4F5F7] antialiased selection:bg-[#B8F36A]/25 selection:text-[#B8F36A]">
+  <body class="bg-[#08090B] text-[#F4F5F7] antialiased selection:bg-[#B8F36A]/25 selection:text-[#F4F5F7]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

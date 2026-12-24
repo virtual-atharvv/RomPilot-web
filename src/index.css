@@ -1,26 +1,41 @@
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --bg-primary: #08090b;
-    --bg-secondary: #101216;
+    --bg: #08090b;
+    --bg-raised: #101216;
     --bg-elevated: #15181d;
-    --text-primary: #f4f5f7;
-    --text-secondary: #9298a3;
-    --border-hairline: #252a32;
-    --accent-lime: #b8f36a;
-    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --border: #252a32;
+    --border-strong: #3a414d;
+    --text: #f4f5f7;
+    --text-muted: #9298a3;
+    --accent: #b8f36a;
+    --accent-hover: #c8f789;
+    --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   }
 
   html {
-    background-color: #08090b;
-    color: #f4f5f7;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -30,6 +45,11 @@
   code, pre, .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
@@ -41,44 +61,45 @@
   text-wrap: balance;
 }
 
-/* Subtle architectural grid background */
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, rgba(37, 42, 50, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 42, 50, 0.28) 1px, transparent 1px);
-  background-size: 48px 48px;
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
-/* Fine micro-grid for precision hardware frames */
-.bg-micro-grid {
-  background-image:
-    linear-gradient(to right, rgba(184, 243, 106, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(184, 243, 106, 0.04) 1px, transparent 1px);
-  background-size: 20px 20px;
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 
-/* 3D Perspective utilities */
-.perspective-1400 {
-  perspective: 1400px;
+.animate-subtle-float {
+  animation: subtle-float 6s ease-in-out infinite;
 }
 
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-/* Custom hairline surface elevation */
-.surface-card {
-  background-color: #101216;
-  border: 1px solid #252a32;
-}
-
-.surface-elevated {
-  background-color: #15181d;
-  border: 1px solid #252a32;
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-subtle-float,
+  .animate-pulse-ring {
+    animation: none;
   }
 }

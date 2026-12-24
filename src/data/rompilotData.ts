@@ -1,6 +1,4 @@
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
-export const GITHUB_RELEASES_URL =
-  'https://github.com/virtual-atharvv/RomPilot/releases';
 export const GITHUB_RELEASE_URL =
   'https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly';
 export const TELEGRAM_URL = 'https://t.me/virtual_athrvv';
@@ -39,8 +37,8 @@ export const TRUST_ECOSYSTEM: TrustItem[] = [
   {name: 'Windows · Linux · macOS', category: 'Desktop Targets'},
   {name: 'Rust (11 Crates + fuzz/)', category: 'Core Engine'},
   {name: 'Tauri 2 + React/TS', category: 'EN / हिन्दी / ES UI'},
-  {name: 'CanIFlash', category: 'Android Scout · 809 Devices'},
-  {name: 'USB + Wi-Fi ADB', category: 'Read-Only · Writes Disabled (Nightly Safe)'},
+  {name: 'CanIFlash', category: 'Android Scout · 808 Devices'},
+  {name: 'USB + Wi-Fi ADB', category: 'Read-Only · Writes Off'},
   {name: 'Drop & Check', category: 'L0–L3 Trust · ADR 0011'},
   {name: 'Ed25519 + SHA-256', category: 'Keys Pending · Fail-Closed'},
   {name: 'GNU GPL-3.0', category: '+ CC BY-SA 3.0 Scout Data'},
@@ -115,7 +113,7 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
     transport: 'Pinned Ed25519 Registry',
     milestoneScope: 'v0.2 Oracle · 5 Brand Policies',
     description:
-      'Evaluate the scanned DeviceProfile against signed recipes and brand unlock-policy records—outputting one of five evidence-backed verdicts (production keys pending owner ceremony).',
+      'Evaluate the scanned DeviceProfile against signed recipes and brand unlock-policy records—outputting one of five evidence-backed verdicts (signing keys pending owner ceremony).',
   },
   {
     number: '04',
@@ -461,17 +459,8 @@ export interface BrandUnlockabilityRow {
   watchOutFor: string;
 }
 
-export const BRAND_UNLOCKABILITY_SOURCE =
-  'https://droid-developers.com/bootloader-unlock-brands-2026/';
-export const BRAND_UNLOCKABILITY_AS_OF = 'November 2026';
-
 export const BRAND_UNLOCKABILITY_SURVEY: BrandUnlockabilityRow[] = [
-  {
-    brand: 'Google Pixel',
-    officialUnlock: 'Yes',
-    tone: 'yes',
-    watchOutFor: 'Carrier-locked units (e.g., Verizon) excluded',
-  },
+  {brand: 'Google Pixel', officialUnlock: 'Yes', tone: 'yes', watchOutFor: 'Carrier-locked units'},
   {
     brand: 'OnePlus (global)',
     officialUnlock: 'Yes',
@@ -494,7 +483,7 @@ export const BRAND_UNLOCKABILITY_SURVEY: BrandUnlockabilityRow[] = [
     brand: 'Xiaomi, Redmi, POCO',
     officialUnlock: 'Restricted',
     tone: 'partial',
-    watchOutFor: 'Official account approval required (HyperOS); approval wait and quotas',
+    watchOutFor: 'Official account approval required (HyperOS)',
   },
   {
     brand: 'OPPO, realme',
@@ -550,7 +539,7 @@ export const SAFETY_PRINCIPLES: SafetyPrinciple[] = [
   },
   {
     number: 'S5',
-    title: 'Battery ≥ 60%, enough host disk, stable USB connection',
+    title: 'Battery ≥ 60%, enough host disk, dependable USB connection',
     detail: 'Preflight checks block execution if power, host disk capacity, or USB transport reliability is insufficient.',
     gate: 'Preflight Gate',
   },
@@ -643,7 +632,7 @@ export interface ReleaseTrustRule {
 }
 
 export const RELEASE_TRUST_RULES: ReleaseTrustRule[] = [
-  {id: 'R1', rule: 'Production builds verify only against compiled-in pinned keys (tables currently empty &[]).'},
+  {id: 'R1', rule: 'Release builds verify only against compiled-in pinned keys (tables currently empty &[]).'},
   {id: 'R2', rule: 'Default and nightly builds cannot write to a phone (real_flash_enabled: false).'},
   {id: 'R3', rule: 'A signature means "from this publisher", never "safe".'},
   {id: 'R4', rule: 'Experimental recipes never enable a guided install.'},
@@ -667,7 +656,7 @@ export const SUPPORT_TIERS: SupportTier[] = [
   },
   {
     tier: 'Tier B · Experimental',
-    meaning: 'Draft recipe exists, not signed or attested (8 unsigned drafts; 0 signed).',
+    meaning: 'Draft recipe exists, not signed or attested (6 drafts across main/pvt).',
     install: 'Verdict only; expert lane in test build',
     tone: 'tierB',
   },
@@ -707,7 +696,7 @@ export const THREE_HORIZONS: HorizonItem[] = [
   },
   {
     horizon: '3. Ecosystem',
-    versions: 'v1.0+',
+    versions: 'Later horizon',
     promise: 'Signed recipes, opt-in publishers, and community attestations.',
     writes: 'Attested devices only',
   },
@@ -733,7 +722,7 @@ export const ROM_ECOSYSTEM_PROJECTS: EcosystemProject[] = [
     classification: 'Official Feed · Draft Recipe',
     focus: 'LineageOS base · panther (crDroid 13.1) unsigned draft',
     description:
-      'Integrated in crates/sources over allowlisted HTTPS. Draft recipes remain experimental: true with zero production-trusted entries until signed & attested.',
+      'Integrated in crates/sources over allowlisted HTTPS. Draft recipes remain experimental: true with zero signed entries until attested.',
   },
   {
     name: '/e/OS',
@@ -807,7 +796,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     deliverables: [
       'First-run Google platform-tools (r37.0.3) HTTPS provisioning with SHA-256 verification',
       'USB-first + Wi-Fi QR/code scanning with 2s polling, USB-preferred dedup, and raw getprop redaction',
-      'CanIFlash offline Java app (809 devices, CC BY-SA 3.0); 2/10 real Linux scans done (RMX5030, SM-T225)',
+      'CanIFlash offline Java app (808 devices, CC BY-SA 3.0); 2/10 real Linux scans done (RMX5030, SM-T225)',
     ],
     exitGate: '10 real devices across ≥4 brands incl. <Android 11 (V2/V5), Wi-Fi pairing (V18), dual dedup (V3), Linux & clean Windows (V1/V4)',
   },
@@ -818,8 +807,8 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     status: 'Built · Gates Parked',
     summary: 'Pinned-key Ed25519 registry verification, 5-state verdict engine, brand unlock policies, and draft recipes.',
     deliverables: [
-      'Strict ed25519-dalek verification before parsing payloads; production pinned key tables currently empty (&[])',
-      '5 brand unlock-policy records (registry/brands/) and 8 unsigned experimental: true recipe drafts (0 signed)',
+      'Strict ed25519-dalek verification before parsing payloads; release pinned key tables currently empty (&[])',
+      '5 brand unlock-policy records (registry/brands/) and 6 unsigned experimental: true recipe drafts (0 signed)',
       'Redacted per-codename Public Device Readiness Pages & offline non-uploading LocalCheckMetrics',
     ],
     exitGate: 'Golden tests for every verdict; owner offline key ceremony (O1), first signed bundle, ruleset enforcement (V17)',
@@ -916,17 +905,17 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     exitGate: '100 opt-in installs on physical hardware + published field success rate (V15) + landing page audit (O10)',
   },
   {
-    version: 'v1.0',
-    codename: 'General Availability',
-    phase: 'Horizon 3 · Stable',
+    version: 'Future',
+    codename: 'Full Release',
+    phase: 'Horizon 3 · Future',
     status: 'Not Releasable Yet',
-    summary: 'Frozen 1.0.0 registry format, custom active-flash-locked updater (ADR 0013), and packaging generators.',
+    summary: 'Frozen registry format, custom active-flash-locked updater (ADR 0013), and packaging generators.',
     deliverables: [
-      'Frozen 1.0.0 recipe.schema.json & custom Ed25519 anti-rollback updater (active-flash-locked, ADR 0013)',
+      'Frozen recipe.schema.json & custom Ed25519 anti-rollback updater (active-flash-locked, ADR 0013)',
       'Package manifest generators for winget, Homebrew, Flatpak, and AUR',
-      'Support matrix remains empty until Tier A attestation; production builds fail closed while pinned keys are &[]',
+      'Support matrix remains empty until Tier A attestation; release builds fail closed while pinned keys are &[]',
     ],
-    exitGate: 'Zero unrecovered bricks in final beta window, external audit complete, owner key ceremony (O1/O9), signed v1.0.0 tag',
+    exitGate: 'Zero unrecovered bricks in final beta window, external audit complete, owner key ceremony (O1/O9), signed release tag',
   },
   {
     version: 'v1.x',
@@ -935,7 +924,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     status: 'Planned',
     summary: 'More ROM projects, opt-in publisher programme, metadata-only Telegram bot, and community attestations.',
     deliverables: [
-      'Phase H software tracks built on pvt: 8 unsigned experimental drafts (LineageOS, crDroid, /e/OS), ES locale',
+      'Phase H software tracks built on pvt: panther (crDroid 13.1), shiba (/e/OS 4.5.2), ES locale',
       'Community attestation records (ADR 0015), publisher identity bindings, and GSI detection hard-capped at L1 Expert-only',
       'Metadata-only Telegram channel-bot script (10 unit tests) for opted-in publisher channels (zero scraping)',
     ],
@@ -1118,9 +1107,9 @@ export interface FAQItem {
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
-    question: 'What is RomPilot, and is there a production release yet?',
+    question: 'What is RomPilot, and is there a full public release yet?',
     answer:
-      'RomPilot is an early v0.0.1 pre-alpha, open-source (GNU GPL-3.0) desktop app built with Tauri 2 and Rust for Windows, Linux, and macOS. There is no production release yet, and the first public product will be a read-only Preview (v0.1.0). Default and Nightly builds compile out all device write commands (real_flash_enabled: false). Only 2/10 real devices have been scanned read-only on Linux (realme RMX5030 & Samsung SM-T225/gta7lite), and 0 real phones have been flashed.',
+      'RomPilot is an early v0.0.1 pre-alpha, open-source (GNU GPL-3.0) desktop app built with Tauri 2 and Rust for Windows, Linux, and macOS. There is no full public release yet, and the first public product will be a read-only Preview (v0.1.0). Default and Nightly builds compile out all device write commands (real_flash_enabled: false). Only 2/10 real devices have been scanned read-only on Linux (realme RMX5030 & Samsung SM-T225/gta7lite), and 0 real phones have been flashed.',
   },
   {
     question: 'Why do I need a USB cable if scanning works over Wi-Fi?',
@@ -1130,7 +1119,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What are Drop & Check trust levels (L0–L3) and CanIFlash?',
     answer:
-      'Drop & Check (crates/inspect, ADR 0011) inspects local ROM zips, bare images, and companion add-ons without executing bundled scripts: L3 Verified (signed registry/pinned key) and L2 Source-matched (official HTTPS SHA-256) allow guided installs; L1 Fits, unknown origin (including all GSI zips) is expert lane only; and L0 Refused is never allowed. CanIFlash (apps/android-scout) is an offline, zero-permission Java scanner (809 devices under CC BY-SA 3.0) that emits rompilot.scout.v1 reports.',
+      'Drop & Check (crates/inspect, ADR 0011) inspects local ROM zips, bare images, and companion add-ons without executing bundled scripts: L3 Verified (signed registry/pinned key) and L2 Source-matched (official HTTPS SHA-256) allow guided installs; L1 Fits, unknown origin (including all GSI zips) is expert lane only; and L0 Refused is never allowed. CanIFlash (apps/android-scout) is an offline, zero-permission Java scanner (808 devices under CC BY-SA 3.0) that emits rompilot.scout.v1 reports.',
   },
   {
     question: 'Will installing a custom ROM erase my phone?',
@@ -1140,7 +1129,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'Can RomPilot brick my phone?',
     answer:
-      'Any flashing tool carries real risk, and RomPilot will never guarantee zero risk. It reduces risk with S1–S12 invariants and R1–R6 trust rules: refusing uncertain matches, verifying pinned keys (currently empty &[] so production builds fail closed), requiring a verified stock restore first (v0.5 Lifeline before v0.6 First Flight), and keeping writes disabled in default/Nightly builds.',
+      'Any flashing tool carries real risk, and RomPilot will never guarantee zero risk. It reduces risk with S1–S12 invariants and R1–R6 trust rules: refusing uncertain matches, verifying pinned keys (currently empty &[] so release builds fail closed), requiring a verified stock restore first (v0.5 Lifeline before v0.6 First Flight), and keeping writes disabled in default/Nightly builds.',
   },
   {
     question: 'Does RomPilot scrape Telegram or support Samsung / Huawei?',
@@ -1155,6 +1144,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What is the current repository architecture?',
     answer:
-      'The workspace spans apps/desktop/ (Tauri 2 + trilingual EN/हिन्दी/ES React UI, 279 i18n keys), apps/android-scout/ (CanIFlash, offline Java, 809 devices under CC BY-SA 3.0), standalone fuzz/ (7 libfuzzer-sys targets), registry/ (8 unsigned experimental drafts + 5 brand unlock-policy records; 0 signed), and 11 Rust crates: transport, probe, registry, vault, inspect, sources, signer (isolated offline CLI, never linked into desktop), verdict, planner, executor, and sim (dev-sim only, excluded from release builds).',
+      'The workspace spans apps/desktop/ (Tauri 2 + trilingual EN/हिन्दी/ES React UI, 279 i18n keys), apps/android-scout/ (CanIFlash, offline Java, 808 devices under CC BY-SA 3.0), standalone fuzz/ (7 libfuzzer-sys targets), registry/ (6 unsigned experimental drafts + 5 brand unlock-policy records; 0 signed), and 11 Rust crates: transport, probe, registry, vault, inspect, sources, signer (isolated offline CLI, never linked into desktop), verdict, planner, executor, and sim (dev-sim only, excluded from release builds).',
   },
 ];

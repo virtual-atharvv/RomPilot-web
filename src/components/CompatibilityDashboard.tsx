@@ -386,7 +386,7 @@ export const CompatibilityDashboard: React.FC = () => {
                   Support Matrix Policy (Tiers A–D)
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3]">
-                  GA rule: v1.0 claims only Tier A rows — supported list is currently empty.
+                  Release policy: only Tier A rows will be listed as supported — the attested list is currently empty.
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

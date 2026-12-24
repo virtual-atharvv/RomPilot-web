@@ -1,0 +1,67 @@
+{
+  "state": "nightly",
+  "repository": "virtual-atharvv/RomPilot",
+  "releaseUrl": "https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly",
+  "releasesListUrl": "https://github.com/virtual-atharvv/RomPilot/releases",
+  "tag": "nightly",
+  "name": "RomPilot Nightly (pre-release)",
+  "prerelease": true,
+  "signed": false,
+  "writesEnabled": false,
+  "channelLabel": "Nightly, pre-release, unsigned, writes disabled",
+  "statusSummary": "Preview builds for testing. Scans phones and checks ROM files. Cannot flash.",
+  "publishedDate": "2026-12-24",
+  "source": "cached-snapshot",
+  "checksumsFile": "SHA256SUMS",
+  "assets": [
+    {
+      "id": "linux",
+      "os": "Linux",
+      "label": "Linux desktop installer",
+      "formats": "AppImage / .deb (check release page for exact file)",
+      "notes": "Read-only scan via USB or Wi-Fi. Requires udev rules or adb group access for USB debugging.",
+      "url": "https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly"
+    },
+    {
+      "id": "macos",
+      "os": "macOS",
+      "label": "macOS desktop app",
+      "formats": "Universal .dmg / .app (check release page for exact file)",
+      "notes": "Unsigned build. Gatekeeper will prompt before first launch.",
+      "url": "https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly"
+    },
+    {
+      "id": "windows",
+      "os": "Windows",
+      "label": "Windows desktop installer",
+      "formats": ".msi / .exe installer (check release page for exact file)",
+      "notes": "Unsigned build. SmartScreen will show an unrecognized publisher warning.",
+      "url": "https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly"
+    },
+    {
+      "id": "android",
+      "os": "Android",
+      "label": "CanIFlash (Android Scout APK)",
+      "formats": ".apk companion app (check release page for exact file)",
+      "notes": "Offline, zero-permission scanner that exports a redacted report to share with the desktop app.",
+      "url": "https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly"
+    }
+  ],
+  "futureTemplates": {
+    "preview": {
+      "enabled": false,
+      "headlinePattern": "RomPilot {tag} Preview",
+      "note": "Hidden template activated automatically when a tagged v0.N.x pre-release is published."
+    },
+    "beta": {
+      "enabled": false,
+      "headlinePattern": "RomPilot Beta",
+      "note": "Hidden template activated only when a write-enabled Beta is published with attested support matrix rows."
+    },
+    "ga": {
+      "enabled": false,
+      "headlinePattern": "RomPilot",
+      "note": "Hidden template activated only when v1.0.0 is published with Tier A attested devices."
+    }
+  }
+}

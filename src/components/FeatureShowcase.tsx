@@ -257,7 +257,7 @@ export const FeatureShowcase: React.FC = () => {
             <div id="pillar-install" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <p className="font-mono text-xs text-[#B8F36A]">
-                  03 · Isolation, Hardening &amp; Readiness (v0.4–v1.0)
+                  03 · Isolation, Hardening &amp; Readiness (v0.4 and later)
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
                   Write path isolated. Fail-closed by default.
@@ -267,7 +267,7 @@ export const FeatureShowcase: React.FC = () => {
                   (real_flash_enabled: false). Step 5 restore, install, and expert L1 logic live
                   behind opt-in --features test-flash builds. Standalone fuzz/ (7 targets),
                   deny.toml, SBOMs, trilingual EN/हिन्दी/ES UI, and the custom active-flash-locked
-                  updater (ADR 0013) are built—with production pinned keys empty (&amp;[]) and 0 real
+                  updater (ADR 0013) are built—with release pinned keys empty (&amp;[]) and 0 real
                   phones flashed.
                 </p>
                 <p className="font-mono text-[11px] text-[#9298A3] pt-2">

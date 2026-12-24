@@ -1,0 +1,34 @@
+{
+  "state": "nightly",
+  "devices_scanned": 2,
+  "devices_target": 10,
+  "flashes": 0,
+  "recipes_signed": 0,
+  "recipes_draft": 6,
+  "brand_policies": 5,
+  "keys_provisioned": 0,
+  "scout_devices": 808,
+  "updated": "2026-12-24",
+  "scanned_hardware": [
+    {
+      "device": "realme RMX5030",
+      "android": "Android 16",
+      "host": "Linux (USB, read-only)"
+    },
+    {
+      "device": "Samsung SM-T225 (gta7lite)",
+      "android": "Android 14",
+      "host": "Linux (USB, read-only)"
+    }
+  ],
+  "open_gates": [
+    "8 more real device scans across at least 4 brands, including a phone older than Android 11",
+    "Wireless pairing verified on a physical phone",
+    "Single phone connected over both USB and Wi-Fi shown as one entry",
+    "Clean Windows platform-tools download and read-only scan check",
+    "Owner offline key ceremony to populate signing key tables",
+    "External human review of executor and registry trust",
+    "5 consecutive stock restores before any install trial",
+    "20 consecutive clean installs on a reference spare phone"
+  ]
+}

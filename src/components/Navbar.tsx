@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({onOpenDocs}) => {
             <ArrowUpRight className="w-3.5 h-3.5 text-[#9298A3]" />
           </a>
           <a
-            href="#compatibility"
+            href="#live-hub"
             className="inline-flex items-center px-4 py-2 text-xs font-semibold text-[#08090B] bg-[#B8F36A] hover:bg-[#c8f789] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F5F7]"
           >
             Get Started
