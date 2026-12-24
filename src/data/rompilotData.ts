@@ -1,4 +1,6 @@
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
+export const GITHUB_RELEASES_URL =
+  'https://github.com/virtual-atharvv/RomPilot/releases';
 export const GITHUB_RELEASE_URL =
   'https://github.com/virtual-atharvv/RomPilot/releases/tag/nightly';
 export const TELEGRAM_URL = 'https://t.me/virtual_athrvv';
@@ -458,6 +460,10 @@ export interface BrandUnlockabilityRow {
   tone: 'yes' | 'partial' | 'no';
   watchOutFor: string;
 }
+
+export const BRAND_UNLOCKABILITY_SOURCE =
+  'https://droid-developers.com/bootloader-unlock-brands-2026/';
+export const BRAND_UNLOCKABILITY_AS_OF = 'November 2026';
 
 export const BRAND_UNLOCKABILITY_SURVEY: BrandUnlockabilityRow[] = [
   {brand: 'Google Pixel', officialUnlock: 'Yes', tone: 'yes', watchOutFor: 'Carrier-locked units'},

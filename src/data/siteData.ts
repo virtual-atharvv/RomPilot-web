@@ -1,6 +1,6 @@
 import releaseStateJson from './release-state.json';
 import statusJson from './status.json';
-import devicesJson from './devices.json';
+import unsignedDraftsJson from './unsigned-drafts.json';
 
 export const GITHUB_REPO_URL = 'https://github.com/virtual-atharvv/RomPilot';
 export const GITHUB_DISCUSSIONS_URL = 'https://github.com/virtual-atharvv/RomPilot/discussions';
@@ -18,7 +18,15 @@ export const INSTAGRAM_HANDLE = '@virtual_athrvv';
 
 export const RELEASE_STATE = releaseStateJson;
 export const PROJECT_STATUS = statusJson;
-export const DEVICE_DRAFTS = devicesJson;
+export const DEVICE_DRAFTS = {
+  note: unsignedDraftsJson.note,
+  drafts: unsignedDraftsJson.drafts.map((d) => ({
+    codename: d.codename,
+    family: d.family,
+    status: 'Unsigned draft, experimental',
+    install: 'Not available',
+  })),
+};
 
 export const CONTRIBUTORS = [
   {

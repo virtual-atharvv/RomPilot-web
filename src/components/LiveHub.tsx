@@ -21,7 +21,7 @@ import {
   FileArchive,
 } from 'lucide-react';
 import statusJson from '../data/status.json';
-import devicesJson from '../data/devices.json';
+import unsignedDraftsJson from '../data/unsigned-drafts.json';
 import {GITHUB_RELEASE_URL, GITHUB_REPO_URL} from '../data/rompilotData';
 import {
   formatBytes,
@@ -185,13 +185,13 @@ export const LiveHub: React.FC<LiveHubProps> = ({live, onRefresh}) => {
       statusLabel: 'Scanned Read-Only (Linux)',
       detail: 'Real device read-only USB scan completed.',
     }));
-    const drafts = (devicesJson.drafts || []).map((d) => ({
+    const drafts = (unsignedDraftsJson.drafts || []).map((d) => ({
       id: d.codename,
-      title: d.codename,
-      subtitle: d.family,
+      title: d.models && d.models.length > 0 ? `${d.models[0]} (${d.codename})` : d.codename,
+      subtitle: `${d.family} · ${d.unlock_method}`,
       kind: 'draft' as const,
       statusLabel: 'Unsigned Draft Recipe',
-      detail: `${d.sourceHint} — Install: ${d.install}`,
+      detail: `${d.source_file} — ${d.tested_units} tested units`,
     }));
 
     const q = deviceQuery.trim().toLowerCase();
@@ -306,7 +306,7 @@ export const LiveHub: React.FC<LiveHubProps> = ({live, onRefresh}) => {
                 <span>Registry State</span>
               </div>
               <p className="font-display text-2xl sm:text-3xl font-bold text-[#F4F5F7] tabular-nums">
-                {statusJson.recipes_draft}
+                {unsignedDraftsJson.drafts.length}
                 <span className="text-sm font-mono font-normal text-[#9298A3] ml-2">
                   drafts · {statusJson.recipes_signed} signed
                 </span>
@@ -747,7 +747,7 @@ export const LiveHub: React.FC<LiveHubProps> = ({live, onRefresh}) => {
                   Interactive Hardware &amp; Draft Explorer
                 </p>
                 <p className="text-xs text-[#9298A3] mt-0.5">
-                  Search the 2 real Linux-scanned devices and 6 unsigned experimental recipe drafts.
+                  Search the 2 real Linux-scanned devices and {unsignedDraftsJson.drafts.length} unsigned experimental recipe drafts.
                 </p>
               </div>
 
@@ -773,7 +773,11 @@ export const LiveHub: React.FC<LiveHubProps> = ({live, onRefresh}) => {
                         : 'bg-[#08090B] border border-[#252A32] text-[#9298A3] hover:text-[#F4F5F7]'
                     }`}
                   >
-                    {kind === 'all' ? 'All' : kind === 'scanned' ? 'Scanned (2)' : 'Drafts (6)'}
+                    {kind === 'all'
+                      ? 'All'
+                      : kind === 'scanned'
+                        ? `Scanned (${statusJson.scanned_hardware.length})`
+                        : `Drafts (${unsignedDraftsJson.drafts.length})`}
                   </button>
                 ))}
               </div>
